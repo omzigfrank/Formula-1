@@ -516,5 +516,290 @@
    "text": "I assumed Hamilton and Bearman had to hand over their cars under the rookie rule; both drove. Line-ups are now taken only from team announcements.",
    "at": "2026-12-04T12:56:03+00:00"
   }
- ]
+ ],
+ "h2h": {
+  "Practice 2": {
+   "published_at": "2026-12-04T12:25:00+00:00",
+   "where": "chat answer (the seven match-ups in your betting app)",
+   "frozen": true,
+   "base": "Practice 1",
+   "pairs": [
+    {
+     "team": "Williams",
+     "pick": "SAI",
+     "other": "ALB",
+     "p": 0.688,
+     "model": 0.595,
+     "free": 0.78,
+     "basis": "SAI 0.736s quicker in FP1 (32 of 41 repeated at that margin)"
+    },
+    {
+     "team": "Red Bull Racing",
+     "pick": "VER",
+     "other": "HAD",
+     "p": 0.624,
+     "model": 0.641,
+     "free": 0.606,
+     "basis": "HAD did not drive FP1 (sit-out drivers won 13 of 33)"
+    },
+    {
+     "team": "Racing Bulls",
+     "pick": "LIN",
+     "other": "LAW",
+     "p": 0.587,
+     "model": 0.555,
+     "free": 0.618,
+     "basis": "LIN 0.371s quicker in FP1"
+    },
+    {
+     "team": "McLaren",
+     "pick": "PIA",
+     "other": "NOR",
+     "p": 0.583,
+     "model": 0.548,
+     "free": 0.618,
+     "basis": "PIA 0.350s quicker in FP1"
+    },
+    {
+     "team": "Ferrari",
+     "pick": "LEC",
+     "other": "HAM",
+     "p": 0.572,
+     "model": 0.543,
+     "free": 0.6,
+     "basis": "LEC 0.038s quicker in FP1 (12 of 20 repeated at that margin)"
+    },
+    {
+     "team": "Audi",
+     "pick": "BOR",
+     "other": "HUL",
+     "p": 0.546,
+     "model": 0.492,
+     "free": 0.6,
+     "basis": "BOR 0.037s quicker in FP1 (12 of 20 repeated at that margin)"
+    },
+    {
+     "team": "Mercedes",
+     "pick": "ANT",
+     "other": "RUS",
+     "p": 0.52,
+     "model": 0.434,
+     "free": 0.606,
+     "basis": "RUS did not drive FP1 (sit-out drivers won 13 of 33)"
+    }
+   ]
+  },
+  "Practice 3": {
+   "published_at": "2026-12-04T14:01:24+00:00",
+   "frozen": false,
+   "base": "Practice 1",
+   "pairs": [
+    {
+     "team": "Aston Martin",
+     "pick": "ALO",
+     "other": "STR",
+     "p": 0.966,
+     "model": 0.966,
+     "free": null,
+     "basis": "model only"
+    },
+    {
+     "team": "Williams",
+     "pick": "SAI",
+     "other": "ALB",
+     "p": 0.742,
+     "model": 0.823,
+     "free": 0.66,
+     "basis": "SAI 0.736s quicker in FP1 (30 of 43 repeated at that margin)"
+    },
+    {
+     "team": "Haas F1 Team",
+     "pick": "BEA",
+     "other": "CAM",
+     "p": 0.73,
+     "model": 0.801,
+     "free": 0.66,
+     "basis": "BEA 0.869s quicker in FP1 (30 of 43 repeated at that margin)"
+    },
+    {
+     "team": "Red Bull Racing",
+     "pick": "VER",
+     "other": "HAD",
+     "p": 0.715,
+     "model": 0.889,
+     "free": 0.542,
+     "basis": "HAD did not drive FP1 (sit-out drivers won 17 of 38)"
+    },
+    {
+     "team": "Cadillac",
+     "pick": "PER",
+     "other": "BOT",
+     "p": 0.705,
+     "model": 0.868,
+     "free": 0.542,
+     "basis": "BOT did not drive FP1 (sit-out drivers won 17 of 38)"
+    },
+    {
+     "team": "Alpine",
+     "pick": "GAS",
+     "other": "COL",
+     "p": 0.623,
+     "model": 0.716,
+     "free": 0.529,
+     "basis": "GAS 0.300s quicker in FP1 (31 of 58 repeated at that margin)"
+    },
+    {
+     "team": "Audi",
+     "pick": "HUL",
+     "other": "BOR",
+     "p": 0.606,
+     "model": 0.645,
+     "free": 0.567,
+     "basis": "BOR 0.037s quicker in FP1 (8 of 20 repeated at that margin)"
+    },
+    {
+     "team": "Racing Bulls",
+     "pick": "LIN",
+     "other": "LAW",
+     "p": 0.593,
+     "model": 0.656,
+     "free": 0.529,
+     "basis": "LIN 0.371s quicker in FP1 (31 of 58 repeated at that margin)"
+    },
+    {
+     "team": "Ferrari",
+     "pick": "LEC",
+     "other": "HAM",
+     "p": 0.55,
+     "model": 0.668,
+     "free": 0.433,
+     "basis": "LEC 0.038s quicker in FP1 (8 of 20 repeated at that margin)"
+    },
+    {
+     "team": "McLaren",
+     "pick": "PIA",
+     "other": "NOR",
+     "p": 0.508,
+     "model": 0.487,
+     "free": 0.529,
+     "basis": "PIA 0.350s quicker in FP1 (31 of 58 repeated at that margin)"
+    },
+    {
+     "team": "Mercedes",
+     "pick": "RUS",
+     "other": "ANT",
+     "p": 0.5,
+     "model": 0.542,
+     "free": 0.458,
+     "basis": "RUS did not drive FP1 (sit-out drivers won 17 of 38)"
+    }
+   ]
+  },
+  "Qualifying": {
+   "published_at": "2026-12-04T14:01:24+00:00",
+   "frozen": false,
+   "base": "Practice 1",
+   "pairs": [
+    {
+     "team": "Aston Martin",
+     "pick": "ALO",
+     "other": "STR",
+     "p": 0.685,
+     "model": 0.685,
+     "free": null,
+     "basis": "model only"
+    },
+    {
+     "team": "Haas F1 Team",
+     "pick": "BEA",
+     "other": "CAM",
+     "p": 0.679,
+     "model": 0.71,
+     "free": 0.649,
+     "basis": "BEA 0.869s quicker in FP1 (43 of 64 repeated at that margin)"
+    },
+    {
+     "team": "Williams",
+     "pick": "SAI",
+     "other": "ALB",
+     "p": 0.658,
+     "model": 0.667,
+     "free": 0.649,
+     "basis": "SAI 0.736s quicker in FP1 (43 of 64 repeated at that margin)"
+    },
+    {
+     "team": "Alpine",
+     "pick": "GAS",
+     "other": "COL",
+     "p": 0.641,
+     "model": 0.709,
+     "free": 0.573,
+     "basis": "GAS 0.300s quicker in FP1 (54 of 93 repeated at that margin)"
+    },
+    {
+     "team": "Audi",
+     "pick": "HUL",
+     "other": "BOR",
+     "p": 0.597,
+     "model": 0.694,
+     "free": 0.5,
+     "basis": "BOR 0.037s quicker in FP1 (13 of 26 repeated at that margin)"
+    },
+    {
+     "team": "Red Bull Racing",
+     "pick": "VER",
+     "other": "HAD",
+     "p": 0.589,
+     "model": 0.735,
+     "free": 0.442,
+     "basis": "HAD did not drive FP1 (sit-out drivers won 24 of 42)"
+    },
+    {
+     "team": "Mercedes",
+     "pick": "RUS",
+     "other": "ANT",
+     "p": 0.566,
+     "model": 0.575,
+     "free": 0.558,
+     "basis": "RUS did not drive FP1 (sit-out drivers won 24 of 42)"
+    },
+    {
+     "team": "Cadillac",
+     "pick": "PER",
+     "other": "BOT",
+     "p": 0.539,
+     "model": 0.635,
+     "free": 0.442,
+     "basis": "BOT did not drive FP1 (sit-out drivers won 24 of 42)"
+    },
+    {
+     "team": "McLaren",
+     "pick": "NOR",
+     "other": "PIA",
+     "p": 0.521,
+     "model": 0.614,
+     "free": 0.427,
+     "basis": "PIA 0.350s quicker in FP1 (54 of 93 repeated at that margin)"
+    },
+    {
+     "team": "Racing Bulls",
+     "pick": "LIN",
+     "other": "LAW",
+     "p": 0.512,
+     "model": 0.452,
+     "free": 0.573,
+     "basis": "LIN 0.371s quicker in FP1 (54 of 93 repeated at that margin)"
+    },
+    {
+     "team": "Ferrari",
+     "pick": "HAM",
+     "other": "LEC",
+     "p": 0.505,
+     "model": 0.51,
+     "free": 0.5,
+     "basis": "LEC 0.038s quicker in FP1 (13 of 26 repeated at that margin)"
+    }
+   ]
+  }
+ }
 }

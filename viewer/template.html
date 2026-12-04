@@ -172,6 +172,7 @@ td .who { display: inline-flex; align-items: center; gap: 7px; }
 #sc-table td.num, #sc-table th.num { text-align: right; }
 #sc-table td { font-family: var(--display); }
 #sc-table td.mono { font-family: var(--mono); }
+#hh-table th:nth-child(n+6), #hh-table td:nth-child(n+6) { text-align: left; white-space: normal; }
 .wknotes { margin: 12px 0 0; padding-left: 18px; color: #c9d3de; font-size: 13.5px; max-width: 110ch; }
 .wknotes li { margin-bottom: 5px; }
 #wk td, #wk th { text-align: left; }
@@ -276,6 +277,9 @@ td .who { display: inline-flex; align-items: center; gap: 7px; }
         <div id="sc-drivers" class="sc-chart"></div>
       </div>
     </div>
+    <div class="sc-head" style="margin-top:16px"><h3>Team-mate head-to-heads</h3><div class="seg" id="hh-pick" role="group" aria-label="Session"></div></div>
+    <p class="sub" id="hh-sum" style="margin:6px 0 8px"></p>
+    <div class="scroll"><table id="hh-table"></table></div>
     <h3 style="margin-top:14px">What changed after each session</h3>
     <ul class="wknotes" id="sc-log"></ul>
   </section>
@@ -748,6 +752,7 @@ function buildStatic() {
     byMean.map(i => { const d = D.drivers[i]; return `<tr><td>${who(i)}</td><td style="font-family:var(--display)">${d.team}</td><td>${mc.mean_grid[i].toFixed(1)}</td><td>${pct(mc.pole[i])}</td><td>${pct(mc.win[i], 1)}</td><td>${pct(mc.podium[i])}</td><td>${pct(mc.points[i])}</td><td>${mc.mean_pos[i].toFixed(1)}</td><td>${pct(mc.dnf[i])}</td><td>${mc.points_before[i]}</td><td>${titleOpen ? pct(mc.title[i], 1) : mc.exp_pts[i].toFixed(1)}</td></tr>`; }).join("");
   buildWeekend();
   buildScorecard();
+  buildH2H();
   const c = D.circuit, nz = D.neutralisation, se = nz.season, ty = c.tyre, sf = D.strategy_fit, ct = mc.coupling_targets, cp = mc.coupling;
   const yas = nz.yas_history.map(y => `${y.year}: ${y.SC} SC, ${y.VSC} VSC`).join("; ");
   const strat = D.strategies.slice(0, 4).map(s => `${s.seq.join("-")} (stop lap ${s.stops.join(" and ")}, ${pct(s.p)})`).join(", ");
@@ -907,6 +912,27 @@ function buildScorecard() {
   $("sc-pick").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; [...$("sc-pick").children].forEach(x => x.setAttribute("aria-pressed", x === b)); draw2(b.dataset.k); });
   draw2(scored[scored.length - 1].kind);
   $("sc-log").innerHTML = (L.notes || []).map(n => `<li><b>${n.after}.</b> ${n.text}</li>`).join("");
+}
+function buildH2H() {
+  const L = D.ledger, H = L && L.h2h;
+  if (!H || !Object.keys(H).length) { $("hh-pick").parentElement.style.display = "none"; return; }
+  const idx = {}; D.drivers.forEach((d, i) => idx[d.code] = i);
+  const chip = c => idx[c] != null ? who(idx[c]) : `<span class="who">${c}</span>`;
+  const kinds = SC_ORDER.filter(k => H[k]);
+  const show = k => {
+    const e = H[k], sc = e.score;
+    $("hh-sum").innerHTML = sc ? `Scored: ${sc.hits} of ${sc.n} picks right, against ${sc.expected_hits.toFixed(1)} expected from the chances given. Brier score ${sc.brier.toFixed(3)} (a coin flip scores 0.250; lower is better).`
+      : `Projected ${e.base ? "after " + SC_LABEL[e.base] : "before practice"}${e.frozen ? ", frozen at the session start" : "; updated until the session starts"}. Ordered from most to least likely.`;
+    $("hh-table").innerHTML = `<tr><th>Pick</th><th>Over</th><th class="num">Chance</th><th class="num">Model</th><th class="num">History</th><th>Result</th><th>Why</th></tr>` +
+      e.pairs.map(p => {
+        const r = p.result, res = !r ? '<span class="pill wait">pending</span>' : r.won == null ? '<span class="pill wait">no time</span>'
+          : r.won ? `<span class="pill ok">right</span> <span class="mono">${(r.other_time - r.pick_time).toFixed(3)}s</span>` : `<span class="pill miss">wrong</span> <span class="mono">${(r.pick_time - r.other_time).toFixed(3)}s</span>`;
+        return `<tr><td>${chip(p.pick)}</td><td>${chip(p.other)}</td><td class="mono num"><b>${pct(p.p)}</b></td><td class="mono num">${pct(p.model)}</td><td class="mono num">${p.free == null ? "–" : pct(p.free)}</td><td>${res}</td><td style="color:var(--muted);font-size:12.5px">${p.basis}</td></tr>`;
+      }).join("");
+  };
+  $("hh-pick").innerHTML = kinds.map((k, i) => `<button data-k="${k}" aria-pressed="${i === 0}">${SC_LABEL[k]}</button>`).join("");
+  $("hh-pick").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; [...$("hh-pick").children].forEach(x => x.setAttribute("aria-pressed", x === b)); show(b.dataset.k); });
+  show(kinds[0]);
 }
 
 /* ---------- wiring ---------- */

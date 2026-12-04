@@ -11,7 +11,7 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import build, ledger, openf1 as o, run, weekend
+from . import build, h2h, ledger, openf1 as o, run, weekend
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 YAS = 70
@@ -54,6 +54,11 @@ def main(n_sims=20000):
     weekend.build()
     ledger.snapshot()
     led = ledger.score()
+    h2h.score()
+    for kind in ("Practice 2", "Practice 3", "Qualifying"):
+        if not led["sessions"].get(kind, {}).get("frozen"):
+            h2h.record(h2h.project(kind))
+    led = ledger._load()
     for kind, e in led["sessions"].items():
         a = e.get("actual")
         if a and not before.get(kind):
