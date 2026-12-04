@@ -40,6 +40,7 @@ simulating it.
 | Simulate | `f1sim/sim.py` | Lap-by-lap race: strategy, overtaking, retirements, neutralisations, restarts |
 | Practice | `f1sim/practice.py` | Folds each finished practice session into the model: circuit lap-time ratio, tire-corrected form carried into later sessions, qualifying and race at rates fitted on 2026 weekends |
 | Ledger | `f1sim/ledger.py`, `f1sim/update.py` | Freezes each session's projection at its start, scores it against the result, and runs the whole update in one command |
+| Accuracy | `f1sim/stats.py` | Standard error measures for every scored session (z-scores, interval coverage, log score and skill, Spearman ρ with CI, dispersion slope, Brier score), next to a walk-forward replay of the same method over 2026 |
 | Weekend | `f1sim/weekend.py` | Projected fastest driver and lap time for FP1, FP2, FP3 and qualifying |
 | Monte Carlo | `f1sim/run.py` | 20,000 races, odds, and one representative race per pattern (green, VSC, safety car, red flag) |
 | Page | `viewer/template.html`, `f1sim/build.py` | Self-contained animated viewer |

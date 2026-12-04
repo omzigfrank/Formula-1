@@ -11,7 +11,7 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import build, h2h, ledger, openf1 as o, run, weekend
+from . import build, h2h, ledger, openf1 as o, run, stats, weekend
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 YAS = 70
@@ -75,6 +75,7 @@ def main(n_sims=20000):
                     txt += (f" Folded into the model: race reference lap {pr['ref_lap_before']:.2f}s before practice, now {pr['ref_lap']:.2f}s "
                             f"(from {pr['circuit']['chosen'].replace('Practice ', 'FP')}).")
             ledger.add_note(ledger_label(kind), txt)
+    stats.build()
     print("wrote", build.build())
 
 

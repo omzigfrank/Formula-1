@@ -16,6 +16,10 @@ def build():
     if os.path.exists(lg):
         with open(lg) as f:
             data["ledger"] = json.load(f)
+    st = os.path.join(ROOT, "data", "stats.json")
+    if os.path.exists(st):
+        with open(st) as f:
+            data["stats"] = json.load(f)
     payload = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(ROOT, "viewer", "template.html")) as f:
         html = f.read()
