@@ -181,7 +181,7 @@ def export_race(P, k, seed=SEED):
             t = r["hist_T"][i][p["lap"] - 1]
             note = "" if p["under"] == "GREEN" else f" under {p['under']}"
             slow = " (slow stop)" if p["stop"] > 5 else ""
-            events.append(dict(lap=p["lap"], t=t, kind="pit", text=f"{codes[i]} pits{note}: {p['comp'].title()} tyres, {p['stop']:.1f}s{slow}"))
+            events.append(dict(lap=p["lap"], t=t, kind="pit", text=f"{codes[i]} pits{note}: {p['comp'].title()} tires, {p['stop']:.1f}s{slow}"))
         if r["dnf_lap"][i]:
             L = r["dnf_lap"][i]
             t = cars[i]["dnf"]["t"]
@@ -302,6 +302,16 @@ def main(n_sims=20000):
     for p, v in enumerate(POINTS, 1):
         exp_pts += (pos == p).mean(0) * v
     sc, vsc, red, ndnf = meta[:, 0], meta[:, 1], meta[:, 2], meta[:, 3]
+    # the reference lap is itself an estimate (2026/2025 ratio at this circuit): scale each race's time by a draw
+    # of that error, so the winning-time range is honest. Season-wide spread before practice, regression
+    # residual after it.
+    ref_sd = model["circuit"].get("ref_lap_sd_pct", None)
+    if ref_sd is None:
+        rr = np.array([x["ratio"] for x in model["circuit"]["car_ratio_circuits"]])
+        ref_sd = float(rr.std())
+    else:
+        ref_sd = ref_sd / 100
+    t_all = meta[:, 4] * (1 + np.random.default_rng(SEED + 1).normal(0, ref_sd, n_sims))
     mc = dict(
         n_sims=n_sims, tau=tau, pass_target=target, coupling=cpl, coupling_targets=model["coupling_targets"],
         pole_wins=float(np.mean([(pos[k, g_] == 1) for k, g_ in enumerate(np.argmin(grid, axis=1))])), grid_move_sim=float(np.abs(a - grid)[classified].mean()),
@@ -312,8 +322,9 @@ def main(n_sims=20000):
         p_sc=float((sc > 0).mean()), p_vsc=float((vsc > 0).mean()), p_red=float((red > 0).mean()),
         p_any=float(((sc > 0) | (vsc > 0) | (red > 0)).mean()), p_green=float(((sc == 0) & (vsc == 0) & (red == 0)).mean()),
         mean_dnf=float(ndnf.mean()), dnf_hist={int(k): float(v) / n_sims for k, v in sorted(Counter(ndnf.astype(int)).items())},
-        t_win=dict(median=float(np.median(meta[:, 4])), p10=float(np.percentile(meta[:, 4], 10)), p90=float(np.percentile(meta[:, 4], 90)),
-                   green_median=float(np.median(meta[(sc == 0) & (vsc == 0) & (red == 0), 4]))),
+        t_win=dict(median=float(np.median(t_all)), p10=float(np.percentile(t_all, 10)), p90=float(np.percentile(t_all, 90)),
+                   green_median=float(np.median(t_all[(sc == 0) & (vsc == 0) & (red == 0)])),
+                   ref_lap_sd_pct=ref_sd * 100, note="includes the uncertainty in the reference lap itself"),
         mean_stops=float(meta[:, 5].mean()),
         sc_dist={int(k): float(v) / n_sims for k, v in sorted(Counter(sc.astype(int)).items())}, sc_mean=float(sc.mean()),
         p_sc_or_red=float(((sc > 0) | (red > 0)).mean()),
@@ -368,10 +379,10 @@ def main(n_sims=20000):
     trk = track.load()
     out = dict(
         generated=model["generated"], seed=SEED, grid_source=grid_source,
-        practice=dict(sessions=["Practice 1"], ref_lap_before=model["circuit"]["ref_lap_before_fp1"], ref_lap=model["circuit"]["ref_lap"],
+        practice=dict(sessions=practice_update["sessions"], ref_lap_before=model["circuit"]["ref_lap_before_fp1"], ref_lap=model["circuit"]["ref_lap"],
                       ratio_before=model["circuit"]["car_ratio_before_fp1"], circuit=practice_update["circuit"],
-                      medium_vs_soft=practice_update["fp1"]["offsets"].get("MEDIUM"), links=practice_update["links"],
-                      shifts=practice_update["shifts"], short_run=practice_update["fp1"]["short_run"]) if practice_update else None,
+                      offsets={k: v["offsets"] for k, v in practice_update["today"].items()}, links=practice_update["links"],
+                      shifts=practice_update["shifts"], short_run={k: v["short_run"] for k, v in practice_update["today"].items()}) if practice_update else None,
         drivers=[dict(code=d["code"], name=d["name"], team=d["team"], colour=d["colour"], number=d["number"],
                       pace=round(d["pace"], 3), quali=round(d["quali"], 3), dnf=round(d["dnf"], 3)) for d in P.drivers],
         circuit=dict(name="Yas Marina Circuit", laps=P.laps, length_km=5.281, ref_lap=round(P.ref, 3),

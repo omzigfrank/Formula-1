@@ -112,6 +112,45 @@ def _odds(mu, team_sd, driver_sd, entry, exclude=(), draws=200000, seed=5):
     return dict(zip(nums, top.tolist()))
 
 
+Z80 = 1.2816   # half-width of an 80% interval, in standard deviations
+
+
+def _has_result(session):
+    return len(o.get("session_result", f"session_key={session['session_key']}")) >= 15
+
+
+def _ratio_change_sd(kind, base):
+    """How much the best-lap ratio between two session types at the same circuit moves from one year to the
+    next (2025 to 2026, every circuit that ran both), as a standard deviation: the honest error of using
+    last years' Yas Marina ratio for this year."""
+    def ratios(year):
+        by = defaultdict(dict)
+        for s in _sessions(year):
+            if s["session_name"] in (kind, base):
+                b = _best_times(s)[2]
+                if b:
+                    by[s["circuit_key"]][s["session_name"]] = b
+        return {c: v[kind] / v[base] for c, v in by.items() if kind in v and base in v}
+    r26, r25 = ratios(2026), ratios(2025)
+    ch = np.array([r26[c] - r25[c] for c in r26 if c in r25 and c != YAS])
+    med = np.median(ch); mad = np.median(np.abs(ch - med)) * 1.4826
+    ch = ch[np.abs(ch - med) <= 3 * mad]          # wet or red-flagged sessions
+    return float(ch.std())
+
+
+def _yas_ratio(kind, base):
+    """Best lap of one session divided by the best lap of an earlier one, at Yas Marina 2023-25."""
+    out = []
+    for yr in (2023, 2024, 2025):
+        b = {}
+        for s in _sessions(yr):
+            if s["circuit_key"] == YAS and s["session_name"] in (base, kind):
+                b[s["session_name"]] = _best_times(s)[2]
+        if b.get(base) and b.get(kind):
+            out.append(b[kind] / b[base])
+    return out
+
+
 def _yas_ratio_to_fp1(kind):
     """Best lap of a session divided by FP1's best lap, at Yas Marina 2023-25."""
     out = []
@@ -204,32 +243,37 @@ def build(log=print):
             local = (datetime.fromisoformat(target["date_start"]) + timedelta(hours=hh, minutes=mm)).strftime("%a %H:%M")
         before = dict(odds=[dict(code=code[num], p=round(p, 4)) for num, p in sorted(odds.items(), key=lambda kv: -kv[1])][:8],
                       time=yas25 * ratio if yas25 else None)
-        actual, s_time, s_lo, s_hi, ratio_fp1 = None, None, None, None, None
-        if pu and kind == "Practice 1":
-            fp = pu["fp1"]
+        actual, s_time, s_lo, s_hi, basis = None, None, None, None, None
+        today = (pu or {}).get("today", {})
+        if kind in today:
+            fp = today[kind]
             actual = dict(result=fp["result"], laps=fp["laps"], best=fp["raw_best"])
-        elif pu and kind in ("Practice 2", "Practice 3", "Qualifying"):
-            lk = pu["links"][{"Practice 2": "fp2", "Practice 3": "fp3", "Qualifying": "quali"}[kind]]
-            shift = {}
-            for d in pu["shifts"]:
-                c_, src, x = d[0], d[1], d[2]
-                num = next(k for k, v in code.items() if v == c_)
-                shift[num] = lk[src]["beta"] * x if src != "none" else 0.0
-            mu = {num: v + shift.get(num, 0.0) for num, v in mu.items()}
-            f = math.sqrt(1 - lk["own"]["r"] ** 2)
-            tsd, dsd = tsd * f, dsd * f
-            odds = _odds(mu, tsd, dsd, entry)
-            rs = _yas_ratio_to_fp1(kind)
+        elif target and _has_result(target):
+            t_, g_, b_, top_ = _best_times(target)
+            dn = {d["driver_number"]: d["name_acronym"] for d in o.get("drivers", f"session_key={target['session_key']}")}
+            actual = dict(result=[dict(pos=i + 1, code=dn.get(k), time=t_[k]) for i, k in enumerate(sorted(t_, key=t_.get))], best=b_)
+        elif pu:
+            key = {"Practice 2": "fp2", "Practice 3": "fp3", "Qualifying": "quali"}[kind]
+            lk = pu["links"].get(key)
+            if lk:
+                mu = {num: v + pu["shift"][key].get(code[num], 0.0) for num, v in mu.items()}
+                f = math.sqrt(1 - lk["r2"])
+                tsd, dsd = tsd * f, dsd * f
+                odds = _odds(mu, tsd, dsd, entry)
+            base_kind = [k_ for k_ in pu["sessions"] if KINDS.index(k_) < KINDS.index(kind)][-1]
+            rs = _yas_ratio(kind, base_kind)
             if rs:
-                fb = pu["fp1"]["raw_best"]
-                ratio_fp1 = [float(x) for x in rs]
-                s_time, s_lo, s_hi = fb * float(np.median(rs)), fb * min(rs), fb * max(rs)
+                sd = _ratio_change_sd(kind, base_kind)
+                fb, r_ = today[base_kind]["raw_best"], float(np.median(rs))
+                s_time, s_lo, s_hi = fb * r_, fb * (r_ - Z80 * sd), fb * (r_ + Z80 * sd)
+                basis = dict(base=base_kind, base_best=fb, yas_ratios=[float(x) for x in rs], ratio=r_, sd=sd)
         ranked = sorted(odds.items(), key=lambda kv: -kv[1])
         out["sessions"].append(dict(before=before, actual=actual, updated=bool(pu and kind != "Practice 1"),
             kind=kind, start_utc=target["date_start"] if target else None, start_local=local, sessions_2026=n,
             odds=[dict(code=code[num], team=entry[num], p=round(p, 4), gap=round(mu[num], 3)) for num, p in ranked],
             odds_full_entry=[dict(code=code[num], p=round(p, 4)) for num, p in sorted(odds_all.items(), key=lambda kv: -kv[1])][:8],
             excluded=[code[num] for num in exclude], team_sd=tsd, driver_sd=dsd,
+            gap_all={code[num]: round(v, 3) for num, v in mu.items()},   # expected % gap to the session best, every entrant
             tally=sorted(([names.get(num, str(num)), c] for num, c in tally.items()), key=lambda kv: -kv[1]),
             backtest=dict(sessions=k, favorite_hits=int(fav_hit), top2_hits=int(top2), top3_hits=int(top3),
                           favorite_hit_rate=fav_hit / k if k else None, favorite_mean_p=fav_p / k if k else None,
@@ -239,8 +283,8 @@ def build(log=print):
             yas_2025_best=yas25, ratio=ratio, ratio_iqr=[lo, hi], ratio_circuits=dry[-8:], dropped=len(ratios) - len(dry),
             time=s_time if s_time else (yas25 * ratio if yas25 else None),
             time_lo=s_lo if s_time else (yas25 * lo if yas25 else None),
-            time_hi=s_hi if s_time else (yas25 * hi if yas25 else None), yas_ratio_to_fp1=ratio_fp1,
-            time_basis=("fp1" if s_time else "season"),
+            time_hi=s_hi if s_time else (yas25 * hi if yas25 else None), time_basis=basis,
+            range_kind="80% interval" if s_time else "middle half of 8 circuits",
         ))
         s = out["sessions"][-1]
         fmt = lambda t: f"{int(t // 60)}:{t % 60:06.3f}" if t else "n/a"

@@ -7,6 +7,16 @@ Open `site/index.html` in a browser: it plays the whole race on a circuit map wi
 tyres, pit stops, retirements, safety cars, virtual safety cars and red flags, and shows what 20,000
 simulated races say about the odds.
 
+## Keep it current during the weekend
+
+```bash
+python -m f1sim.update     # after each session: refresh, fold it in, re-run, score, rebuild
+```
+
+`data/ledger.json` keeps the last projection published before each session and scores it once the session
+is run; the page's projection scorecard is drawn from it. OpenF1 is closed to free users while a session is
+live, so run the update after the session ends.
+
 ## Run it
 
 ```bash
@@ -28,7 +38,8 @@ simulating it.
 | Track | `f1sim/track.py` | Racing line, speed profile and pit-lane path from 2025 location telemetry |
 | Model | `f1sim/model.py` | Per-race regression (driver, fuel, compound, tyre age); recency-weighted pace; qualifying pace; start performance; reliability; safety car, VSC and red-flag rates; pit-stop times; tyre degradation and pit loss at Yas |
 | Simulate | `f1sim/sim.py` | Lap-by-lap race: strategy, overtaking, retirements, neutralisations, restarts |
-| Practice | `f1sim/practice.py` | Folds FP1 into the model: circuit lap-time ratio from FP1, tyre-corrected FP1 form carried into race, qualifying, FP2 and FP3 at rates measured on 2026 weekends |
+| Practice | `f1sim/practice.py` | Folds each finished practice session into the model: circuit lap-time ratio, tire-corrected form carried into later sessions, qualifying and race at rates fitted on 2026 weekends |
+| Ledger | `f1sim/ledger.py`, `f1sim/update.py` | Freezes each session's projection at its start, scores it against the result, and runs the whole update in one command |
 | Weekend | `f1sim/weekend.py` | Projected fastest driver and lap time for FP1, FP2, FP3 and qualifying |
 | Monte Carlo | `f1sim/run.py` | 20,000 races, odds, and one representative race per pattern (green, VSC, safety car, red flag) |
 | Page | `viewer/template.html`, `f1sim/build.py` | Self-contained animated viewer |

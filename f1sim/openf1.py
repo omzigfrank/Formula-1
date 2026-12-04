@@ -11,6 +11,7 @@ BASE = "https://api.openf1.org/v1"
 CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "raw")
 MIN_INTERVAL = 2.1  # seconds between network calls (free tier allows 30 requests/minute)
 _last_call = [0.0]
+LOCKED = [False]   # set when OpenF1 refused a request because a live session is running
 
 
 def _cache_path(endpoint, query):
@@ -42,6 +43,13 @@ def get(endpoint, query="", refresh=False):
             if e.code == 404:
                 data = []
                 break
+            if e.code == 401:
+                # OpenF1 closes the free API to everyone while a live session runs: use the cached copy if there is one
+                LOCKED[0] = True
+                if os.path.exists(path):
+                    with open(path) as f:
+                        return json.load(f)
+                return []
             if e.code in (429, 500, 502, 503, 504):
                 time.sleep(min(60, 5 * (attempt + 1)))
                 continue
