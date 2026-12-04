@@ -62,15 +62,16 @@ def fp1_today():
     off, comp, laps = compound_offsets(s["session_key"])
     drv = {d["driver_number"]: d for d in o.get("drivers", f"session_key={s['session_key']}")}
     n_laps = {x["driver_number"]: x.get("number_of_laps") or 0 for x in res}
+    # each car's best is its official classified time (deleted laps, e.g. for track limits, stay in the lap
+    # data but not in the classification); the compound is that of the lap matching the official time
     best = {}
-    for lp in laps:
-        t = lp.get("lap_duration")
-        if t and not lp.get("is_pit_out_lap"):
-            c = comp.get((lp["driver_number"], lp["lap_number"]), "SOFT")
-            adj = t - off.get(c, 0.0)
-            n = lp["driver_number"]
-            if n not in best or adj < best[n][0]:
-                best[n] = (adj, t, c)
+    for x in res:
+        n, t = x["driver_number"], x.get("duration")
+        if not isinstance(t, (int, float)):
+            continue
+        match = [lp for lp in laps if lp["driver_number"] == n and lp.get("lap_duration") and abs(lp["lap_duration"] - t) < 0.005]
+        c = comp.get((n, match[0]["lap_number"]), "SOFT") if match else "SOFT"
+        best[n] = (t - off.get(c, 0.0), t, c)
     raw_best = min(x["duration"] for x in res if isinstance(x.get("duration"), (int, float)))
     fast = min(v[0] for v in best.values())
     return dict(session_key=s["session_key"], raw_best=raw_best, offsets=off,

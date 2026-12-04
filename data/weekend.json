@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T12:06:13.473021+00:00",
+ "generated": "2026-12-04T12:26:36.267563+00:00",
  "sessions": [
   {
    "before": {
@@ -175,110 +175,110 @@
      }
     ],
     "laps": {
-     "CRA": {
-      "time": 89.242,
+     "VER": {
+      "time": 86.381,
       "compound": "MEDIUM",
-      "soft_equiv": 88.785
-     },
-     "SAI": {
-      "time": 87.356,
-      "compound": "MEDIUM",
-      "soft_equiv": 86.899
+      "soft_equiv": 85.924
      },
      "LEC": {
-      "time": 87.65,
-      "compound": "HARD",
-      "soft_equiv": 86.587
-     },
-     "VES": {
-      "time": 87.023,
+      "time": 86.635,
       "compound": "SOFT",
-      "soft_equiv": 87.023
-     },
-     "LIN": {
-      "time": 88.096,
-      "compound": "HARD",
-      "soft_equiv": 87.033
-     },
-     "IWA": {
-      "time": 86.723,
-      "compound": "MEDIUM",
-      "soft_equiv": 86.266
-     },
-     "ALB": {
-      "time": 88.092,
-      "compound": "MEDIUM",
-      "soft_equiv": 87.635
+      "soft_equiv": 86.635
      },
      "HAM": {
-      "time": 87.564,
-      "compound": "HARD",
-      "soft_equiv": 86.501
-     },
-     "VAN": {
-      "time": 88.764,
-      "compound": "MEDIUM",
-      "soft_equiv": 88.307
-     },
-     "HUL": {
-      "time": 87.536,
+      "time": 86.673,
       "compound": "SOFT",
-      "soft_equiv": 87.536
-     },
-     "LAW": {
-      "time": 88.115,
-      "compound": "HARD",
-      "soft_equiv": 87.052
-     },
-     "CAM": {
-      "time": 88.109,
-      "compound": "SOFT",
-      "soft_equiv": 88.109
-     },
-     "BEA": {
-      "time": 87.24,
-      "compound": "SOFT",
-      "soft_equiv": 87.24
-     },
-     "ANT": {
-      "time": 87.539,
-      "compound": "HARD",
-      "soft_equiv": 86.476
-     },
-     "GAS": {
-      "time": 87.283,
-      "compound": "SOFT",
-      "soft_equiv": 87.283
+      "soft_equiv": 86.673
      },
      "PIA": {
       "time": 86.707,
       "compound": "SOFT",
       "soft_equiv": 86.707
      },
+     "IWA": {
+      "time": 86.723,
+      "compound": "MEDIUM",
+      "soft_equiv": 86.266
+     },
+     "ANT": {
+      "time": 86.727,
+      "compound": "SOFT",
+      "soft_equiv": 86.727
+     },
+     "VES": {
+      "time": 87.023,
+      "compound": "SOFT",
+      "soft_equiv": 87.023
+     },
+     "NOR": {
+      "time": 87.057,
+      "compound": "SOFT",
+      "soft_equiv": 87.057
+     },
+     "BEA": {
+      "time": 87.24,
+      "compound": "SOFT",
+      "soft_equiv": 87.24
+     },
+     "GAS": {
+      "time": 87.283,
+      "compound": "SOFT",
+      "soft_equiv": 87.283
+     },
+     "SAI": {
+      "time": 87.356,
+      "compound": "MEDIUM",
+      "soft_equiv": 86.899
+     },
+     "LIN": {
+      "time": 87.38,
+      "compound": "SOFT",
+      "soft_equiv": 87.38
+     },
+     "BOR": {
+      "time": 87.499,
+      "compound": "SOFT",
+      "soft_equiv": 87.499
+     },
+     "HUL": {
+      "time": 87.536,
+      "compound": "SOFT",
+      "soft_equiv": 87.536
+     },
      "COL": {
       "time": 87.583,
       "compound": "SOFT",
       "soft_equiv": 87.583
      },
-     "NOR": {
-      "time": 86.494,
+     "LAW": {
+      "time": 87.751,
       "compound": "SOFT",
-      "soft_equiv": 86.494
+      "soft_equiv": 87.751
      },
-     "VER": {
-      "time": 86.381,
+     "ALB": {
+      "time": 88.092,
       "compound": "MEDIUM",
-      "soft_equiv": 85.924
+      "soft_equiv": 87.635
      },
-     "BOR": {
-      "time": 88.06,
-      "compound": "HARD",
-      "soft_equiv": 86.997
+     "CAM": {
+      "time": 88.109,
+      "compound": "SOFT",
+      "soft_equiv": 88.109
      },
      "PER": {
       "time": 88.741,
       "compound": "MEDIUM",
       "soft_equiv": 88.284
+     },
+     "VAN": {
+      "time": 88.764,
+      "compound": "MEDIUM",
+      "soft_equiv": 88.307
+     },
+     "CRA": {
+      "time": 89.242,
+      "compound": "MEDIUM",
+      "soft_equiv": 88.785
      },
      "BOT": {
       "time": 91.402,
@@ -573,112 +573,112 @@
    "sessions_2026": 16,
    "odds": [
     {
-     "code": "RUS",
-     "team": "Mercedes",
-     "p": 0.2759,
-     "gap": 0.503
-    },
-    {
      "code": "VER",
      "team": "Red Bull Racing",
-     "p": 0.212,
-     "gap": 0.622
+     "p": 0.2923,
+     "gap": 0.429
     },
     {
-     "code": "NOR",
-     "team": "McLaren",
-     "p": 0.146,
-     "gap": 0.753
+     "code": "RUS",
+     "team": "Mercedes",
+     "p": 0.2356,
+     "gap": 0.485
     },
     {
      "code": "ANT",
      "team": "Mercedes",
-     "p": 0.1364,
-     "gap": 0.695
-    },
-    {
-     "code": "HAD",
-     "team": "Red Bull Racing",
-     "p": 0.0643,
-     "gap": 0.923
+     "p": 0.1238,
+     "gap": 0.658
     },
     {
      "code": "PIA",
      "team": "McLaren",
-     "p": 0.0563,
-     "gap": 0.982
+     "p": 0.0993,
+     "gap": 0.789
     },
     {
      "code": "LEC",
      "team": "Ferrari",
-     "p": 0.0509,
-     "gap": 1.059
+     "p": 0.0702,
+     "gap": 0.898
+    },
+    {
+     "code": "HAD",
+     "team": "Red Bull Racing",
+     "p": 0.0611,
+     "gap": 0.828
+    },
+    {
+     "code": "NOR",
+     "team": "McLaren",
+     "p": 0.0591,
+     "gap": 0.914
     },
     {
      "code": "HAM",
      "team": "Ferrari",
-     "p": 0.0428,
-     "gap": 1.102
+     "p": 0.043,
+     "gap": 1.011
     },
     {
      "code": "GAS",
      "team": "Alpine",
-     "p": 0.0068,
-     "gap": 1.589
-    },
-    {
-     "code": "LAW",
-     "team": "Racing Bulls",
-     "p": 0.0046,
-     "gap": 1.666
+     "p": 0.0116,
+     "gap": 1.396
     },
     {
      "code": "LIN",
      "team": "Racing Bulls",
-     "p": 0.0027,
-     "gap": 1.744
+     "p": 0.0019,
+     "gap": 1.765
     },
     {
-     "code": "BOR",
-     "team": "Audi",
-     "p": 0.0007,
-     "gap": 2.008
+     "code": "LAW",
+     "team": "Racing Bulls",
+     "p": 0.0008,
+     "gap": 1.908
     },
     {
      "code": "BEA",
      "team": "Haas F1 Team",
-     "p": 0.0002,
-     "gap": 2.165
+     "p": 0.0004,
+     "gap": 1.966
     },
     {
      "code": "SAI",
      "team": "Williams",
-     "p": 0.0001,
-     "gap": 2.275
+     "p": 0.0003,
+     "gap": 2.077
     },
     {
      "code": "HUL",
      "team": "Audi",
-     "p": 0.0001,
-     "gap": 2.297
+     "p": 0.0003,
+     "gap": 2.104
+    },
+    {
+     "code": "BOR",
+     "team": "Audi",
+     "p": 0.0002,
+     "gap": 2.126
     },
     {
      "code": "COL",
      "team": "Alpine",
      "p": 0.0001,
-     "gap": 2.348
+     "gap": 2.149
     },
     {
      "code": "ALB",
      "team": "Williams",
-     "p": 0.0,
-     "gap": 2.525
+     "p": 0.0001,
+     "gap": 2.331
     },
     {
      "code": "PER",
      "team": "Cadillac",
      "p": 0.0,
-     "gap": 3.453
+     "gap": 3.26
     },
     {
      "code": "ALO",
@@ -696,13 +696,13 @@
      "code": "CAM",
      "team": "Haas F1 Team",
      "p": 0.0,
-     "gap": 3.2
+     "gap": 3.002
     },
     {
      "code": "BOT",
      "team": "Cadillac",
      "p": 0.0,
-     "gap": 3.762
+     "gap": 3.667
     }
    ],
    "odds_full_entry": [
@@ -878,116 +878,116 @@
     {
      "code": "VER",
      "team": "Red Bull Racing",
-     "p": 0.2468,
-     "gap": 0.522
+     "p": 0.3051,
+     "gap": 0.387
     },
     {
      "code": "ANT",
      "team": "Mercedes",
-     "p": 0.2261,
-     "gap": 0.482
+     "p": 0.2119,
+     "gap": 0.456
     },
     {
      "code": "RUS",
      "team": "Mercedes",
-     "p": 0.2038,
-     "gap": 0.504
+     "p": 0.1862,
+     "gap": 0.485
     },
     {
      "code": "NOR",
      "team": "McLaren",
-     "p": 0.1388,
-     "gap": 0.717
+     "p": 0.0736,
+     "gap": 0.829
     },
     {
      "code": "LEC",
      "team": "Ferrari",
-     "p": 0.0565,
-     "gap": 0.985
+     "p": 0.0699,
+     "gap": 0.873
     },
     {
      "code": "PIA",
      "team": "McLaren",
-     "p": 0.041,
-     "gap": 0.979
+     "p": 0.0683,
+     "gap": 0.844
     },
     {
      "code": "HAD",
      "team": "Red Bull Racing",
-     "p": 0.0358,
-     "gap": 0.946
+     "p": 0.0389,
+     "gap": 0.844
     },
     {
      "code": "HAM",
      "team": "Ferrari",
-     "p": 0.0284,
-     "gap": 1.126
+     "p": 0.0277,
+     "gap": 1.063
     },
     {
      "code": "LIN",
      "team": "Racing Bulls",
-     "p": 0.0085,
-     "gap": 1.459
-    },
-    {
-     "code": "LAW",
-     "team": "Racing Bulls",
-     "p": 0.0077,
-     "gap": 1.485
+     "p": 0.0067,
+     "gap": 1.474
     },
     {
      "code": "GAS",
      "team": "Alpine",
-     "p": 0.0032,
-     "gap": 1.69
+     "p": 0.0047,
+     "gap": 1.555
     },
     {
-     "code": "BOR",
-     "team": "Audi",
-     "p": 0.0014,
-     "gap": 1.824
+     "code": "LAW",
+     "team": "Racing Bulls",
+     "p": 0.0025,
+     "gap": 1.653
     },
     {
      "code": "HUL",
      "team": "Audi",
-     "p": 0.0011,
-     "gap": 1.874
+     "p": 0.0018,
+     "gap": 1.739
     },
     {
      "code": "COL",
      "team": "Alpine",
+     "p": 0.0011,
+     "gap": 1.807
+    },
+    {
+     "code": "BOR",
+     "team": "Audi",
      "p": 0.0006,
-     "gap": 1.946
+     "gap": 1.906
     },
     {
      "code": "SAI",
      "team": "Williams",
-     "p": 0.0002,
-     "gap": 2.177
+     "p": 0.0004,
+     "gap": 2.038
     },
     {
      "code": "BEA",
      "team": "Haas F1 Team",
-     "p": 0.0002,
-     "gap": 2.175
+     "p": 0.0003,
+     "gap": 2.037
     },
     {
      "code": "CAM",
      "team": "Haas F1 Team",
      "p": 0.0,
-     "gap": 2.552
+     "gap": 2.413
     },
     {
      "code": "ALB",
      "team": "Williams",
      "p": 0.0,
-     "gap": 2.588
+     "gap": 2.453
     },
     {
      "code": "PER",
      "team": "Cadillac",
      "p": 0.0,
-     "gap": 3.456
+     "gap": 3.321
     },
     {
      "code": "ALO",
@@ -1005,7 +1005,7 @@
      "code": "BOT",
      "team": "Cadillac",
      "p": 0.0,
-     "gap": 3.836
+     "gap": 3.733
     }
    ],
    "odds_full_entry": [
@@ -1177,116 +1177,116 @@
     {
      "code": "VER",
      "team": "Red Bull Racing",
-     "p": 0.25,
-     "gap": 0.377
+     "p": 0.3011,
+     "gap": 0.268
     },
     {
      "code": "RUS",
      "team": "Mercedes",
-     "p": 0.2018,
-     "gap": 0.418
+     "p": 0.1882,
+     "gap": 0.399
     },
     {
      "code": "ANT",
      "team": "Mercedes",
-     "p": 0.1793,
-     "gap": 0.45
+     "p": 0.1691,
+     "gap": 0.429
     },
     {
      "code": "NOR",
      "team": "McLaren",
-     "p": 0.1596,
-     "gap": 0.538
+     "p": 0.0981,
+     "gap": 0.628
     },
     {
      "code": "HAD",
      "team": "Red Bull Racing",
-     "p": 0.0769,
-     "gap": 0.664
+     "p": 0.0907,
+     "gap": 0.568
     },
     {
      "code": "HAM",
      "team": "Ferrari",
-     "p": 0.0491,
-     "gap": 0.848
+     "p": 0.0499,
+     "gap": 0.797
     },
     {
      "code": "LEC",
      "team": "Ferrari",
-     "p": 0.0378,
-     "gap": 0.902
+     "p": 0.0468,
+     "gap": 0.811
     },
     {
      "code": "PIA",
      "team": "McLaren",
-     "p": 0.0274,
-     "gap": 0.924
-    },
-    {
-     "code": "LAW",
-     "team": "Racing Bulls",
-     "p": 0.0093,
-     "gap": 1.243
+     "p": 0.0419,
+     "gap": 0.815
     },
     {
      "code": "GAS",
      "team": "Alpine",
-     "p": 0.0033,
-     "gap": 1.44
+     "p": 0.0047,
+     "gap": 1.331
+    },
+    {
+     "code": "LAW",
+     "team": "Racing Bulls",
+     "p": 0.0037,
+     "gap": 1.379
     },
     {
      "code": "LIN",
      "team": "Racing Bulls",
-     "p": 0.0028,
-     "gap": 1.448
+     "p": 0.0021,
+     "gap": 1.46
     },
     {
      "code": "HUL",
      "team": "Audi",
-     "p": 0.0014,
-     "gap": 1.591
-    },
-    {
-     "code": "BOR",
-     "team": "Audi",
-     "p": 0.0006,
-     "gap": 1.734
+     "p": 0.0021,
+     "gap": 1.483
     },
     {
      "code": "COL",
      "team": "Alpine",
-     "p": 0.0003,
-     "gap": 1.782
+     "p": 0.0005,
+     "gap": 1.67
     },
     {
      "code": "SAI",
      "team": "Williams",
-     "p": 0.0003,
-     "gap": 1.833
+     "p": 0.0005,
+     "gap": 1.722
     },
     {
      "code": "BEA",
      "team": "Haas F1 Team",
-     "p": 0.0002,
-     "gap": 1.849
+     "p": 0.0003,
+     "gap": 1.738
+    },
+    {
+     "code": "BOR",
+     "team": "Audi",
+     "p": 0.0003,
+     "gap": 1.8
     },
     {
      "code": "ALB",
      "team": "Williams",
      "p": 0.0001,
-     "gap": 2.087
+     "gap": 1.978
     },
     {
      "code": "CAM",
      "team": "Haas F1 Team",
      "p": 0.0,
-     "gap": 2.194
+     "gap": 2.082
     },
     {
      "code": "PER",
      "team": "Cadillac",
      "p": 0.0,
-     "gap": 2.943
+     "gap": 2.835
     },
     {
      "code": "ALO",
@@ -1304,7 +1304,7 @@
      "code": "BOT",
      "team": "Cadillac",
      "p": 0.0,
-     "gap": 3.048
+     "gap": 2.953
     }
    ],
    "odds_full_entry": [
