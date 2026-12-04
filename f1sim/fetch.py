@@ -1,0 +1,54 @@
+"""Pull everything the model needs from OpenF1 into data/raw (cached; re-runs only fetch what is missing)."""
+import sys
+
+from . import openf1 as o
+
+RACE_ENDPOINTS = ["laps", "stints", "pit", "race_control", "session_result", "drivers", "weather"]
+ABU_DHABI_CIRCUIT = 70
+
+
+def season_sessions(year):
+    return o.get("sessions", f"year={year}", refresh=(year == 2026))
+
+
+def fetch_all(log=print):
+    s26 = season_sessions(2026)
+    for s in s26:
+        k, name = s["session_key"], s["session_name"]
+        if name in ("Race", "Sprint"):
+            for ep in RACE_ENDPOINTS:
+                d = o.get(ep, f"session_key={k}")
+                log(f"{s['date_start'][:10]} {s['location']:<14} {name:<10} {ep:<15} {len(d)}")
+            o.get("starting_grid", f"session_key={k}")
+        elif name in ("Qualifying", "Sprint Qualifying"):
+            for ep in ("session_result", "starting_grid", "drivers"):
+                d = o.get(ep, f"session_key={k}")
+                log(f"{s['date_start'][:10]} {s['location']:<14} {name:<10} {ep:<15} {len(d)}")
+        elif s["circuit_key"] == ABU_DHABI_CIRCUIT and name.startswith("Practice"):
+            for ep in ("laps", "stints", "drivers", "weather"):
+                d = o.get(ep, f"session_key={k}", refresh=True) if not o.get(ep, f"session_key={k}") else o.get(ep, f"session_key={k}")
+                log(f"{s['date_start'][:10]} {s['location']:<14} {name:<10} {ep:<15} {len(d)}")
+    # Yas Marina history (OpenF1 coverage starts in 2023)
+    for year in (2023, 2024, 2025):
+        for s in season_sessions(year):
+            if s["circuit_key"] != ABU_DHABI_CIRCUIT:
+                continue
+            k, name = s["session_key"], s["session_name"]
+            if name == "Race":
+                for ep in RACE_ENDPOINTS:
+                    d = o.get(ep, f"session_key={k}")
+                    log(f"{year} Yas Marina {name:<10} {ep:<15} {len(d)}")
+            elif name == "Qualifying":
+                d = o.get("session_result", f"session_key={k}")
+                log(f"{year} Yas Marina {name:<10} session_result {len(d)}")
+    # 2025 races at every other circuit: used only to scale 2025 -> 2026 lap times
+    for s in season_sessions(2025):
+        if s["session_name"] == "Race":
+            for ep in ("laps", "stints", "race_control", "session_result"):
+                d = o.get(ep, f"session_key={s['session_key']}")
+                log(f"2025 {s['location']:<14} Race {ep:<15} {len(d)}")
+
+
+if __name__ == "__main__":
+    fetch_all()
+    print("done", file=sys.stderr)

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abu Dhabi GP 2026 Race Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a timing-screen. Tower on the left, circuit on the right, transport bar under both, analysis below. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0f15;
+  --panel: #111922;
+  --panel-2: #17212c;
+  --line: #243140;
+  --text: #e9eff5;
+  --muted: #8d9cad;
+  --accent: #35c2c7;          /* Yas Marina turquoise */
+  --accent-dim: #1d5f66;
+  --green: #3fce74;
+  --yellow: #f6c51c;
+  --red: #f0484b;
+  --soft: #ff5350;
+  --medium: #ffd43b;
+  --hard: #f3f4f6;
+  --display: "Titillium Web", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--display); font-size: 15px; line-height: 1.45; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 18px 20px 48px; display: flex; flex-direction: column; gap: 16px; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.eyebrow { margin: 0 0 2px; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 700; text-wrap: balance; }
+h1 span { color: var(--accent); font-weight: 600; }
+h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; text-wrap: balance; }
+h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+p { margin: 0; }
+.sub { color: var(--muted); font-size: 14px; max-width: 70ch; }
+
+.scenarios { display: flex; flex-wrap: wrap; gap: 8px; }
+.scenarios button { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; text-align: left; line-height: 1.2; }
+.scenarios button b { display: block; font-weight: 600; font-size: 14px; }
+.scenarios button small { color: var(--muted); font-size: 12px; font-family: var(--mono); }
+.scenarios button[aria-checked="true"] { border-color: var(--accent); background: #10262b; }
+.scenarios button:hover { border-color: var(--accent-dim); }
+
+.stage { display: grid; grid-template-columns: 318px minmax(0, 1fr); gap: 14px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+
+/* timing tower */
+.tower { padding: 8px 8px 10px; }
+.tower-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 8px; }
+.tower-head h3 { margin: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { background: none; border: 0; padding: 3px 9px; font-size: 12px; cursor: pointer; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); }
+.rows { position: relative; }
+.row { position: absolute; left: 0; right: 0; height: 24px; display: grid; grid-template-columns: 24px 5px 44px 1fr 46px 26px; align-items: center; gap: 6px;
+  padding: 0 6px; border-radius: 4px; transition: transform .45s cubic-bezier(.2,.7,.2,1), background .2s; cursor: pointer; font-family: var(--mono); font-size: 13px; }
+.row:hover { background: var(--panel-2); }
+.row.sel { background: #173038; }
+.row .pos { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row .bar { width: 4px; height: 16px; border-radius: 2px; }
+.row .code { font-weight: 600; letter-spacing: .02em; }
+.row .gap { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+.row .gap.pit { color: var(--accent); font-weight: 600; }
+.row .tyre { display: flex; align-items: center; gap: 4px; justify-content: flex-end; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chip { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--c); color: var(--c); font-size: 9px; font-weight: 600; display: inline-grid; place-items: center; line-height: 1; flex: none; }
+.row .stops { color: var(--muted); font-size: 11px; text-align: right; }
+.row.out { opacity: .45; }
+.row.out .gap { color: var(--red); }
+
+/* circuit */
+.mapcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 10px 14px; }
+.hud .lap { font-size: 26px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.hud .lap small { font-size: 15px; color: var(--muted); font-weight: 600; }
+.flag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px 4px 8px; border-radius: 999px; font-weight: 700; font-size: 13px; letter-spacing: .05em; border: 1px solid var(--fc); color: var(--fc); }
+.flag i { width: 10px; height: 10px; border-radius: 2px; background: var(--fc); }
+.kv { display: flex; flex-direction: column; line-height: 1.15; }
+.kv span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.kv b { font-family: var(--mono); font-weight: 500; font-size: 15px; font-variant-numeric: tabular-nums; }
+.hud .spacer { flex: 1; }
+.mapbox { position: relative; overflow: hidden; }
+canvas#map { display: block; width: 100%; aspect-ratio: 2.05 / 1; border-radius: 10px; }
+.tip { position: absolute; pointer-events: none; background: #05090dee; border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font-size: 12px; line-height: 1.35; white-space: nowrap; display: none; z-index: 3; }
+.tip b { font-family: var(--mono); }
+.hold { position: absolute; inset: 0; display: none; place-items: center; background: #0a0f15cc; text-align: center; padding: 20px; }
+.hold div { border: 1px solid var(--red); color: var(--text); border-radius: 10px; padding: 16px 22px; background: #1b1114; max-width: 44ch; }
+.hold b { color: var(--red); letter-spacing: .06em; display: block; font-size: 18px; }
+.feed { padding: 10px 14px; height: 104px; overflow-y: auto; }
+.feed ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.feed li { display: grid; grid-template-columns: 52px 1fr; gap: 10px; font-size: 13.5px; border-left: 3px solid var(--k, var(--line)); padding-left: 8px; }
+.feed li span { font-family: var(--mono); color: var(--muted); font-size: 12px; padding-top: 1px; }
+
+/* transport */
+.transport { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 12px 14px; align-items: center; padding: 10px 14px; }
+.btn { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; cursor: pointer; font-weight: 600; min-width: 86px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #04262a; }
+.btn:hover { filter: brightness(1.12); }
+.speeds { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.speeds button { background: none; border: 0; padding: 7px 10px; cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.speeds button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); }
+.scrub { position: relative; height: 34px; }
+.scrub canvas { position: absolute; left: 0; top: 0; width: 100%; height: 34px; }
+.scrub input { position: absolute; inset: 0; width: 100%; height: 34px; margin: 0; opacity: 0; cursor: pointer; }
+.runtime { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* analysis */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+.card { padding: 16px 18px; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.grid2 { align-items: start; }
+.seq { display: flex; align-items: center; gap: 3px; }
+.seq small { color: var(--muted); margin-left: 6px; font-size: 11.5px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.tile b { display: block; font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile span { color: var(--muted); font-size: 13px; }
+.bars { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; font-family: var(--mono); font-size: 13px; }
+.bars .who { display: flex; align-items: center; gap: 7px; }
+.sw { width: 4px; height: 14px; border-radius: 2px; flex: none; }
+.bars .track { height: 12px; position: relative; border-left: 1px solid var(--line); }
+.bars .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 1px; }
+.bars .val { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 4px 8px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--line); }
+td { font-family: var(--mono); border-bottom: 1px solid #1a2531; }
+th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
+td .who { display: inline-flex; align-items: center; gap: 7px; }
+.heat { display: grid; gap: 2px; font-family: var(--mono); font-size: 11px; align-items: center; min-width: 620px; }
+.heat .h { color: var(--muted); text-align: center; }
+.heat .n { display: flex; align-items: center; gap: 6px; padding-right: 6px; font-size: 12px; }
+.heat .c { height: 17px; border-radius: 2px; background: var(--accent); }
+.legend { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; margin-top: 10px; }
+.legend i { display: inline-block; width: 120px; height: 10px; border-radius: 2px; background: linear-gradient(90deg, #35c2c710, #35c2c7); border: 1px solid var(--line); }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 28px; }
+.notes li { margin: 0 0 7px; }
+.notes ul { margin: 0; padding-left: 18px; color: #c9d3de; font-size: 14px; }
+.foot { color: var(--muted); font-size: 12.5px; }
+
+@media (max-width: 900px) {
+  .stage { grid-template-columns: 1fr; }
+  .mapcol { order: -1; }
+  .transport { grid-template-columns: auto minmax(0, 1fr); }
+  .speeds { justify-self: start; max-width: 100%; overflow-x: auto; }
+  .scrub, .runtime { grid-column: 1 / -1; }
+  h1 { font-size: 24px; }
+}
+@media (max-width: 640px) {
+  canvas#map { aspect-ratio: 0.72 / 1; }
+  .wrap { padding: 14px 16px 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .row { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1>Abu Dhabi Grand Prix 2026 <span>simulated race</span></h1>
+    </div>
+    <div class="scenarios" id="scenarios" role="radiogroup" aria-label="Simulated race to play"></div>
+  </header>
+  <p class="sub" id="scnote"></p>
+
+  <section class="stage">
+    <div class="panel tower">
+      <div class="tower-head">
+        <h3>Timing</h3>
+        <div class="seg" role="group" aria-label="Gap display">
+          <button id="mode-gap" aria-pressed="true">Leader</button><button id="mode-int" aria-pressed="false">Interval</button>
+        </div>
+      </div>
+      <div class="rows" id="rows"></div>
+    </div>
+    <div class="mapcol">
+      <div class="panel hud">
+        <div class="lap" id="lap">LAP 1 <small>/ 58</small></div>
+        <div class="flag" id="flag" style="--fc: var(--green)"><i></i><span>GREEN</span></div>
+        <div class="spacer"></div>
+        <div class="kv"><span>Race clock</span><b id="clock">0:00:00</b></div>
+        <div class="kv"><span>Yas Marina time</span><b id="local">17:00</b></div>
+        <div class="kv"><span>Light</span><b id="light">Daylight</b></div>
+        <div class="seg" role="group" aria-label="Car labels">
+          <button data-lab="10" aria-pressed="true">Top 10</button><button data-lab="99" aria-pressed="false">All</button><button data-lab="0" aria-pressed="false">None</button>
+        </div>
+      </div>
+      <div class="panel mapbox">
+        <canvas id="map" aria-label="Animated circuit map with all cars"></canvas>
+        <div class="tip" id="tip"></div>
+        <div class="hold" id="hold"><div><b>RED FLAG</b>Race suspended. The cars line up and the stoppage is skipped here. Racing resumes with a standing restart.</div></div>
+      </div>
+      <div class="panel transport">
+        <button class="btn primary" id="play">Play</button>
+        <div class="speeds" id="speeds" role="group" aria-label="Playback speed"></div>
+        <div class="scrub"><canvas id="strip"></canvas><input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Race time"></div>
+        <div class="runtime" id="runtime"></div>
+      </div>
+      <div class="panel feed" aria-live="off"><ol id="feed"></ol></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="mc-title"></h2>
+    <p class="sub" id="mc-sub"></p>
+  </section>
+  <section class="tiles" id="tiles"></section>
+  <section class="grid2">
+    <div class="stack">
+      <div class="panel card"><h3>Win probability</h3><div class="bars" id="winbars"></div></div>
+      <div class="panel card"><h3>Planned pit strategies</h3><div class="bars" id="stratbars"></div></div>
+      <div class="panel card"><h3>Pole position odds (qualifying not yet run)</h3><div class="bars" id="polebars"></div></div>
+    </div>
+    <div class="panel card"><h3 id="res-title">Result of the race shown above</h3><div class="scroll"><table id="result"></table></div></div>
+  </section>
+  <section class="panel card">
+    <h3>Where each driver finishes across all simulations</h3>
+    <div class="scroll"><div class="heat" id="heat"></div></div>
+    <div class="legend"><span>0%</span><i></i><span id="heatmax"></span><span>share of simulations finishing in that position (retirements count as the position they are classified in)</span></div>
+  </section>
+  <section class="panel card">
+    <h3>Odds by driver</h3>
+    <div class="scroll"><table id="odds"></table></div>
+  </section>
+  <section class="panel card">
+    <h3>How this was built, and what it cannot know</h3>
+    <div class="notes" id="notes"></div>
+  </section>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const TR = D.track, NP = TR.x.length - 1, PIT = TR.pit, MP = PIT.x.length - 1;
+const LAPS = D.circuit.laps, REF = D.circuit.ref_lap;
+const TYRE = { S: ["var(--soft)", "#ff5350"], M: ["var(--medium)", "#ffd43b"], H: ["var(--hard)", "#f3f4f6"] };
+const GRID_GAP = 8 / TR.length_m;            // grid slots are 8 m apart
+const RACE_START_LOCAL = 17 * 60;            // 17:00 at Yas Marina (13:00 UTC)
+const SUNSET_LOCAL = 17 * 60 + 34;           // sunset in Abu Dhabi on 6 December, about 17:34
+
+/* ---------- circuit geometry helpers ---------- */
+function lerpArr(a, f, n) { const i = Math.min(n - 1, Math.max(0, Math.floor(f * n))); const u = f * n - i; return a[i] + (a[i + 1] - a[i]) * u; }
+function wrap01(d) { d %= 1; return d < 0 ? d + 1 : d; }
+function distAtTime(f) {            // lap time fraction -> lap distance fraction, from the 2025 reference lap
+  if (f <= 0) return 0; if (f >= 1) return 1;
+  let lo = 0, hi = NP;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (TR.tf[m] <= f) lo = m; else hi = m; }
+  const span = TR.tf[hi] - TR.tf[lo] || 1e-9;
+  return (lo + (f - TR.tf[lo]) / span) / NP;
+}
+function timeAtDist(d) { return lerpArr(TR.tf, Math.min(1, Math.max(0, d)), NP); }
+const TF_ENTRY = timeAtDist(PIT.entry_frac), TF_EXIT = timeAtDist(PIT.exit_frac);
+let U_LINE = 0.18;
+(function () { let best = 1e18; for (let k = 0; k <= MP; k++) { const dx = PIT.x[k] - TR.x[0], dy = PIT.y[k] - TR.y[0]; const q = dx * dx + dy * dy; if (q < best) { best = q; U_LINE = k / MP; } } })();
+const U_BOX = Math.max(PIT.box_frac, U_LINE + 0.05);
+const LANE_OUT = (D.circuit.lane_time - D.circuit.stop_ref) * (1 - U_LINE);
+
+/* ---------- scenario preparation ---------- */
+let SC = null, CARS = [], TEND = 0, PERIODS = [], HOLDS = [];
+function prep(s) {
+  SC = s;
+  const second = {}; const seen = {};
+  D.drivers.forEach((d, i) => { second[i] = !!seen[d.team]; seen[d.team] = true; });
+  const standing = { 1: s.grid };            // lap number -> order on the grid
+  const redEnd = {};
+  s.periods.forEach(p => { if (p.kind === "RED" && p.grid) { standing[p.lap0 + 1] = p.grid; redEnd[p.lap0] = p.grid; } });
+  CARS = s.cars.map((c, i) => {
+    const n = c.dnf ? c.T.length : Math.min(c.laps, c.T.length);
+    const T = c.T.slice(0, n);
+    const pitIn = {}, pitOut = {};
+    c.pits.forEach(p => { pitIn[p.lap] = p; pitOut[p.lap + 1] = p; });
+    return { i, d: D.drivers[i], second: second[i], T, n, pitIn, pitOut, dnf: c.dnf, stints: c.stints,
+      finish: c.dnf ? null : T[n - 1], rank: s.order.indexOf(i), res: s.result[s.order.indexOf(i)],
+      slot: lap => (standing[lap] ? standing[lap].indexOf(i) : -1), endSlot: lap => (redEnd[lap] ? redEnd[lap].indexOf(i) : -1) };
+  });
+  TEND = s.t_win + 45;
+  PERIODS = s.periods.map(p => ({ kind: p.kind, tInc: p.t_inc, tDeploy: p.t_deploy, tEnd: p.t_end, lap0: p.lap0, lap1: p.lap1 }));
+  HOLDS = PERIODS.filter(p => p.kind === "RED").map(p => ({ t: p.tEnd, done: false }));
+}
+
+/* position of one car at race time t */
+function carState(c, t) {
+  const T = c.T, n = c.n;
+  if (c.dnf && t >= c.dnf.t) {
+    const L = c.dnf.lap - 1, d = distAtTime(c.dnf.frac);
+    return { prog: L + d, d, out: true, since: t - c.dnf.t };
+  }
+  if (!c.dnf && t >= T[n - 1]) {        // took the flag: cool-down lap
+    const d = distAtTime(Math.min(0.999, (t - T[n - 1]) / (REF * 1.5)));
+    return { prog: n + 1e-7 * (20000 - T[n - 1]), d, done: true, since: t - T[n - 1] };
+  }
+  let lo = 0, hi = Math.max(n - 1, 0);
+  if (n === 0 || t < T[0]) hi = 0; else { while (lo < hi) { const m = (lo + hi) >> 1; if (T[m] <= t) lo = m + 1; else hi = m; } }
+  const L = hi, lap = L + 1;
+  const t0 = L > 0 ? T[L - 1] : 0;
+  const t1 = L < n ? T[L] : t0 + REF * 1.05;      // lap in progress when the car retires
+  const dur = t1 - t0, tt = Math.max(0, t - t0);
+  const slot = c.slot(lap);
+  if (slot >= 0) {                                 // standing start from a grid slot
+    const d0 = -(slot + 1) * GRID_GAP;
+    const d = d0 + (1 - d0) * distAtTime(tt / dur) * (1 - Math.exp(-tt / 2.6));
+    return { prog: L + d, d: wrap01(d) };
+  }
+  const es = c.endSlot(lap);
+  if (es >= 0) {                                   // red flag: drive round slowly and line up
+    const d = distAtTime(tt / dur) * (1 - (es + 1) * GRID_GAP);
+    return { prog: L + d, d };
+  }
+  const po = c.pitOut[lap];
+  if (po) {                                        // out-lap: pit lane, stop, rejoin
+    const Dp = Math.min(dur * 0.85, LANE_OUT + po.stop);
+    if (tt < Dp) {
+      const drive = Dp - po.stop, d1 = drive * (U_BOX - U_LINE) / (1 - U_LINE);
+      let u, stopped = false;
+      if (tt < d1) u = U_LINE + (U_BOX - U_LINE) * tt / d1;
+      else if (tt < d1 + po.stop) { u = U_BOX; stopped = true; }
+      else u = U_BOX + (1 - U_BOX) * (tt - d1 - po.stop) / Math.max(drive - d1, 1e-6);
+      const d = PIT.exit_frac * (u - U_LINE) / (1 - U_LINE);
+      return { prog: L + d, d, pit: true, u, stopped };
+    }
+    const d = distAtTime(TF_EXIT + (1 - TF_EXIT) * (tt - Dp) / (dur - Dp));
+    return { prog: L + d, d };
+  }
+  if (c.pitIn[lap] && L < n) {                     // in-lap: peel off into the pit lane
+    const tn = dur - D.circuit.pit_in, te = TF_ENTRY * tn;
+    if (tt >= te) {
+      const u = U_LINE * (tt - te) / Math.max(dur - te, 1e-6);
+      const d = PIT.entry_frac + (1 - PIT.entry_frac) * (u / U_LINE);
+      return { prog: L + d, d, pit: true, u };
+    }
+    const d = distAtTime(tt / tn);
+    return { prog: L + d, d };
+  }
+  const d = distAtTime(tt / dur);
+  return { prog: L + d, d };
+}
+function xyOf(st) {
+  if (st.pit) return [lerpArr(PIT.x, st.u, MP), lerpArr(PIT.y, st.u, MP)];
+  const d = wrap01(st.d);
+  return [lerpArr(TR.x, d, NP), lerpArr(TR.y, d, NP)];
+}
+function timeAtProg(c, prog, tMax) {     // when did car c reach this progress? (bisection on its position function)
+  let lo = 0, hi = tMax;
+  for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (carState(c, m).prog < prog) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+function tyreAt(c, lap) {
+  let cur = c.stints[0];
+  for (const s of c.stints) if (s[1] <= lap) cur = s;
+  return { comp: cur[0], age: lap - cur[1] };
+}
+function flagAt(t) {
+  if (t >= SC.t_win) return ["CHEQUERED FLAG", "#e9eff5"];
+  for (const p of PERIODS) {
+    if (p.kind === "RED" && t >= p.tInc && t < p.tEnd) return ["RED FLAG", "var(--red)"];
+    if (t >= p.tDeploy && t < p.tEnd) return p.kind === "SC" ? ["SAFETY CAR", "var(--yellow)"] : ["VIRTUAL SAFETY CAR", "var(--yellow)"];
+    if (t >= p.tInc && t < p.tDeploy) return ["YELLOW FLAG", "var(--yellow)"];
+  }
+  for (const c of CARS) if (c.dnf && t >= c.dnf.t && t < c.dnf.t + 25) return ["YELLOW FLAG", "var(--yellow)"];
+  return ["GREEN FLAG", "var(--green)"];
+}
+
+/* ---------- playback state ---------- */
+let now = 0, playing = false, speed = 30, lastFrame = 0, holdUntil = 0, gapMode = "gap", labelTop = 10, selected = -1;
+let lastTower = -1, lastFeedCount = -1, frameStates = [], hover = null;
+const SPEEDS = [1, 5, 15, 30, 60, 120];
+
+/* ---------- timing tower ---------- */
+const rowsEl = $("rows");
+let rowEls = [];
+function buildRows() {
+  rowsEl.innerHTML = ""; rowsEl.style.height = CARS.length * 25 + "px";
+  rowEls = CARS.map(c => {
+    const el = document.createElement("div"); el.className = "row"; el.tabIndex = 0; el.setAttribute("role", "button");
+    el.innerHTML = `<span class="pos"></span><span class="bar" style="background:${c.d.colour}"></span><span class="code">${c.d.code}</span><span class="gap"></span><span class="tyre"></span><span class="stops"></span>`;
+    el.title = `${c.d.name} · ${c.d.team}`;
+    const pick = () => { selected = selected === c.i ? -1 : c.i; lastTower = -1; };
+    el.addEventListener("click", pick); el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    rowsEl.appendChild(el);
+    return el;
+  });
+}
+function fmtGap(g) { return g >= 60 ? `+${Math.floor(g / 60)}:${(g % 60).toFixed(1).padStart(4, "0")}` : `+${g.toFixed(1)}`; }
+function ranking(t) {
+  const st = CARS.map(c => ({ c, s: carState(c, t) }));
+  st.sort((a, b) => {
+    if (!!a.s.out !== !!b.s.out) return a.s.out ? 1 : -1;
+    return b.s.prog - a.s.prog;
+  });
+  return st;
+}
+function updateTower(t, st) {
+  const lead = st[0];
+  st.forEach((e, k) => {
+    const c = e.c, s = e.s, el = rowEls[c.i];
+    el.style.transform = `translateY(${k * 25}px)`;
+    el.classList.toggle("out", !!s.out); el.classList.toggle("sel", selected === c.i);
+    const ch = el.children;
+    ch[0].textContent = k + 1;
+    let gap = "", cls = "gap";
+    const lapNo = Math.min(LAPS, Math.floor(Math.max(s.prog, 0)) + 1);
+    if (s.out) gap = "OUT";
+    else if (s.done) gap = k === 0 ? "WINNER" : c.res.gap.replace("s", "");
+    else if (s.pit) { gap = s.stopped ? "IN BOX" : "PIT"; cls = "gap pit"; }
+    else if (k === 0) gap = t <= 0 ? "POLE" : "LEADER";
+    else {
+      const ref = gapMode === "gap" ? lead : st[k - 1];
+      if (ref.s.out) gap = "";
+      else if (ref.s.done && ref.c.finish != null) gap = fmtGap(Math.max(0, t - ref.c.finish + (ref.c.n - s.prog) * REF * 0));
+      else {
+        const dl = ref.s.prog - s.prog;
+        if (dl >= 1) gap = `+${Math.floor(dl)} LAP`;
+        else if (t <= 0) gap = "";
+        else gap = fmtGap(Math.max(0, t - timeAtProg(ref.c, s.prog, t)));
+      }
+    }
+    ch[3].textContent = gap; ch[3].className = cls;
+    const ty = tyreAt(c, Math.min(lapNo, Math.max(c.n, 1)));
+    ch[4].innerHTML = s.out ? "" : `${ty.age}<i class="chip" style="--c:${TYRE[ty.comp][0]}">${ty.comp}</i>`;
+    const stops = c.pits_done(t);
+    ch[5].textContent = stops ? stops + "×" : "";
+  });
+}
+
+/* ---------- circuit drawing ---------- */
+const cv = $("map"), ctx = cv.getContext("2d");
+let VW = 0, VH = 0, view = null;
+function fit() {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  VW = r.width; VH = r.height; cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // rotate the circuit a quarter turn when the box is wider than tall
+  const rot = VW > VH;
+  const pts = [];
+  for (let k = 0; k <= NP; k++) pts.push(rot ? [TR.y[k], TR.x[k]] : [TR.x[k], -TR.y[k]]);
+  for (let k = 0; k <= MP; k++) pts.push(rot ? [PIT.y[k], PIT.x[k]] : [PIT.x[k], -PIT.y[k]]);
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  pts.forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  const pad = 34, sc = Math.min((VW - 2 * pad) / (x1 - x0), (VH - 2 * pad) / (y1 - y0));
+  const ox = (VW - (x1 - x0) * sc) / 2, oy = (VH - (y1 - y0) * sc) / 2;
+  view = { rot, map: (x, y) => rot ? [ox + (y - x0) * sc, oy + (x - y0) * sc] : [ox + (x - x0) * sc, oy + (-y - y0) * sc], sc };
+  const sx = $("strip"), sr = sx.getBoundingClientRect();
+  sx.width = Math.round(sr.width * dpr); sx.height = Math.round(34 * dpr);
+}
+function pathOf(xs, ys, n) { ctx.beginPath(); for (let k = 0; k <= n; k++) { const p = view.map(xs[k], ys[k]); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } }
+function skyColours(t) {
+  const m = RACE_START_LOCAL + t / 60, k = Math.min(1, Math.max(0, (m - (SUNSET_LOCAL - 25)) / 50));   // 0 daylight .. 1 night
+  const mix = (a, b) => Math.round(a + (b - a) * k);
+  return [`rgb(${mix(34, 9)},${mix(50, 14)},${mix(72, 21)})`, `rgb(${mix(58, 12)},${mix(52, 18)},${mix(66, 26)})`, k];
+}
+function draw(t, st) {
+  if (!view) return;
+  const [c1, c2] = skyColours(t);
+  const g = ctx.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, c1); g.addColorStop(1, c2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+  const fl = flagAt(t)[0];
+  const edge = fl.includes("RED") ? "#f0484b" : (fl.includes("SAFETY") || fl.includes("YELLOW")) ? "#f6c51c" : "#5d6f82";
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  pathOf(PIT.x, PIT.y, MP); ctx.strokeStyle = "#3a4a5b"; ctx.lineWidth = 4; ctx.stroke();
+  pathOf(TR.x, TR.y, NP); ctx.closePath(); ctx.strokeStyle = edge; ctx.lineWidth = 11; ctx.stroke();
+  pathOf(TR.x, TR.y, NP); ctx.closePath(); ctx.strokeStyle = "#1c2733"; ctx.lineWidth = 8; ctx.stroke();
+  // start/finish line and labels
+  const a = view.map(TR.x[0], TR.y[0]), b = view.map(TR.x[3], TR.y[3]);
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), nx = -Math.sin(ang), ny = Math.cos(ang);
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(a[0] - nx * 9, a[1] - ny * 9); ctx.lineTo(a[0] + nx * 9, a[1] + ny * 9); ctx.stroke();
+  const pb = view.map(PIT.x[Math.round(MP * U_BOX)], PIT.y[Math.round(MP * U_BOX)]);
+  const side = Math.sign((pb[0] - a[0]) * nx + (pb[1] - a[1]) * ny) || 1;
+  ctx.font = "600 11px 'Titillium Web', sans-serif"; ctx.fillStyle = "#9fb0c2"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("START / FINISH", a[0] - nx * side * 24, a[1] - ny * side * 24);
+  ctx.fillText("PIT LANE", pb[0] + nx * side * 16, pb[1] + ny * side * 16);
+  // direction of travel arrow
+  const q = view.map(TR.x[40], TR.y[40]), q2 = view.map(TR.x[46], TR.y[46]), qa = Math.atan2(q2[1] - q[1], q2[0] - q[0]);
+  ctx.save(); ctx.translate(q[0] - Math.sin(qa) * -side * 16, q[1] + Math.cos(qa) * -side * 16); ctx.rotate(qa); ctx.strokeStyle = "#9fb0c2"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(9, 0); ctx.moveTo(4, -4); ctx.lineTo(9, 0); ctx.lineTo(4, 4); ctx.stroke(); ctx.restore();
+
+  // safety car
+  const scp = PERIODS.find(p => p.kind === "SC" && t >= p.tDeploy && t < p.tEnd - 18);
+  if (scp && st.length && !st[0].s.out) {
+    const d = wrap01(st[0].s.d + 0.012), p = view.map(lerpArr(TR.x, d, NP), lerpArr(TR.y, d, NP));
+    ctx.fillStyle = "#f6c51c"; ctx.strokeStyle = "#0a0f15"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p[0], p[1] - 7); ctx.lineTo(p[0] + 7, p[1]); ctx.lineTo(p[0], p[1] + 7); ctx.lineTo(p[0] - 7, p[1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f6c51c"; ctx.font = "700 10px 'IBM Plex Mono', monospace"; ctx.fillText("SC", p[0], p[1] - 14);
+  }
+  // cars, back of the field first so the leaders sit on top
+  frameStates = [];
+  const labels = [];
+  for (let k = st.length - 1; k >= 0; k--) {
+    const { c, s } = st[k];
+    if (s.out && s.since > 30) continue;
+    const xy = xyOf(s), p = view.map(xy[0], xy[1]);
+    let alpha = 1;
+    if (s.done) alpha = Math.max(0, 1 - s.since / 40);
+    if (alpha <= 0) continue;
+    frameStates.push({ c, s, k, p });
+    ctx.globalAlpha = alpha;
+    const r = selected === c.i ? 8 : s.pit ? 5 : 6.5;
+    if (s.out) {
+      ctx.strokeStyle = c.d.colour; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(p[0] - 5, p[1] - 5); ctx.lineTo(p[0] + 5, p[1] + 5); ctx.moveTo(p[0] + 5, p[1] - 5); ctx.lineTo(p[0] - 5, p[1] + 5); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.2832); ctx.fillStyle = c.d.colour; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = selected === c.i ? "#ffffff" : "#0a0f15"; ctx.stroke();
+      if (c.second) { ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, 6.2832); ctx.fillStyle = "#0a0f15"; ctx.fill(); }
+    }
+    if (selected === c.i || k < labelTop || s.out) labels.push({ p, r, code: c.d.code, k, sel: selected === c.i, alpha });
+    ctx.globalAlpha = 1;
+  }
+  // labels: leaders first, each takes the first free corner around its car
+  labels.sort((x, y) => (y.sel - x.sel) || (x.k - y.k));
+  const placed = [];
+  ctx.font = "600 10.5px 'IBM Plex Mono', monospace"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  for (const L of labels) {
+    const w = ctx.measureText(L.code).width + 6, h = 13, o = L.r + 3;
+    const spots = [[o, -h - 2], [o, 3], [-o - w, -h - 2], [-o - w, 3], [-w / 2, -o - h - 2], [-w / 2, o + 2]];
+    for (const [dx, dy] of spots) {
+      const x = L.p[0] + dx, y = L.p[1] + dy;
+      if (x < 2 || y < 2 || x + w > VW - 2 || y + h > VH - 2) continue;
+      if (placed.some(q => x < q[0] + q[2] && x + w > q[0] && y < q[1] + q[3] && y + h > q[1])) continue;
+      placed.push([x, y, w, h]);
+      ctx.globalAlpha = L.alpha; ctx.fillStyle = "#0a0f15d9"; ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "#e9eff5"; ctx.fillText(L.code, x + 3, y + h / 2 + 0.5);
+      break;
+    }
+  }
+  ctx.globalAlpha = 1; ctx.textAlign = "center";
+}
+/* scrubber strip: laps, neutralisations, retirements */
+function drawStrip(t) {
+  const sx = $("strip"), c = sx.getContext("2d"), dpr = window.devicePixelRatio || 1, W = sx.width / dpr, H = 34;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const X = v => 6 + (W - 12) * v / TEND;
+  c.fillStyle = "#1a2531"; c.fillRect(6, 13, W - 12, 8);
+  PERIODS.forEach(p => { c.fillStyle = p.kind === "RED" ? "#f0484b" : p.kind === "SC" ? "#f6c51c" : "#f6c51c88"; c.fillRect(X(p.tInc), 13, Math.max(3, X(p.tEnd) - X(p.tInc)), 8); });
+  c.fillStyle = "#35c2c7"; c.fillRect(6, 13, X(Math.min(t, TEND)) - 6, 8);
+  PERIODS.forEach(p => { c.fillStyle = p.kind === "RED" ? "#f0484b" : p.kind === "SC" ? "#f6c51c" : "#f6c51c88"; c.fillRect(X(p.tInc), 15, Math.max(3, X(p.tEnd) - X(p.tInc)), 4); });
+  const lead = CARS[SC.order[0]];
+  c.font = "10px 'IBM Plex Mono', monospace"; c.textAlign = "center"; c.fillStyle = "#8d9cad";
+  for (let lap = 10; lap <= LAPS; lap += 10) { const x = X(lead.T[lap - 1]); c.fillRect(x, 23, 1, 4); c.fillText("L" + lap, x, 33); }
+  CARS.forEach(k => { if (k.dnf) { c.fillStyle = "#f0484b"; c.fillRect(X(k.dnf.t) - 1, 6, 2, 6); } });
+  c.fillStyle = "#e9eff5"; c.beginPath(); c.arc(X(Math.min(t, TEND)), 17, 6, 0, 6.2832); c.fill();
+}
+
+/* ---------- HUD, feed ---------- */
+const KCOL = { sc: "var(--yellow)", vsc: "var(--yellow)", red: "var(--red)", dnf: "var(--red)", green: "var(--green)", pit: "var(--accent)", flag: "#e9eff5", pass: "#5d6f82", start: "#5d6f82" };
+function hms(t) { t = Math.max(0, t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = Math.floor(t % 60); return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; }
+function updateHud(t, st) {
+  const lead = st.find(e => !e.s.out) || st[0];
+  const lap = Math.min(LAPS, Math.floor(Math.max(0, lead.s.prog)) + 1);
+  $("lap").innerHTML = `LAP ${lap} <small>/ ${LAPS}</small>`;
+  const [txt, col] = flagAt(t);
+  const f = $("flag"); f.style.setProperty("--fc", col); f.lastElementChild.textContent = txt;
+  $("clock").textContent = hms(Math.min(t, SC.t_win));
+  const m = RACE_START_LOCAL + Math.min(t, SC.t_win) / 60;
+  $("local").textContent = `${Math.floor(m / 60)}:${String(Math.floor(m % 60)).padStart(2, "0")}`;
+  $("light").textContent = m < SUNSET_LOCAL - 12 ? "Daylight" : m < SUNSET_LOCAL + 22 ? "Dusk" : "Floodlit night";
+  const shown = SC.events.filter(e => e.t <= t);
+  if (shown.length !== lastFeedCount) {
+    lastFeedCount = shown.length;
+    $("feed").innerHTML = shown.slice(-60).reverse().map(e => `<li style="--k:${KCOL[e.kind] || "var(--line)"}"><span>LAP ${e.lap}</span>${e.text}</li>`).join("") || `<li><span>GRID</span>Cars are on the grid. Press Play for lights out.</li>`;
+  }
+  $("scrub").value = Math.round(1000 * Math.min(t, TEND) / TEND);
+  $("scrub").setAttribute("aria-valuetext", `Lap ${lap}, ${hms(t)}`);
+}
+
+/* ---------- main loop ---------- */
+function render(force) {
+  const st = ranking(now);
+  draw(now, st);
+  drawStrip(now);
+  const bucket = Math.floor(performance.now() / 180);
+  if (force || bucket !== lastTower) { lastTower = bucket; updateTower(now, st); updateHud(now, st); if (hover) showTip(); }
+}
+function frame(ts) {
+  if (playing) {
+    const dt = Math.min(0.1, (ts - lastFrame) / 1000);
+    if (ts >= holdUntil) {
+      $("hold").style.display = "none";
+      let next = now + dt * speed;
+      for (const h of HOLDS) if (!h.done && now < h.t && next >= h.t) { next = h.t + 0.01; h.done = true; holdUntil = ts + 5000; $("hold").style.display = "grid"; }
+      now = next;
+      if (now >= TEND) { now = TEND; setPlaying(false); }
+    }
+    render(false);
+  }
+  lastFrame = ts;
+  requestAnimationFrame(frame);
+}
+function setPlaying(p) {
+  playing = p; $("play").textContent = p ? "Pause" : (now >= TEND ? "Replay" : "Play");
+  if (!p) $("hold").style.display = "none";
+}
+function seek(t) { now = Math.max(0, Math.min(TEND, t)); HOLDS.forEach(h => h.done = h.t <= now); holdUntil = 0; $("hold").style.display = "none"; lastFeedCount = -1; render(true); }
+function loadScenario(k) {
+  prep(D.scenarios[k]);
+  CARS.forEach(c => { c.pits_done = t => SC.cars[c.i].pits.filter(p => c.T[p.lap - 1] != null && c.T[p.lap - 1] <= t).length; });
+  [...$("scenarios").children].forEach((b, j) => b.setAttribute("aria-checked", j === k ? "true" : "false"));
+  const s = SC, w = D.drivers[s.order[0]];
+  const kinds = [];
+  if (s.counts.sc) kinds.push(`${s.counts.sc} safety car`); if (s.counts.vsc) kinds.push(`${s.counts.vsc} virtual safety car`); if (s.counts.red) kinds.push(`${s.counts.red} red flag`);
+  $("scnote").textContent = `${s.label}: ${(s.share * 100).toFixed(0)}% of simulations ran this way${s.most_likely ? ", the most common pattern" : ""}. The race shown is the single simulated race of that kind closest to the average finishing order. ` +
+    `${w.name.replace(/\b([A-Z])([A-Z]+)\b/g, (m, a, b) => a + b.toLowerCase())} wins in ${hms(s.t_win)}, with ${kinds.length ? kinds.join(", ") : "no neutralisation"} and ${s.counts.dnf} retirement${s.counts.dnf === 1 ? "" : "s"}.`;
+  buildRows(); buildResult(); selected = -1; setPlaying(false); seek(0); updateRuntime();
+}
+function updateRuntime() {
+  const secs = SC.t_win / speed;
+  $("runtime").textContent = speed === 1 ? `real time, ${hms(SC.t_win)}` : `${speed}× · full race in ${Math.floor(secs / 60)}m ${String(Math.round(secs % 60)).padStart(2, "0")}s`;
+}
+
+/* ---------- hover on the map ---------- */
+function showTip() {
+  const tip = $("tip"); let best = null, bd = 18 * 18;
+  for (const f of frameStates) { const dx = f.p[0] - hover[0], dy = f.p[1] - hover[1], q = dx * dx + dy * dy; if (q < bd) { bd = q; best = f; } }
+  if (!best) { tip.style.display = "none"; return; }
+  const { c, s, k } = best, lapNo = Math.min(LAPS, Math.floor(Math.max(s.prog, 0)) + 1), ty = tyreAt(c, Math.min(lapNo, Math.max(c.n, 1)));
+  const name = { S: "Soft", M: "Medium", H: "Hard" }[ty.comp];
+  tip.innerHTML = `<b>P${k + 1} ${c.d.code}</b> · ${c.d.team}<br>${s.out ? "Retired" : s.pit ? "In the pit lane" : `${name} tyres, ${ty.age} laps old`} · ${rowEls[c.i].children[3].textContent}`;
+  tip.style.display = "block";
+  const w = tip.offsetWidth; tip.style.left = Math.min(VW - w - 6, Math.max(6, best.p[0] + 12)) + "px"; tip.style.top = Math.max(6, best.p[1] - 46) + "px";
+}
+cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); hover = [e.clientX - r.left, e.clientY - r.top]; showTip(); });
+cv.addEventListener("pointerleave", () => { hover = null; $("tip").style.display = "none"; });
+cv.addEventListener("click", () => { if (!hover) return; let best = null, bd = 18 * 18; for (const f of frameStates) { const dx = f.p[0] - hover[0], dy = f.p[1] - hover[1], q = dx * dx + dy * dy; if (q < bd) { bd = q; best = f; } } selected = best ? (selected === best.c.i ? -1 : best.c.i) : -1; render(true); });
+
+/* ---------- static analysis panels ---------- */
+const pct = (v, d = 0) => (v * 100).toFixed(d) + "%";
+const nice = s => s.replace(/\b([A-Z])([A-Z]+)\b/g, (m, a, b) => a + b.toLowerCase());
+function who(i) { const d = D.drivers[i]; return `<span class="who"><i class="sw" style="background:${d.colour}"></i>${d.code}</span>`; }
+function buildResult() {
+  const s = SC;
+  $("res-title").textContent = `Result of the race shown above (${s.label.toLowerCase()})`;
+  $("result").innerHTML = `<tr><th>Pos</th><th>Driver</th><th>Team</th><th>Grid</th><th>Stops</th><th>Time / gap</th><th>Pts</th></tr>` +
+    s.result.map(r => { const d = D.drivers[r.i]; return `<tr><td>${s.cars[r.i].dnf ? "–" : r.pos}</td><td>${who(r.i)}</td><td style="text-align:left;font-family:var(--display)">${d.team}</td><td>${r.grid}</td><td>${r.stops}</td><td>${r.gap}</td><td>${r.pts || ""}</td></tr>`; }).join("") +
+    `<tr><td colspan="7" style="text-align:left;color:var(--muted);font-family:var(--display);border:0;padding-top:8px">Fastest lap: ${D.drivers[s.fastest.i].code}, ${Math.floor(s.fastest.time / 60)}:${(s.fastest.time % 60).toFixed(3).padStart(6, "0")} on lap ${s.fastest.lap}</td></tr>`;
+}
+function buildStatic() {
+  const mc = D.mc, nRaces = D.season_races.length, fitted = D.season_races.filter(r => r.fitted).length;
+  $("eyebrow").textContent = `Round ${nRaces + 1} · Yas Marina Circuit · ${LAPS} laps · Sunday 6 December 2026, 17:00 local`;
+  $("scenarios").innerHTML = D.scenarios.map((s, k) => `<button role="radio" aria-checked="false" data-k="${k}"><b>${s.label}</b><small>${pct(s.share)} of simulations</small></button>`).join("");
+  $("scenarios").addEventListener("click", e => { const b = e.target.closest("button"); if (b) loadScenario(+b.dataset.k); });
+  $("speeds").innerHTML = SPEEDS.map(v => `<button data-v="${v}" aria-pressed="${v === speed}">${v}×</button>`).join("");
+  $("speeds").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; speed = +b.dataset.v; [...$("speeds").children].forEach(x => x.setAttribute("aria-pressed", x === b)); updateRuntime(); });
+  $("mc-title").textContent = `What ${mc.n_sims.toLocaleString("en-US")} simulated races say`;
+  const realGrid = D.grid_source === "qualifying";
+  $("mc-sub").textContent = `Every race above is one draw. These figures are the spread across all of them, ` + (realGrid ? `starting from the real qualifying grid.` : `with the grid simulated from season qualifying pace because qualifying has not been run yet.`);
+  if (realGrid) $("polebars").parentElement.style.display = "none";
+  const fav = mc.win.indexOf(Math.max(...mc.win));
+  const tiles = [
+    [pct(mc.win[fav]), `${D.drivers[fav].code} wins (favorite)`],
+    [pct(mc.p_sc), "at least one safety car"],
+    [pct(mc.p_vsc), "at least one virtual safety car"],
+    [pct(mc.p_red), "red flag"],
+    [pct(mc.p_green), "green from lights to flag"],
+    [mc.mean_dnf.toFixed(1), "retirements on average"],
+    [hms(mc.t_win.green_median), "winner's time, green-flag race"],
+  ];
+  $("tiles").innerHTML = tiles.map(t => `<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
+  const order = D.drivers.map((d, i) => i).sort((a, b) => mc.win[b] - mc.win[a]);
+  const top = order.filter(i => mc.win[i] >= 0.005), mx = mc.win[order[0]];
+  $("winbars").innerHTML = top.map(i => `<div class="who">${who(i)}</div><div class="track" title="${D.drivers[i].code}: ${pct(mc.win[i], 1)} of simulations"><div class="fill" style="width:${(mc.win[i] / mx * 100).toFixed(1)}%"></div></div><div class="val">${pct(mc.win[i], 1)}</div>`).join("") +
+    `<div style="grid-column:1/-1;color:var(--muted);font-family:var(--display);font-size:12.5px;padding-top:6px">${order.length - top.length} other drivers each win in fewer than 0.5% of simulations.</div>`;
+  const smx = D.strategies[0].p;
+  $("stratbars").innerHTML = D.strategies.map(x => `<div class="seq">${x.seq.map(c => `<i class="chip" style="--c:${TYRE[c][0]}">${c}</i>`).join("")}<small>lap ${x.stops.join(" + ")}</small></div><div class="track" title="${x.seq.join("-")}: chosen by ${pct(x.p, 1)} of cars before any safety car reaction"><div class="fill" style="width:${(x.p / smx * 100).toFixed(1)}%"></div></div><div class="val">${pct(x.p)}</div>`).join("") +
+    `<div style="grid-column:1/-1;color:var(--muted);font-family:var(--display);font-size:12.5px;padding-top:6px">Share of cars starting on each plan (M Medium, H Hard). Safety cars and red flags change plans mid-race.</div>`;
+  const pord = D.drivers.map((d, i) => i).sort((a, b) => mc.pole[b] - mc.pole[a]).filter(i => mc.pole[i] >= 0.005), pmx = mc.pole[pord[0]];
+  $("polebars").innerHTML = pord.map(i => `<div class="who">${who(i)}</div><div class="track" title="${D.drivers[i].code}: pole in ${pct(mc.pole[i], 1)} of simulations"><div class="fill" style="width:${(mc.pole[i] / pmx * 100).toFixed(1)}%"></div></div><div class="val">${pct(mc.pole[i], 1)}</div>`).join("");
+  const byMean = D.drivers.map((d, i) => i).sort((a, b) => mc.mean_pos[a] - mc.mean_pos[b]);
+  const n = D.drivers.length; let hm = 0; mc.dist.forEach(r => r.forEach(v => hm = Math.max(hm, v)));
+  const heat = $("heat"); heat.style.gridTemplateColumns = `58px repeat(${n}, minmax(20px, 1fr))`;
+  let h = `<div></div>` + Array.from({ length: n }, (_, p) => `<div class="h">${p + 1}</div>`).join("");
+  byMean.forEach(i => { h += `<div class="n">${who(i)}</div>` + mc.dist[i].map((v, p) => `<div class="c" style="opacity:${v < 0.002 ? 0.04 : (0.1 + 0.9 * v / hm).toFixed(3)}" title="${D.drivers[i].code} finishes P${p + 1} in ${pct(v, 1)} of simulations"></div>`).join(""); });
+  heat.innerHTML = h; $("heatmax").textContent = pct(hm);
+  const titleOpen = mc.title.filter(v => v > 0.0005).length > 1;
+  $("odds").innerHTML = `<tr><th>Driver</th><th>Team</th><th>Avg grid</th><th>Pole</th><th>Win</th><th>Podium</th><th>Points</th><th>Avg finish</th><th>Retires</th><th>Pts now</th><th>${titleOpen ? "Title" : "Exp. pts"}</th></tr>` +
+    byMean.map(i => { const d = D.drivers[i]; return `<tr><td>${who(i)}</td><td style="font-family:var(--display)">${d.team}</td><td>${mc.mean_grid[i].toFixed(1)}</td><td>${pct(mc.pole[i])}</td><td>${pct(mc.win[i], 1)}</td><td>${pct(mc.podium[i])}</td><td>${pct(mc.points[i])}</td><td>${mc.mean_pos[i].toFixed(1)}</td><td>${pct(mc.dnf[i])}</td><td>${mc.points_before[i]}</td><td>${titleOpen ? pct(mc.title[i], 1) : mc.exp_pts[i].toFixed(1)}</td></tr>`; }).join("");
+  const c = D.circuit, nz = D.neutralisation, se = nz.season, ty = c.tyre, sf = D.strategy_fit;
+  const yas = nz.yas_history.map(y => `${y.year}: ${y.SC} SC, ${y.VSC} VSC`).join("; ");
+  const strat = D.strategies.slice(0, 4).map(s => `${s.seq.join("-")} (stop lap ${s.stops.join(" and ")}, ${pct(s.p)})`).join(", ");
+  const champ = D.standings.slice(0, 3).map(s => `${s.code} ${s.points}`).join(", ");
+  $("notes").innerHTML = `<ul>
+    <li><b>Data.</b> OpenF1 timing for all ${nRaces} Grands Prix run in 2026: every lap, stint, pit stop, race-control message and result. ${fitted} dry races feed the pace model; later races count more (weight halves every 5 races, a setting checked by predicting each race from the ones before it).</li>
+    <li><b>Race pace.</b> Per race, a regression splits each lap time into driver, fuel burn, compound and tyre age. A driver's pace is the weighted season average of that driver effect, plus car and driver form that varies weekend to weekend by the amount seen this season.</li>
+    <li><b>2026 lap time at Yas Marina.</b> No 2026 car has run here yet. The 2025 race pace (${c.ref_lap_2025.toFixed(2)}s reference) is scaled by ${c.car_ratio.toFixed(4)}, the median 2026/2025 ratio at the last 8 circuits raced dry in both years, giving ${c.ref_lap.toFixed(2)}s.</li>
+    <li><b>Tyres and strategy.</b> Degradation from the 2025 Yas race, adjusted by the season-wide 2025 to 2026 change: Medium ${(ty.MEDIUM.deg_pct * c.ref_lap / 100).toFixed(3)}s per lap, Hard ${(ty.HARD.deg_pct * c.ref_lap / 100).toFixed(3)}s per lap. A stop costs ${c.pit_loss.toFixed(1)}s under green, ${c.pit_loss_sc.toFixed(1)}s behind the safety car. Team preferences are fitted to the 2025 race here (of ${sf.cars} cars that started on Medium or Hard, ${pct(sf.two_stop_share_2025)} two-stopped and ${pct(sf.hard_start_share_2025)} started on the Hard; Medium starters pitted ${Math.abs(sf.undercut_bias).toFixed(0)} laps before the theoretical optimum). Most likely plans: ${strat}. The Soft is left out: only three cars raced it here in 2025, for 8 laps or fewer.</li>
+  </ul><ul>
+    <li><b>Safety cars and red flags.</b> 2026 so far: ${se.sc_periods} safety cars, ${se.vsc_periods} virtual safety cars and ${se.red_flags} red flags in ${se.races} races. Yas Marina history (${yas}) pulls the rates toward this circuit. Each simulated retirement can trigger one, at the rate retirements did this season.</li>
+    <li><b>Overtaking.</b> One difficulty setting, tuned to on-track position swaps: ${D.overtake.yas25_rate.toFixed(2)} per green lap at Yas in 2025, times ${D.overtake.season_ratio.toFixed(2)} for how 2026 cars race at shared circuits. Check: simulated races move drivers ${mc.grid_move_sim.toFixed(1)} places between grid and finish on average, against ${mc.grid_move_2026.toFixed(1)} in 2026 races.</li>
+    <li><b>Not known yet.</b> Abu Dhabi practice and qualifying times, the real grid, grid penalties, tyre allocations, any late driver change, and team orders. Weather is assumed dry. Car positions inside a lap follow the 2025 racing-line speed profile.</li>
+    <li><b>Reading it.</b> This is a statistical picture, not a forecast of one result. The favorite still loses in ${pct(1 - mc.win[fav])} of simulations. Standings before the race: ${champ}. ${D.standings[0].points - D.standings[1].points > 25 ? `${D.standings[0].code} has already secured the drivers' title (${D.standings[0].points - D.standings[1].points} points clear with 25 left to score).` : `The title is still open.`}</li>
+  </ul>`;
+  $("foot").textContent = `Built ${new Date(D.generated).toUTCString()} from OpenF1 data. Random seed ${D.seed}. Team colors are the ones published in the timing feed; a dark center dot marks each team's second car.`;
+}
+
+/* ---------- wiring ---------- */
+$("play").addEventListener("click", () => { if (now >= TEND) seek(0); setPlaying(!playing); });
+$("scrub").addEventListener("input", e => seek(TEND * e.target.value / 1000));
+$("mode-gap").addEventListener("click", () => { gapMode = "gap"; $("mode-gap").setAttribute("aria-pressed", "true"); $("mode-int").setAttribute("aria-pressed", "false"); render(true); });
+$("mode-int").addEventListener("click", () => { gapMode = "int"; $("mode-int").setAttribute("aria-pressed", "true"); $("mode-gap").setAttribute("aria-pressed", "false"); render(true); });
+document.querySelectorAll("[data-lab]").forEach(b => b.addEventListener("click", () => { labelTop = +b.dataset.lab; document.querySelectorAll("[data-lab]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(true); }));
+document.addEventListener("keydown", e => {
+  if (e.target.closest("button, input, .row")) return;
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+  else if (e.key === "ArrowRight") seek(now + REF); else if (e.key === "ArrowLeft") seek(now - REF);
+});
+new ResizeObserver(() => { fit(); render(true); }).observe(cv);
+buildStatic();
+fit();
+loadScenario(0);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render(true));
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

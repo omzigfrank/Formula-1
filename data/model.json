@@ -1,0 +1,1578 @@
+{
+ "generated": "2026-12-04T04:53:20.206027+00:00",
+ "season_races": [
+  {
+   "key": 11234,
+   "circuit": "Melbourne",
+   "date": "2026-03-08",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.054
+  },
+  {
+   "key": 11245,
+   "circuit": "Shanghai",
+   "date": "2026-03-15",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.062
+  },
+  {
+   "key": 11253,
+   "circuit": "Suzuka",
+   "date": "2026-03-29",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.072
+  },
+  {
+   "key": 11280,
+   "circuit": "Miami",
+   "date": "2026-05-03",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.082
+  },
+  {
+   "key": 11291,
+   "circuit": "Montreal",
+   "date": "2026-05-24",
+   "wet_share": 0.006,
+   "fitted": true,
+   "weight": 0.095
+  },
+  {
+   "key": 11299,
+   "circuit": "Monte Carlo",
+   "date": "2026-06-07",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.109
+  },
+  {
+   "key": 11307,
+   "circuit": "Catalunya",
+   "date": "2026-06-14",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.125
+  },
+  {
+   "key": 11315,
+   "circuit": "Spielberg",
+   "date": "2026-06-28",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.144
+  },
+  {
+   "key": 11326,
+   "circuit": "Silverstone",
+   "date": "2026-07-05",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.165
+  },
+  {
+   "key": 11334,
+   "circuit": "Spa-Francorchamps",
+   "date": "2026-07-19",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.189
+  },
+  {
+   "key": 11342,
+   "circuit": "Hungaroring",
+   "date": "2026-07-26",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.218
+  },
+  {
+   "key": 11353,
+   "circuit": "Zandvoort",
+   "date": "2026-08-23",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.25
+  },
+  {
+   "key": 11361,
+   "circuit": "Monza",
+   "date": "2026-09-06",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.287
+  },
+  {
+   "key": 11369,
+   "circuit": "Madring",
+   "date": "2026-09-13",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.33
+  },
+  {
+   "key": 11377,
+   "circuit": "Baku",
+   "date": "2026-09-26",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.379
+  },
+  {
+   "key": 11731,
+   "circuit": "Kuala Lumpur",
+   "date": "2026-10-04",
+   "wet_share": 0.021,
+   "fitted": true,
+   "weight": 0.435
+  },
+  {
+   "key": 11388,
+   "circuit": "Singapore",
+   "date": "2026-10-11",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.5
+  },
+  {
+   "key": 11396,
+   "circuit": "Austin",
+   "date": "2026-10-25",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.574
+  },
+  {
+   "key": 11404,
+   "circuit": "Mexico City",
+   "date": "2026-11-01",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.66
+  },
+  {
+   "key": 11412,
+   "circuit": "Interlagos",
+   "date": "2026-11-08",
+   "wet_share": 0.358,
+   "fitted": false,
+   "weight": 0.758
+  },
+  {
+   "key": 11420,
+   "circuit": "Las Vegas",
+   "date": "2026-11-22",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 0.871
+  },
+  {
+   "key": 11428,
+   "circuit": "Lusail",
+   "date": "2026-11-29",
+   "wet_share": 0.0,
+   "fitted": true,
+   "weight": 1.0
+  }
+ ],
+ "drivers": [
+  {
+   "number": 12,
+   "name": "Kimi ANTONELLI",
+   "code": "ANT",
+   "team": "Mercedes",
+   "colour": "#00D7B6",
+   "pace": -1.565642483725175,
+   "pace_races": 21,
+   "lap_sigma": 0.4702382857464302,
+   "quali": 0.2749326259797017,
+   "start": 0.3448275862068966,
+   "dnf": 0.048898833947514334
+  },
+  {
+   "number": 3,
+   "name": "Max VERSTAPPEN",
+   "code": "VER",
+   "team": "Red Bull Racing",
+   "colour": "#4781D7",
+   "pace": -1.3125126645926966,
+   "pace_races": 19,
+   "lap_sigma": 0.40621057883260386,
+   "quali": 0.4463604529958963,
+   "start": -0.4074074074074074,
+   "dnf": 0.10559482536095062
+  },
+  {
+   "number": 16,
+   "name": "Charles LECLERC",
+   "code": "LEC",
+   "team": "Ferrari",
+   "colour": "#ED1131",
+   "pace": -1.2848172329043,
+   "pace_races": 20,
+   "lap_sigma": 0.5036620169180493,
+   "quali": 0.6333085159936266,
+   "start": -0.4482758620689655,
+   "dnf": 0.09294635060756075
+  },
+  {
+   "number": 63,
+   "name": "George RUSSELL",
+   "code": "RUS",
+   "team": "Mercedes",
+   "colour": "#00D7B6",
+   "pace": -1.2435755021046242,
+   "pace_races": 20,
+   "lap_sigma": 0.5059559248143823,
+   "quali": 0.26381839427989473,
+   "start": 0.6551724137931034,
+   "dnf": 0.10455123436313836
+  },
+  {
+   "number": 44,
+   "name": "Lewis HAMILTON",
+   "code": "HAM",
+   "team": "Ferrari",
+   "colour": "#ED1131",
+   "pace": -1.2069104888474467,
+   "pace_races": 20,
+   "lap_sigma": 0.49078767816524715,
+   "quali": 0.6732286367530159,
+   "start": -0.6551724137931034,
+   "dnf": 0.0633524704521417
+  },
+  {
+   "number": 1,
+   "name": "Lando NORRIS",
+   "code": "NOR",
+   "team": "McLaren",
+   "colour": "#F47600",
+   "pace": -1.1020583042587542,
+   "pace_races": 20,
+   "lap_sigma": 0.5398308595249316,
+   "quali": 0.5105977722516595,
+   "start": 0.14285714285714285,
+   "dnf": 0.09626863787501456
+  },
+  {
+   "number": 81,
+   "name": "Oscar PIASTRI",
+   "code": "PIA",
+   "team": "McLaren",
+   "colour": "#F47600",
+   "pace": -0.9659352949004607,
+   "pace_races": 19,
+   "lap_sigma": 0.5099908242293203,
+   "quali": 0.8064407125272312,
+   "start": 0.14814814814814814,
+   "dnf": 0.05711084148305419
+  },
+  {
+   "number": 6,
+   "name": "Isack HADJAR",
+   "code": "HAD",
+   "team": "Red Bull Racing",
+   "colour": "#4781D7",
+   "pace": -0.9099018413986786,
+   "pace_races": 17,
+   "lap_sigma": 0.631972661985299,
+   "quali": 0.7247137329626928,
+   "start": 1.0384615384615385,
+   "dnf": 0.06167346373976028
+  },
+  {
+   "number": 10,
+   "name": "Pierre GASLY",
+   "code": "GAS",
+   "team": "Alpine",
+   "colour": "#00A1E8",
+   "pace": -0.06979021798515114,
+   "pace_races": 20,
+   "lap_sigma": 0.526859004175361,
+   "quali": 1.4607081019418784,
+   "start": -0.10344827586206896,
+   "dnf": 0.09675713246894031
+  },
+  {
+   "number": 30,
+   "name": "Liam LAWSON",
+   "code": "LAW",
+   "team": "Racing Bulls",
+   "colour": "#6C98FF",
+   "pace": -0.02460216971909336,
+   "pace_races": 20,
+   "lap_sigma": 0.4636174611373155,
+   "quali": 1.252132601719159,
+   "start": -0.27586206896551724,
+   "dnf": 0.06737227677991232
+  },
+  {
+   "number": 43,
+   "name": "Franco COLAPINTO",
+   "code": "COL",
+   "team": "Alpine",
+   "colour": "#00A1E8",
+   "pace": 0.09477592693667634,
+   "pace_races": 21,
+   "lap_sigma": 0.5923050641290716,
+   "quali": 1.6972258139395755,
+   "start": -0.8275862068965517,
+   "dnf": 0.16720382508663192
+  },
+  {
+   "number": 27,
+   "name": "Nico HULKENBERG",
+   "code": "HUL",
+   "team": "Audi",
+   "colour": "#F50537",
+   "pace": 0.12571421428678223,
+   "pace_races": 19,
+   "lap_sigma": 0.5731627368560066,
+   "quali": 1.4826145076616508,
+   "start": 1.0,
+   "dnf": 0.08313388263331499
+  },
+  {
+   "number": 5,
+   "name": "Gabriel BORTOLETO",
+   "code": "BOR",
+   "team": "Audi",
+   "colour": "#F50537",
+   "pace": 0.14668921748582242,
+   "pace_races": 19,
+   "lap_sigma": 0.5434014385411288,
+   "quali": 1.7607730601791576,
+   "start": 0.7857142857142857,
+   "dnf": 0.07334456577611702
+  },
+  {
+   "number": 41,
+   "name": "Arvid LINDBLAD",
+   "code": "LIN",
+   "team": "Racing Bulls",
+   "colour": "#6C98FF",
+   "pace": 0.16712430967708364,
+   "pace_races": 20,
+   "lap_sigma": 0.5054387739012447,
+   "quali": 1.4477085503416802,
+   "start": -0.35714285714285715,
+   "dnf": 0.22292867114994672
+  },
+  {
+   "number": 87,
+   "name": "Oliver BEARMAN",
+   "code": "BEA",
+   "team": "Haas F1 Team",
+   "colour": "#9C9FA2",
+   "pace": 0.46628949438571304,
+   "pace_races": 20,
+   "lap_sigma": 0.5524665541912893,
+   "quali": 1.891474866879798,
+   "start": -0.06896551724137931,
+   "dnf": 0.21677157214753903
+  },
+  {
+   "number": 55,
+   "name": "Carlos SAINZ",
+   "code": "SAI",
+   "team": "Williams",
+   "colour": "#1868DB",
+   "pace": 0.7498615032259279,
+   "pace_races": 21,
+   "lap_sigma": 0.5566043961456864,
+   "quali": 2.153294740656292,
+   "start": -1.2758620689655173,
+   "dnf": 0.1352268974628434
+  },
+  {
+   "number": 51,
+   "name": "Rafael CAMARA",
+   "code": "CAM",
+   "team": "Haas F1 Team",
+   "colour": "#9C9FA2",
+   "pace": 0.7628448159003254,
+   "pace_races": 2,
+   "lap_sigma": 0.7148841533294701,
+   "quali": 2.157526922747033,
+   "start": 0.6363636363636364,
+   "dnf": 0.10392301014395725
+  },
+  {
+   "number": 23,
+   "name": "Alexander ALBON",
+   "code": "ALB",
+   "team": "Williams",
+   "colour": "#1868DB",
+   "pace": 0.85161552663185,
+   "pace_races": 19,
+   "lap_sigma": 0.6176116934771255,
+   "quali": 2.2012103336313666,
+   "start": -0.7777777777777778,
+   "dnf": 0.2580705288328459
+  },
+  {
+   "number": 14,
+   "name": "Fernando ALONSO",
+   "code": "ALO",
+   "team": "Aston Martin",
+   "colour": "#229971",
+   "pace": 1.1108348750980517,
+   "pace_races": 20,
+   "lap_sigma": 0.6666080281517518,
+   "quali": 2.6037521302607205,
+   "start": -0.5517241379310345,
+   "dnf": 0.4586116704661764
+  },
+  {
+   "number": 18,
+   "name": "Lance STROLL",
+   "code": "STR",
+   "team": "Aston Martin",
+   "colour": "#229971",
+   "pace": 1.591587984299078,
+   "pace_races": 18,
+   "lap_sigma": 0.6624580484992879,
+   "quali": 2.9046563783259507,
+   "start": -0.3103448275862069,
+   "dnf": 0.5936266793101932
+  },
+  {
+   "number": 11,
+   "name": "Sergio PEREZ",
+   "code": "PER",
+   "team": "Cadillac",
+   "colour": "#909090",
+   "pace": 1.6443845776126325,
+   "pace_races": 19,
+   "lap_sigma": 0.619853902369128,
+   "quali": 3.0035314779123437,
+   "start": -1.0344827586206897,
+   "dnf": 0.2861801046226823
+  },
+  {
+   "number": 77,
+   "name": "Valtteri BOTTAS",
+   "code": "BOT",
+   "team": "Cadillac",
+   "colour": "#909090",
+   "pace": 2.19797778675873,
+   "pace_races": 19,
+   "lap_sigma": 0.7286344621251477,
+   "quali": 3.101288154772235,
+   "start": -0.14285714285714285,
+   "dnf": 0.4135791982592534
+  }
+ ],
+ "form": {
+  "team_sd": 0.3417192530544039,
+  "driver_sd": 0.28473917157973017
+ },
+ "quali_form": {
+  "team_sd": 0.3433558932097225,
+  "driver_sd": 0.37161524641144367
+ },
+ "start": {
+  "delta_sd": 2.4518249063622695,
+  "delta_sd_raw": 3.0416679785473457,
+  "delta_iqr_sd": 2.2238695329873983,
+  "lap1_gap_by_pos": [
+   0.0,
+   0.8919999599456787,
+   1.8075000047683716,
+   2.5759998559951782,
+   3.1920000314712524,
+   4.009999990463257,
+   4.715000033378601,
+   5.589500069618225,
+   6.322500109672546,
+   6.61050009727478,
+   7.36900007724762,
+   7.699000000953674,
+   8.439000010490417,
+   8.99399995803833,
+   9.292999863624573,
+   9.865500092506409,
+   10.337499976158142,
+   10.83299994468689,
+   11.581999778747559,
+   12.215999841690063,
+   13.204500079154968,
+   13.248999953269958
+  ],
+  "grid_to_finish_abs_change": 2.8248144286954546,
+  "grid_to_finish_races": 21
+ },
+ "form_quali_corr": 0.44932859289331417,
+ "pit_lane_time": 37.34899988174439,
+ "overtake": {
+  "yas25_rate": 1.0178571428571428,
+  "yas25_green_laps": 56,
+  "season_ratio": 1.1688311688311688,
+  "target_rate": 1.189703153988868,
+  "circuits": [
+   {
+    "circuit": "Shanghai",
+    "r26": 1.2448979591836735,
+    "r25": 0.6111111111111112
+   },
+   {
+    "circuit": "Suzuka",
+    "r26": 2.2325581395348837,
+    "r25": 0.23529411764705882
+   },
+   {
+    "circuit": "Miami",
+    "r26": 0.8085106382978723,
+    "r25": 0.125
+   },
+   {
+    "circuit": "Montreal",
+    "r26": 0.6595744680851063,
+    "r25": 0.5873015873015873
+   },
+   {
+    "circuit": "Monte Carlo",
+    "r26": 0.05555555555555555,
+    "r25": 0.05555555555555555
+   },
+   {
+    "circuit": "Catalunya",
+    "r26": 0.5217391304347826,
+    "r25": 0.6
+   },
+   {
+    "circuit": "Spielberg",
+    "r26": 0.48333333333333334,
+    "r25": 0.4307692307692308
+   },
+   {
+    "circuit": "Spa-Francorchamps",
+    "r26": 0.9375,
+    "r25": 0.6410256410256411
+   },
+   {
+    "circuit": "Hungaroring",
+    "r26": 0.5079365079365079,
+    "r25": 0.5294117647058824
+   },
+   {
+    "circuit": "Zandvoort",
+    "r26": 0.5454545454545454,
+    "r25": 0.4666666666666667
+   },
+   {
+    "circuit": "Monza",
+    "r26": 1.5813953488372092,
+    "r25": 0.49019607843137253
+   },
+   {
+    "circuit": "Baku",
+    "r26": 1.0263157894736843,
+    "r25": 0.45652173913043476
+   },
+   {
+    "circuit": "Singapore",
+    "r26": 0.5192307692307693,
+    "r25": 0.45
+   },
+   {
+    "circuit": "Austin",
+    "r26": 0.8125,
+    "r25": 0.72
+   },
+   {
+    "circuit": "Mexico City",
+    "r26": 0.48148148148148145,
+    "r25": 0.7272727272727273
+   },
+   {
+    "circuit": "Las Vegas",
+    "r26": 3.473684210526316,
+    "r25": 0.38095238095238093
+   },
+   {
+    "circuit": "Lusail",
+    "r26": 0.4117647058823529,
+    "r25": 0.34782608695652173
+   }
+  ]
+ },
+ "reliability": {
+  "field_dnf_rate": 0.17106617596118687,
+  "lap1_share": 0.046511627906976744,
+  "dnf_frac": [
+   0.028,
+   0.028,
+   0.056,
+   0.07,
+   0.07,
+   0.07,
+   0.07,
+   0.076,
+   0.105,
+   0.105,
+   0.113,
+   0.123,
+   0.127,
+   0.137,
+   0.161,
+   0.162,
+   0.172,
+   0.186,
+   0.192,
+   0.211,
+   0.211,
+   0.227,
+   0.259,
+   0.295,
+   0.324,
+   0.338,
+   0.34,
+   0.346,
+   0.362,
+   0.377,
+   0.38,
+   0.392,
+   0.423,
+   0.426,
+   0.429,
+   0.434,
+   0.439,
+   0.439,
+   0.468,
+   0.491,
+   0.544,
+   0.551,
+   0.559,
+   0.561,
+   0.566,
+   0.568,
+   0.569,
+   0.571,
+   0.574,
+   0.581,
+   0.592,
+   0.596,
+   0.625,
+   0.625,
+   0.634,
+   0.662,
+   0.686,
+   0.686,
+   0.686,
+   0.692,
+   0.706,
+   0.718,
+   0.722,
+   0.745,
+   0.754,
+   0.786,
+   0.804,
+   0.817,
+   0.821,
+   0.827,
+   0.847,
+   0.857,
+   0.885,
+   0.891,
+   0.897,
+   0.909,
+   0.917,
+   0.924,
+   0.939,
+   0.952,
+   0.961,
+   0.98
+  ]
+ },
+ "neutralisation": {
+  "season": {
+   "races": 22,
+   "sc_periods": 16,
+   "vsc_periods": 26,
+   "red_flags": 5,
+   "races_with_sc": 11,
+   "races_with_vsc": 15,
+   "races_with_red": 4,
+   "dnfs": 86,
+   "linked_to_dnf": {
+    "SC": 13,
+    "VSC": 11,
+    "RED": 1
+   },
+   "not_linked": {
+    "SC": 3,
+    "VSC": 15,
+    "RED": 4
+   }
+  },
+  "yas_history": [
+   {
+    "year": 2023,
+    "SC": 0,
+    "VSC": 0,
+    "RED": 0
+   },
+   {
+    "year": 2024,
+    "SC": 0,
+    "VSC": 1,
+    "RED": 0
+   },
+   {
+    "year": 2025,
+    "SC": 0,
+    "VSC": 0,
+    "RED": 0
+   }
+  ],
+  "yas_rate": {
+   "SC": 0.3636363636363636,
+   "VSC": 0.7575757575757577,
+   "RED": 0.11363636363636363
+  },
+  "yas_scale": {
+   "SC": 0.49999999999999994,
+   "VSC": 0.6410256410256411,
+   "RED": 0.5
+  },
+  "p_given_dnf": {
+   "SC": 0.07558139534883719,
+   "VSC": 0.08199165175909363,
+   "RED": 0.005813953488372093
+  },
+  "independent_rate": {
+   "SC": 0.06818181818181816,
+   "VSC": 0.4370629370629371,
+   "RED": 0.09090909090909091
+  },
+  "sc_laps": [
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   4,
+   5,
+   6,
+   6,
+   6,
+   7,
+   7
+  ],
+  "vsc_laps": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "sc_lap_ratio": 1.5096277447646411,
+  "vsc_lap_ratio": 1.2872619500452425
+ },
+ "pit": {
+  "teams": {
+   "Alpine": {
+    "median": 2.9,
+    "slow_rate": 0.0952209845490478,
+    "n": 59
+   },
+   "McLaren": {
+    "median": 2.9,
+    "slow_rate": 0.24695335481159827,
+    "n": 49
+   },
+   "Haas F1 Team": {
+    "median": 3.3,
+    "slow_rate": 0.18365472910927458,
+    "n": 53
+   },
+   "Williams": {
+    "median": 2.8499999999999996,
+    "slow_rate": 0.18922399914135452,
+    "n": 67
+   },
+   "Racing Bulls": {
+    "median": 2.7,
+    "slow_rate": 0.06720952843947497,
+    "n": 58
+   },
+   "Aston Martin": {
+    "median": 2.8,
+    "slow_rate": 0.18875442739079104,
+    "n": 46
+   },
+   "Mercedes": {
+    "median": 2.6,
+    "slow_rate": 0.10770898252269341,
+    "n": 51
+   },
+   "Cadillac": {
+    "median": 3.3,
+    "slow_rate": 0.29016012396694213,
+    "n": 54
+   },
+   "Audi": {
+    "median": 2.6,
+    "slow_rate": 0.1042896497441952,
+    "n": 53
+   },
+   "Ferrari": {
+    "median": 2.6,
+    "slow_rate": 0.11426997245179064,
+    "n": 65
+   },
+   "Red Bull Racing": {
+    "median": 2.6500000000000004,
+    "slow_rate": 0.15950413223140497,
+    "n": 50
+   }
+  },
+  "field_median": 3.0,
+  "normal_sd": 0.6266546417163296,
+  "slow_extra": [
+   2.1,
+   2.1,
+   2.1,
+   2.1,
+   2.1,
+   2.1,
+   2.2,
+   2.2,
+   2.3,
+   2.3,
+   2.4,
+   2.4,
+   2.5,
+   2.5,
+   2.5,
+   2.5,
+   2.5,
+   2.6,
+   2.6,
+   2.6,
+   2.7,
+   2.7,
+   2.7,
+   2.7,
+   2.7,
+   2.7,
+   2.8,
+   2.9,
+   3.0,
+   3.2,
+   3.2,
+   3.3,
+   3.3,
+   3.3,
+   3.4,
+   3.5,
+   3.6,
+   3.7,
+   3.7,
+   3.8,
+   3.9,
+   3.9,
+   4.4,
+   4.4,
+   4.5,
+   4.5,
+   4.5,
+   4.8,
+   5.0,
+   5.3,
+   5.4,
+   5.5,
+   5.5,
+   5.6,
+   5.7,
+   5.8,
+   5.9,
+   6.0,
+   6.0,
+   6.2,
+   6.2,
+   6.5,
+   6.8,
+   6.8,
+   6.9,
+   7.0,
+   7.3,
+   7.6,
+   8.0,
+   8.4,
+   8.7,
+   8.8,
+   9.0,
+   9.1,
+   9.3,
+   9.5,
+   9.5,
+   9.7,
+   9.8,
+   10.0,
+   10.1,
+   10.1,
+   10.4,
+   10.4,
+   10.5,
+   10.6,
+   10.8,
+   10.8,
+   11.4,
+   11.4,
+   11.4,
+   11.5,
+   11.7,
+   11.7,
+   12.0
+  ]
+ },
+ "circuit": {
+  "name": "Yas Marina Circuit",
+  "laps": 58,
+  "length_km": 5.223057746415488,
+  "ref_lap_2025": 90.2560126565764,
+  "ref_lap_raw_2025": 89.7425,
+  "car_ratio": 1.0249807524851722,
+  "car_ratio_iqr": [
+   1.0153876241892597,
+   1.02816937077491
+  ],
+  "car_ratio_circuits": [
+   {
+    "i": 1,
+    "circuit": "Shanghai",
+    "ratio": 1.0039510438576091
+   },
+   {
+    "i": 2,
+    "circuit": "Suzuka",
+    "ratio": 1.025056813151138
+   },
+   {
+    "i": 3,
+    "circuit": "Miami",
+    "ratio": 1.0365330924618166
+   },
+   {
+    "i": 4,
+    "circuit": "Montreal",
+    "ratio": 1.0029678589942976
+   },
+   {
+    "i": 5,
+    "circuit": "Monte Carlo",
+    "ratio": 1.0207307133491619
+   },
+   {
+    "i": 6,
+    "circuit": "Catalunya",
+    "ratio": 1.0344684742184527
+   },
+   {
+    "i": 7,
+    "circuit": "Spielberg",
+    "ratio": 1.0314314165854486
+   },
+   {
+    "i": 9,
+    "circuit": "Spa-Francorchamps",
+    "ratio": 1.0397295758941536
+   },
+   {
+    "i": 10,
+    "circuit": "Hungaroring",
+    "ratio": 1.0485410458485227
+   },
+   {
+    "i": 11,
+    "circuit": "Zandvoort",
+    "ratio": 1.0279886350572354
+   },
+   {
+    "i": 12,
+    "circuit": "Monza",
+    "ratio": 1.034195446987188
+   },
+   {
+    "i": 14,
+    "circuit": "Baku",
+    "ratio": 1.028530151880686
+   },
+   {
+    "i": 16,
+    "circuit": "Singapore",
+    "ratio": 1.008224018710596
+   },
+   {
+    "i": 17,
+    "circuit": "Austin",
+    "ratio": 1.0177754926821476
+   },
+   {
+    "i": 18,
+    "circuit": "Mexico City",
+    "ratio": 0.9942078755962925
+   },
+   {
+    "i": 20,
+    "circuit": "Las Vegas",
+    "ratio": 1.0219728699131088
+   },
+   {
+    "i": 21,
+    "circuit": "Lusail",
+    "ratio": 1.0280491104063179
+   }
+  ],
+  "ref_lap": 92.5106757690489,
+  "fuel_total_pct": -2.72413198389961,
+  "tyre": {
+   "MEDIUM": {
+    "deg_pct": 0.1082684604208376,
+    "yas25_deg_pct": 0.10629543499506978,
+    "season26_deg_pct": 0.04989287436889098,
+    "season25_deg_pct": 0.048983653813691186,
+    "factor": 1.018561713641412,
+    "offset_pct": 0.0,
+    "yas25_offset_pct": 0.0
+   },
+   "HARD": {
+    "deg_pct": 0.0654399505685124,
+    "yas25_deg_pct": 0.050662631158757535,
+    "season26_deg_pct": 0.045072957261956356,
+    "season25_deg_pct": 0.03489480950335086,
+    "factor": 1.2916808517790623,
+    "offset_pct": 0.4596921937182318,
+    "yas25_offset_pct": 0.5109845374018335
+   }
+  },
+  "pit_in_loss": 1.7980000000000018,
+  "pit_out_loss": 20.406000000000006,
+  "pit_stop_median_2025": 2.45,
+  "soft_laps_2025": 23,
+  "lap1_extra": 2.437999792098992,
+  "lap_sigma_2025_pct": 0.4688990496122749,
+  "strategies_2025": {
+   "1": [
+    [
+     "MEDIUM",
+     1,
+     23
+    ],
+    [
+     "HARD",
+     24,
+     58
+    ]
+   ],
+   "4": [
+    [
+     "MEDIUM",
+     1,
+     16
+    ],
+    [
+     "HARD",
+     17,
+     40
+    ],
+    [
+     "HARD",
+     41,
+     58
+    ]
+   ],
+   "5": [
+    [
+     "MEDIUM",
+     1,
+     15
+    ],
+    [
+     "HARD",
+     16,
+     58
+    ]
+   ],
+   "6": [
+    [
+     "MEDIUM",
+     1,
+     14
+    ],
+    [
+     "HARD",
+     15,
+     57
+    ]
+   ],
+   "10": [
+    [
+     "MEDIUM",
+     1,
+     13
+    ],
+    [
+     "HARD",
+     14,
+     40
+    ],
+    [
+     "MEDIUM",
+     41,
+     57
+    ]
+   ],
+   "12": [
+    [
+     "HARD",
+     1,
+     32
+    ],
+    [
+     "MEDIUM",
+     33,
+     58
+    ]
+   ],
+   "14": [
+    [
+     "MEDIUM",
+     1,
+     16
+    ],
+    [
+     "HARD",
+     17,
+     58
+    ]
+   ],
+   "16": [
+    [
+     "MEDIUM",
+     1,
+     16
+    ],
+    [
+     "HARD",
+     17,
+     39
+    ],
+    [
+     "MEDIUM",
+     40,
+     58
+    ]
+   ],
+   "18": [
+    [
+     "HARD",
+     1,
+     42
+    ],
+    [
+     "MEDIUM",
+     43,
+     58
+    ]
+   ],
+   "22": [
+    [
+     "HARD",
+     1,
+     32
+    ],
+    [
+     "MEDIUM",
+     33,
+     58
+    ]
+   ],
+   "23": [
+    [
+     "SOFT",
+     1,
+     8
+    ],
+    [
+     "HARD",
+     9,
+     33
+    ],
+    [
+     "MEDIUM",
+     34,
+     58
+    ]
+   ],
+   "27": [
+    [
+     "SOFT",
+     1,
+     7
+    ],
+    [
+     "HARD",
+     8,
+     42
+    ],
+    [
+     "MEDIUM",
+     43,
+     58
+    ]
+   ],
+   "30": [
+    [
+     "MEDIUM",
+     1,
+     21
+    ],
+    [
+     "HARD",
+     22,
+     57
+    ]
+   ],
+   "31": [
+    [
+     "MEDIUM",
+     1,
+     19
+    ],
+    [
+     "HARD",
+     20,
+     58
+    ]
+   ],
+   "43": [
+    [
+     "MEDIUM",
+     1,
+     15
+    ],
+    [
+     "HARD",
+     16,
+     40
+    ],
+    [
+     "MEDIUM",
+     41,
+     57
+    ]
+   ],
+   "44": [
+    [
+     "SOFT",
+     1,
+     8
+    ],
+    [
+     "HARD",
+     9,
+     31
+    ],
+    [
+     "MEDIUM",
+     32,
+     58
+    ]
+   ],
+   "55": [
+    [
+     "MEDIUM",
+     1,
+     18
+    ],
+    [
+     "HARD",
+     19,
+     58
+    ]
+   ],
+   "63": [
+    [
+     "MEDIUM",
+     1,
+     14
+    ],
+    [
+     "HARD",
+     15,
+     58
+    ]
+   ],
+   "81": [
+    [
+     "HARD",
+     1,
+     41
+    ],
+    [
+     "MEDIUM",
+     42,
+     58
+    ]
+   ],
+   "87": [
+    [
+     "MEDIUM",
+     1,
+     14
+    ],
+    [
+     "HARD",
+     15,
+     58
+    ]
+   ]
+  }
+ },
+ "standings": [
+  {
+   "number": 12,
+   "code": "ANT",
+   "name": "Kimi ANTONELLI",
+   "team": "Mercedes",
+   "points": 427.0,
+   "wins": 10
+  },
+  {
+   "number": 3,
+   "code": "VER",
+   "name": "Max VERSTAPPEN",
+   "team": "Red Bull Racing",
+   "points": 316.0,
+   "wins": 4
+  },
+  {
+   "number": 63,
+   "code": "RUS",
+   "name": "George RUSSELL",
+   "team": "Mercedes",
+   "points": 282.0,
+   "wins": 3
+  },
+  {
+   "number": 44,
+   "code": "HAM",
+   "name": "Lewis HAMILTON",
+   "team": "Ferrari",
+   "points": 275.0,
+   "wins": 1
+  },
+  {
+   "number": 1,
+   "code": "NOR",
+   "name": "Lando NORRIS",
+   "team": "McLaren",
+   "points": 274.0,
+   "wins": 3
+  },
+  {
+   "number": 16,
+   "code": "LEC",
+   "name": "Charles LECLERC",
+   "team": "Ferrari",
+   "points": 256.0,
+   "wins": 1
+  },
+  {
+   "number": 81,
+   "code": "PIA",
+   "name": "Oscar PIASTRI",
+   "team": "McLaren",
+   "points": 182.0,
+   "wins": 0
+  },
+  {
+   "number": 6,
+   "code": "HAD",
+   "name": "Isack HADJAR",
+   "team": "Red Bull Racing",
+   "points": 126.0,
+   "wins": 0
+  },
+  {
+   "number": 30,
+   "code": "LAW",
+   "name": "Liam LAWSON",
+   "team": "Racing Bulls",
+   "points": 91.0,
+   "wins": 0
+  },
+  {
+   "number": 10,
+   "code": "GAS",
+   "name": "Pierre GASLY",
+   "team": "Alpine",
+   "points": 52.0,
+   "wins": 0
+  },
+  {
+   "number": 41,
+   "code": "LIN",
+   "name": "Arvid LINDBLAD",
+   "team": "Racing Bulls",
+   "points": 38.0,
+   "wins": 0
+  },
+  {
+   "number": 43,
+   "code": "COL",
+   "name": "Franco COLAPINTO",
+   "team": "Alpine",
+   "points": 35.0,
+   "wins": 0
+  },
+  {
+   "number": 87,
+   "code": "BEA",
+   "name": "Oliver BEARMAN",
+   "team": "Haas F1 Team",
+   "points": 23.0,
+   "wins": 0
+  },
+  {
+   "number": 5,
+   "code": "BOR",
+   "name": "Gabriel BORTOLETO",
+   "team": "Audi",
+   "points": 15.0,
+   "wins": 0
+  },
+  {
+   "number": 27,
+   "code": "HUL",
+   "name": "Nico HULKENBERG",
+   "team": "Audi",
+   "points": 14.0,
+   "wins": 0
+  },
+  {
+   "number": 55,
+   "code": "SAI",
+   "name": "Carlos SAINZ",
+   "team": "Williams",
+   "points": 11.0,
+   "wins": 0
+  },
+  {
+   "number": 31,
+   "code": "OCO",
+   "name": "Esteban OCON",
+   "team": "Haas F1 Team",
+   "points": 7.0,
+   "wins": 0
+  },
+  {
+   "number": 14,
+   "code": "ALO",
+   "name": "Fernando ALONSO",
+   "team": "Aston Martin",
+   "points": 7.0,
+   "wins": 0
+  },
+  {
+   "number": 23,
+   "code": "ALB",
+   "name": "Alexander ALBON",
+   "team": "Williams",
+   "points": 5.0,
+   "wins": 0
+  },
+  {
+   "number": 22,
+   "code": "TSU",
+   "name": "Yuki TSUNODA",
+   "team": "Racing Bulls",
+   "points": 1.0,
+   "wins": 0
+  },
+  {
+   "number": 50,
+   "code": "HIR",
+   "name": "Ryo HIRAKAWA",
+   "team": "Haas F1 Team",
+   "points": 1.0,
+   "wins": 0
+  },
+  {
+   "number": 11,
+   "code": "PER",
+   "name": "Sergio PEREZ",
+   "team": "Cadillac",
+   "points": 0.0,
+   "wins": 0
+  },
+  {
+   "number": 18,
+   "code": "STR",
+   "name": "Lance STROLL",
+   "team": "Aston Martin",
+   "points": 0.0,
+   "wins": 0
+  },
+  {
+   "number": 77,
+   "code": "BOT",
+   "name": "Valtteri BOTTAS",
+   "team": "Cadillac",
+   "points": 0.0,
+   "wins": 0
+  },
+  {
+   "number": 51,
+   "code": "CAM",
+   "name": "Rafael CAMARA",
+   "team": "Haas F1 Team",
+   "points": 0.0,
+   "wins": 0
+  }
+ ],
+ "team_pace": {
+  "McLaren": -1.0377485252345375,
+  "Red Bull Racing": -1.0707221695866578,
+  "Audi": 0.12562054936519063,
+  "Alpine": 0.0075337743954517426,
+  "Cadillac": 1.924538774865315,
+  "Mercedes": -1.4068973185669473,
+  "Aston Martin": 1.3718020509845144,
+  "Ferrari": -1.2432942350061584,
+  "Williams": 0.7682211432323744,
+  "Racing Bulls": 0.1338510098248494,
+  "Haas F1 Team": 0.5672628514009611
+ }
+}
