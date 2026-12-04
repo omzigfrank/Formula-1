@@ -1,0 +1,1012 @@
+{
+ "generated": "2026-12-04T05:14:13.926759+00:00",
+ "sessions": [
+  {
+   "kind": "Practice 1",
+   "start_utc": "2026-12-04T09:30:00+00:00",
+   "start_local": "Fri 13:30",
+   "sessions_2026": 21,
+   "odds": [
+    {
+     "code": "ANT",
+     "team": "Mercedes",
+     "p": 0.3041,
+     "gap": 0.515
+    },
+    {
+     "code": "LEC",
+     "team": "Ferrari",
+     "p": 0.298,
+     "gap": 0.526
+    },
+    {
+     "code": "VER",
+     "team": "Red Bull Racing",
+     "p": 0.1992,
+     "gap": 0.707
+    },
+    {
+     "code": "NOR",
+     "team": "McLaren",
+     "p": 0.1091,
+     "gap": 0.903
+    },
+    {
+     "code": "PIA",
+     "team": "McLaren",
+     "p": 0.0606,
+     "gap": 1.075
+    },
+    {
+     "code": "LIN",
+     "team": "Racing Bulls",
+     "p": 0.0092,
+     "gap": 1.705
+    },
+    {
+     "code": "BOR",
+     "team": "Audi",
+     "p": 0.0068,
+     "gap": 1.793
+    },
+    {
+     "code": "LAW",
+     "team": "Racing Bulls",
+     "p": 0.0059,
+     "gap": 1.813
+    },
+    {
+     "code": "GAS",
+     "team": "Alpine",
+     "p": 0.0035,
+     "gap": 1.965
+    },
+    {
+     "code": "HUL",
+     "team": "Audi",
+     "p": 0.0021,
+     "gap": 2.049
+    },
+    {
+     "code": "COL",
+     "team": "Alpine",
+     "p": 0.0012,
+     "gap": 2.18
+    },
+    {
+     "code": "CAM",
+     "team": "Haas F1 Team",
+     "p": 0.0002,
+     "gap": 2.652
+    },
+    {
+     "code": "ALB",
+     "team": "Williams",
+     "p": 0.0,
+     "gap": 2.928
+    },
+    {
+     "code": "SAI",
+     "team": "Williams",
+     "p": 0.0,
+     "gap": 2.89
+    },
+    {
+     "code": "PER",
+     "team": "Cadillac",
+     "p": 0.0,
+     "gap": 3.545
+    },
+    {
+     "code": "BOT",
+     "team": "Cadillac",
+     "p": 0.0,
+     "gap": 3.572
+    }
+   ],
+   "odds_full_entry": [
+    {
+     "code": "RUS",
+     "p": 0.2302
+    },
+    {
+     "code": "LEC",
+     "p": 0.1958
+    },
+    {
+     "code": "ANT",
+     "p": 0.1777
+    },
+    {
+     "code": "VER",
+     "p": 0.1404
+    },
+    {
+     "code": "HAM",
+     "p": 0.1025
+    },
+    {
+     "code": "NOR",
+     "p": 0.0781
+    },
+    {
+     "code": "PIA",
+     "p": 0.0416
+    },
+    {
+     "code": "HAD",
+     "p": 0.0163
+    }
+   ],
+   "excluded": [
+    "HAD",
+    "ALO",
+    "STR",
+    "HAM",
+    "RUS",
+    "BEA"
+   ],
+   "team_sd": 0.45400632901595395,
+   "driver_sd": 0.4256502105688491,
+   "tally": [
+    [
+     "LEC",
+     7
+    ],
+    [
+     "RUS",
+     6
+    ],
+    [
+     "ANT",
+     4
+    ],
+    [
+     "VER",
+     2
+    ],
+    [
+     "HAM",
+     1
+    ],
+    [
+     "NOR",
+     1
+    ]
+   ],
+   "backtest": {
+    "sessions": 15,
+    "favorite_hits": 3,
+    "top2_hits": 7,
+    "top3_hits": 7,
+    "favorite_hit_rate": 0.2,
+    "favorite_mean_p": 0.26894666666666667,
+    "mean_p_actual": 0.19035666666666667
+   },
+   "confirmed_out": [
+    "RUS",
+    "HAD",
+    "ALO",
+    "STR"
+   ],
+   "required_out": [
+    "HAM",
+    "BEA"
+   ],
+   "yas_2025_best": 84.485,
+   "ratio": 1.0289488432899536,
+   "ratio_iqr": [
+    1.0258163643434515,
+    1.03656509554931
+   ],
+   "ratio_circuits": [
+    {
+     "circuit": "Hungaroring",
+     "ratio": 1.0397491190238257
+    },
+    {
+     "circuit": "Zandvoort",
+     "ratio": 1.0380062039329518
+    },
+    {
+     "circuit": "Monza",
+     "ratio": 1.036084726088096
+    },
+    {
+     "circuit": "Baku",
+     "ratio": 1.0261236173858856
+    },
+    {
+     "circuit": "Singapore",
+     "ratio": 1.0127090741472409
+    },
+    {
+     "circuit": "Austin",
+     "ratio": 1.0295624584646388
+    },
+    {
+     "circuit": "Interlagos",
+     "ratio": 1.0248946052161487
+    },
+    {
+     "circuit": "Lusail",
+     "ratio": 1.0283352281152685
+    }
+   ],
+   "dropped": 1,
+   "time": 86.93074302535173,
+   "time_lo": 86.6660955415565,
+   "time_hi": 87.57420209748345
+  },
+  {
+   "kind": "Practice 2",
+   "start_utc": "2026-12-04T13:00:00+00:00",
+   "start_local": "Fri 17:00",
+   "sessions_2026": 16,
+   "odds": [
+    {
+     "code": "RUS",
+     "team": "Mercedes",
+     "p": 0.2286,
+     "gap": 0.351
+    },
+    {
+     "code": "ANT",
+     "team": "Mercedes",
+     "p": 0.2076,
+     "gap": 0.384
+    },
+    {
+     "code": "LEC",
+     "team": "Ferrari",
+     "p": 0.1467,
+     "gap": 0.582
+    },
+    {
+     "code": "NOR",
+     "team": "McLaren",
+     "p": 0.104,
+     "gap": 0.705
+    },
+    {
+     "code": "VER",
+     "team": "Red Bull Racing",
+     "p": 0.0991,
+     "gap": 0.746
+    },
+    {
+     "code": "PIA",
+     "team": "McLaren",
+     "p": 0.0817,
+     "gap": 0.773
+    },
+    {
+     "code": "HAM",
+     "team": "Ferrari",
+     "p": 0.0729,
+     "gap": 0.791
+    },
+    {
+     "code": "HAD",
+     "team": "Red Bull Racing",
+     "p": 0.0427,
+     "gap": 0.983
+    },
+    {
+     "code": "GAS",
+     "team": "Alpine",
+     "p": 0.0061,
+     "gap": 1.627
+    },
+    {
+     "code": "LAW",
+     "team": "Racing Bulls",
+     "p": 0.0048,
+     "gap": 1.683
+    },
+    {
+     "code": "LIN",
+     "team": "Racing Bulls",
+     "p": 0.0034,
+     "gap": 1.744
+    },
+    {
+     "code": "BOR",
+     "team": "Audi",
+     "p": 0.0009,
+     "gap": 2.056
+    },
+    {
+     "code": "HUL",
+     "team": "Audi",
+     "p": 0.0007,
+     "gap": 2.104
+    },
+    {
+     "code": "COL",
+     "team": "Alpine",
+     "p": 0.0003,
+     "gap": 2.197
+    },
+    {
+     "code": "BEA",
+     "team": "Haas F1 Team",
+     "p": 0.0003,
+     "gap": 2.24
+    },
+    {
+     "code": "ALB",
+     "team": "Williams",
+     "p": 0.0,
+     "gap": 2.729
+    },
+    {
+     "code": "CAM",
+     "team": "Haas F1 Team",
+     "p": 0.0,
+     "gap": 3.136
+    },
+    {
+     "code": "SAI",
+     "team": "Williams",
+     "p": 0.0,
+     "gap": 2.844
+    },
+    {
+     "code": "PER",
+     "team": "Cadillac",
+     "p": 0.0,
+     "gap": 3.56
+    },
+    {
+     "code": "ALO",
+     "team": "Aston Martin",
+     "p": 0.0,
+     "gap": 2.93
+    },
+    {
+     "code": "STR",
+     "team": "Aston Martin",
+     "p": 0.0,
+     "gap": 3.244
+    },
+    {
+     "code": "BOT",
+     "team": "Cadillac",
+     "p": 0.0,
+     "gap": 3.815
+    }
+   ],
+   "odds_full_entry": [
+    {
+     "code": "RUS",
+     "p": 0.2286
+    },
+    {
+     "code": "ANT",
+     "p": 0.2076
+    },
+    {
+     "code": "LEC",
+     "p": 0.1467
+    },
+    {
+     "code": "NOR",
+     "p": 0.104
+    },
+    {
+     "code": "VER",
+     "p": 0.0991
+    },
+    {
+     "code": "PIA",
+     "p": 0.0817
+    },
+    {
+     "code": "HAM",
+     "p": 0.0729
+    },
+    {
+     "code": "HAD",
+     "p": 0.0427
+    }
+   ],
+   "excluded": [],
+   "team_sd": 0.44695246627830915,
+   "driver_sd": 0.43662580651909827,
+   "tally": [
+    [
+     "ANT",
+     5
+    ],
+    [
+     "RUS",
+     3
+    ],
+    [
+     "LEC",
+     3
+    ],
+    [
+     "PIA",
+     2
+    ],
+    [
+     "HAM",
+     2
+    ],
+    [
+     "NOR",
+     1
+    ]
+   ],
+   "backtest": {
+    "sessions": 10,
+    "favorite_hits": 2,
+    "top2_hits": 3,
+    "top3_hits": 7,
+    "favorite_hit_rate": 0.2,
+    "favorite_mean_p": 0.23071999999999998,
+    "mean_p_actual": 0.16007500000000002
+   },
+   "confirmed_out": [],
+   "required_out": [],
+   "yas_2025_best": 83.083,
+   "ratio": 1.028490902641664,
+   "ratio_iqr": [
+    1.0222545758026969,
+    1.0369031804610191
+   ],
+   "ratio_circuits": [
+    {
+     "circuit": "Suzuka",
+     "ratio": 1.0229134984224981
+    },
+    {
+     "circuit": "Monte Carlo",
+     "ratio": 1.023418120664284
+    },
+    {
+     "circuit": "Catalunya",
+     "ratio": 1.0366410115448048
+    },
+    {
+     "circuit": "Spielberg",
+     "ratio": 1.0376896872096624
+    },
+    {
+     "circuit": "Hungaroring",
+     "ratio": 1.041058394160584
+    },
+    {
+     "circuit": "Monza",
+     "ratio": 1.033563684619044
+    },
+    {
+     "circuit": "Baku",
+     "ratio": 1.020277807943293
+    },
+    {
+     "circuit": "Mexico City",
+     "ratio": 1.0056207359933844
+    }
+   ],
+   "dropped": 1,
+   "time": 85.45010966417736,
+   "time_lo": 84.93197692141545,
+   "time_hi": 86.14902694224286
+  },
+  {
+   "kind": "Practice 3",
+   "start_utc": "2026-12-05T10:30:00+00:00",
+   "start_local": "Sat 14:30",
+   "sessions_2026": 16,
+   "odds": [
+    {
+     "code": "ANT",
+     "team": "Mercedes",
+     "p": 0.276,
+     "gap": 0.265
+    },
+    {
+     "code": "RUS",
+     "team": "Mercedes",
+     "p": 0.2097,
+     "gap": 0.339
+    },
+    {
+     "code": "VER",
+     "team": "Red Bull Racing",
+     "p": 0.1425,
+     "gap": 0.608
+    },
+    {
+     "code": "LEC",
+     "team": "Ferrari",
+     "p": 0.1204,
+     "gap": 0.652
+    },
+    {
+     "code": "NOR",
+     "team": "McLaren",
+     "p": 0.1066,
+     "gap": 0.683
+    },
+    {
+     "code": "PIA",
+     "team": "McLaren",
+     "p": 0.0568,
+     "gap": 0.832
+    },
+    {
+     "code": "HAM",
+     "team": "Ferrari",
+     "p": 0.0408,
+     "gap": 0.909
+    },
+    {
+     "code": "HAD",
+     "team": "Red Bull Racing",
+     "p": 0.0252,
+     "gap": 1.012
+    },
+    {
+     "code": "LIN",
+     "team": "Racing Bulls",
+     "p": 0.0077,
+     "gap": 1.459
+    },
+    {
+     "code": "LAW",
+     "team": "Racing Bulls",
+     "p": 0.0065,
+     "gap": 1.496
+    },
+    {
+     "code": "GAS",
+     "team": "Alpine",
+     "p": 0.0026,
+     "gap": 1.716
+    },
+    {
+     "code": "HUL",
+     "team": "Audi",
+     "p": 0.0024,
+     "gap": 1.739
+    },
+    {
+     "code": "COL",
+     "team": "Alpine",
+     "p": 0.0014,
+     "gap": 1.841
+    },
+    {
+     "code": "BOR",
+     "team": "Audi",
+     "p": 0.0011,
+     "gap": 1.858
+    },
+    {
+     "code": "BEA",
+     "team": "Haas F1 Team",
+     "p": 0.0002,
+     "gap": 2.228
+    },
+    {
+     "code": "CAM",
+     "team": "Haas F1 Team",
+     "p": 0.0,
+     "gap": 2.507
+    },
+    {
+     "code": "ALB",
+     "team": "Williams",
+     "p": 0.0,
+     "gap": 2.731
+    },
+    {
+     "code": "SAI",
+     "team": "Williams",
+     "p": 0.0,
+     "gap": 2.574
+    },
+    {
+     "code": "PER",
+     "team": "Cadillac",
+     "p": 0.0,
+     "gap": 3.531
+    },
+    {
+     "code": "ALO",
+     "team": "Aston Martin",
+     "p": 0.0,
+     "gap": 2.954
+    },
+    {
+     "code": "STR",
+     "team": "Aston Martin",
+     "p": 0.0,
+     "gap": 3.765
+    },
+    {
+     "code": "BOT",
+     "team": "Cadillac",
+     "p": 0.0,
+     "gap": 3.893
+    }
+   ],
+   "odds_full_entry": [
+    {
+     "code": "ANT",
+     "p": 0.276
+    },
+    {
+     "code": "RUS",
+     "p": 0.2097
+    },
+    {
+     "code": "VER",
+     "p": 0.1425
+    },
+    {
+     "code": "LEC",
+     "p": 0.1204
+    },
+    {
+     "code": "NOR",
+     "p": 0.1066
+    },
+    {
+     "code": "PIA",
+     "p": 0.0568
+    },
+    {
+     "code": "HAM",
+     "p": 0.0408
+    },
+    {
+     "code": "HAD",
+     "p": 0.0252
+    }
+   ],
+   "excluded": [],
+   "team_sd": 0.4590173860226701,
+   "driver_sd": 0.349387454154568,
+   "tally": [
+    [
+     "ANT",
+     6
+    ],
+    [
+     "RUS",
+     5
+    ],
+    [
+     "NOR",
+     2
+    ],
+    [
+     "VER",
+     2
+    ],
+    [
+     "HAM",
+     1
+    ]
+   ],
+   "backtest": {
+    "sessions": 10,
+    "favorite_hits": 2,
+    "top2_hits": 4,
+    "top3_hits": 5,
+    "favorite_hit_rate": 0.2,
+    "favorite_mean_p": 0.26284,
+    "mean_p_actual": 0.151295
+   },
+   "confirmed_out": [],
+   "required_out": [],
+   "yas_2025_best": 83.334,
+   "ratio": 1.0315341662800253,
+   "ratio_iqr": [
+    1.0226481862812262,
+    1.0410374792953856
+   ],
+   "ratio_circuits": [
+    {
+     "circuit": "Suzuka",
+     "ratio": 1.0158813164326719
+    },
+    {
+     "circuit": "Monte Carlo",
+     "ratio": 1.0249038095640777
+    },
+    {
+     "circuit": "Catalunya",
+     "ratio": 1.0454777791592413
+    },
+    {
+     "circuit": "Spielberg",
+     "ratio": 1.04309433492942
+    },
+    {
+     "circuit": "Hungaroring",
+     "ratio": 1.0403518607507074
+    },
+    {
+     "circuit": "Monza",
+     "ratio": 1.0364044320631278
+    },
+    {
+     "circuit": "Baku",
+     "ratio": 1.0266639004969227
+    },
+    {
+     "circuit": "Mexico City",
+     "ratio": 1.012618584682839
+    }
+   ],
+   "dropped": 1,
+   "time": 85.96186821277963,
+   "time_lo": 85.22136395555971,
+   "time_hi": 86.75381729960166
+  },
+  {
+   "kind": "Qualifying",
+   "start_utc": "2026-12-05T14:00:00+00:00",
+   "start_local": "Sat 18:00",
+   "sessions_2026": 22,
+   "odds": [
+    {
+     "code": "RUS",
+     "team": "Mercedes",
+     "p": 0.2327,
+     "gap": 0.264
+    },
+    {
+     "code": "ANT",
+     "team": "Mercedes",
+     "p": 0.2264,
+     "gap": 0.275
+    },
+    {
+     "code": "VER",
+     "team": "Red Bull Racing",
+     "p": 0.1562,
+     "gap": 0.446
+    },
+    {
+     "code": "NOR",
+     "team": "McLaren",
+     "p": 0.13,
+     "gap": 0.511
+    },
+    {
+     "code": "LEC",
+     "team": "Ferrari",
+     "p": 0.0813,
+     "gap": 0.633
+    },
+    {
+     "code": "HAM",
+     "team": "Ferrari",
+     "p": 0.0692,
+     "gap": 0.673
+    },
+    {
+     "code": "HAD",
+     "team": "Red Bull Racing",
+     "p": 0.0502,
+     "gap": 0.725
+    },
+    {
+     "code": "PIA",
+     "team": "McLaren",
+     "p": 0.0376,
+     "gap": 0.806
+    },
+    {
+     "code": "LAW",
+     "team": "Racing Bulls",
+     "p": 0.0076,
+     "gap": 1.252
+    },
+    {
+     "code": "LIN",
+     "team": "Racing Bulls",
+     "p": 0.0025,
+     "gap": 1.448
+    },
+    {
+     "code": "GAS",
+     "team": "Alpine",
+     "p": 0.0025,
+     "gap": 1.461
+    },
+    {
+     "code": "HUL",
+     "team": "Audi",
+     "p": 0.0024,
+     "gap": 1.483
+    },
+    {
+     "code": "COL",
+     "team": "Alpine",
+     "p": 0.0006,
+     "gap": 1.697
+    },
+    {
+     "code": "BOR",
+     "team": "Audi",
+     "p": 0.0004,
+     "gap": 1.761
+    },
+    {
+     "code": "BEA",
+     "team": "Haas F1 Team",
+     "p": 0.0002,
+     "gap": 1.891
+    },
+    {
+     "code": "CAM",
+     "team": "Haas F1 Team",
+     "p": 0.0,
+     "gap": 2.158
+    },
+    {
+     "code": "ALB",
+     "team": "Williams",
+     "p": 0.0,
+     "gap": 2.201
+    },
+    {
+     "code": "SAI",
+     "team": "Williams",
+     "p": 0.0,
+     "gap": 2.153
+    },
+    {
+     "code": "PER",
+     "team": "Cadillac",
+     "p": 0.0,
+     "gap": 3.004
+    },
+    {
+     "code": "ALO",
+     "team": "Aston Martin",
+     "p": 0.0,
+     "gap": 2.604
+    },
+    {
+     "code": "STR",
+     "team": "Aston Martin",
+     "p": 0.0,
+     "gap": 2.905
+    },
+    {
+     "code": "BOT",
+     "team": "Cadillac",
+     "p": 0.0,
+     "gap": 3.101
+    }
+   ],
+   "odds_full_entry": [
+    {
+     "code": "RUS",
+     "p": 0.2327
+    },
+    {
+     "code": "ANT",
+     "p": 0.2264
+    },
+    {
+     "code": "VER",
+     "p": 0.1562
+    },
+    {
+     "code": "NOR",
+     "p": 0.13
+    },
+    {
+     "code": "LEC",
+     "p": 0.0813
+    },
+    {
+     "code": "HAM",
+     "p": 0.0692
+    },
+    {
+     "code": "HAD",
+     "p": 0.0502
+    },
+    {
+     "code": "PIA",
+     "p": 0.0376
+    }
+   ],
+   "excluded": [],
+   "team_sd": 0.3433558932097225,
+   "driver_sd": 0.37161524641144367,
+   "tally": [
+    [
+     "ANT",
+     8
+    ],
+    [
+     "RUS",
+     6
+    ],
+    [
+     "NOR",
+     4
+    ],
+    [
+     "VER",
+     2
+    ],
+    [
+     "GAS",
+     1
+    ],
+    [
+     "HAM",
+     1
+    ]
+   ],
+   "backtest": {
+    "sessions": 16,
+    "favorite_hits": 1,
+    "top2_hits": 8,
+    "top3_hits": 8,
+    "favorite_hit_rate": 0.0625,
+    "favorite_mean_p": 0.255178125,
+    "mean_p_actual": 0.14846875
+   },
+   "confirmed_out": [],
+   "required_out": [],
+   "yas_2025_best": 82.207,
+   "ratio": 1.0245947235712674,
+   "ratio_iqr": [
+    1.0158471165856968,
+    1.0309107789680012
+   ],
+   "ratio_circuits": [
+    {
+     "circuit": "Hungaroring",
+     "ratio": 1.0243459109483628
+    },
+    {
+     "circuit": "Zandvoort",
+     "ratio": 1.0364248055693104
+    },
+    {
+     "circuit": "Monza",
+     "ratio": 1.0379987816021932
+    },
+    {
+     "circuit": "Baku",
+     "ratio": 1.0139343532739302
+    },
+    {
+     "circuit": "Singapore",
+     "ratio": 1.0248435361941721
+    },
+    {
+     "circuit": "Austin",
+     "ratio": 1.0164847043562857
+    },
+    {
+     "circuit": "Mexico City",
+     "ratio": 1.0122774058688115
+    },
+    {
+     "circuit": "Lusail",
+     "ratio": 1.0290727701008981
+    }
+   ],
+   "dropped": 2,
+   "time": 84.22885844062317,
+   "time_lo": 83.50974391316038,
+   "time_hi": 84.74808240662247
+  }
+ ]
+}

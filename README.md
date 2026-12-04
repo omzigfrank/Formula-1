@@ -28,6 +28,7 @@ simulating it.
 | Track | `f1sim/track.py` | Racing line, speed profile and pit-lane path from 2025 location telemetry |
 | Model | `f1sim/model.py` | Per-race regression (driver, fuel, compound, tyre age); recency-weighted pace; qualifying pace; start performance; reliability; safety car, VSC and red-flag rates; pit-stop times; tyre degradation and pit loss at Yas |
 | Simulate | `f1sim/sim.py` | Lap-by-lap race: strategy, overtaking, retirements, neutralisations, restarts |
+| Weekend | `f1sim/weekend.py` | Projected fastest driver and lap time for FP1, FP2, FP3 and qualifying |
 | Monte Carlo | `f1sim/run.py` | 20,000 races, odds, and one representative race per pattern (green, VSC, safety car, red flag) |
 | Page | `viewer/template.html`, `f1sim/build.py` | Self-contained animated viewer |
 

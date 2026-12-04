@@ -52,3 +52,20 @@ def fetch_all(log=print):
 if __name__ == "__main__":
     fetch_all()
     print("done", file=sys.stderr)
+
+
+def fetch_practice(log=print):
+    """Classification of every practice session (2025 and 2026) plus 2026 practice entry lists."""
+    for year in (2026, 2025):
+        for s in season_sessions(year):
+            if not s["session_name"].startswith("Practice"):
+                continue
+            d = o.get("session_result", f"session_key={s['session_key']}")
+            log(f"{year} {s['location']:<14} {s['session_name']} result {len(d)}")
+            if year == 2026:
+                o.get("drivers", f"session_key={s['session_key']}")
+            elif s["session_name"] == "Practice 1":
+                o.get("drivers", f"session_key={s['session_key']}")
+    for s in season_sessions(2025):   # 2025 qualifying results, for the pole-time scaling
+        if s["session_name"] == "Qualifying":
+            o.get("session_result", f"session_key={s['session_key']}")

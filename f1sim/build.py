@@ -1,4 +1,5 @@
 """Inject data/simulation.json into viewer/template.html and write site/index.html (one self-contained page)."""
+import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -6,7 +7,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def build():
     with open(os.path.join(ROOT, "data", "simulation.json")) as f:
-        payload = f.read().replace("</", "<\\/")
+        data = json.load(f)
+    wk = os.path.join(ROOT, "data", "weekend.json")
+    if os.path.exists(wk):
+        with open(wk) as f:
+            data["weekend"] = json.load(f)
+    payload = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(ROOT, "viewer", "template.html")) as f:
         html = f.read()
     assert "__DATA__" in html

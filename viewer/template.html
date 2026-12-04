@@ -147,6 +147,12 @@ td .who { display: inline-flex; align-items: center; gap: 7px; }
 .notes li { margin: 0 0 7px; }
 .notes ul { margin: 0; padding-left: 18px; color: #c9d3de; font-size: 14px; }
 .foot { color: var(--muted); font-size: 12.5px; }
+.wknotes { margin: 12px 0 0; padding-left: 18px; color: #c9d3de; font-size: 13.5px; max-width: 110ch; }
+.wknotes li { margin-bottom: 5px; }
+#wk td, #wk th { text-align: left; }
+#wk td.num, #wk th.num { text-align: right; }
+#wk td { font-family: var(--display); }
+#wk td.mono { font-family: var(--mono); }
 
 @media (max-width: 900px) {
   .stage { grid-template-columns: 1fr; }
@@ -223,6 +229,11 @@ td .who { display: inline-flex; align-items: center; gap: 7px; }
       <div class="panel card"><h3>Pole position odds (qualifying not yet run)</h3><div class="bars" id="polebars"></div></div>
     </div>
     <div class="panel card"><h3 id="res-title">Result of the race shown above</h3><div class="scroll"><table id="result"></table></div></div>
+  </section>
+  <section class="panel card" id="wk-card">
+    <h3>Before the race: practice and qualifying projections</h3>
+    <div class="scroll"><table id="wk"></table></div>
+    <ul class="wknotes" id="wk-notes"></ul>
   </section>
   <section class="panel card">
     <h3>Where each driver finishes across all simulations</h3>
@@ -685,6 +696,7 @@ function buildStatic() {
   const titleOpen = mc.title.filter(v => v > 0.0005).length > 1;
   $("odds").innerHTML = `<tr><th>Driver</th><th>Team</th><th>Avg grid</th><th>Pole</th><th>Win</th><th>Podium</th><th>Points</th><th>Avg finish</th><th>Retires</th><th>Pts now</th><th>${titleOpen ? "Title" : "Exp. pts"}</th></tr>` +
     byMean.map(i => { const d = D.drivers[i]; return `<tr><td>${who(i)}</td><td style="font-family:var(--display)">${d.team}</td><td>${mc.mean_grid[i].toFixed(1)}</td><td>${pct(mc.pole[i])}</td><td>${pct(mc.win[i], 1)}</td><td>${pct(mc.podium[i])}</td><td>${pct(mc.points[i])}</td><td>${mc.mean_pos[i].toFixed(1)}</td><td>${pct(mc.dnf[i])}</td><td>${mc.points_before[i]}</td><td>${titleOpen ? pct(mc.title[i], 1) : mc.exp_pts[i].toFixed(1)}</td></tr>`; }).join("");
+  buildWeekend();
   const c = D.circuit, nz = D.neutralisation, se = nz.season, ty = c.tyre, sf = D.strategy_fit;
   const yas = nz.yas_history.map(y => `${y.year}: ${y.SC} SC, ${y.VSC} VSC`).join("; ");
   const strat = D.strategies.slice(0, 4).map(s => `${s.seq.join("-")} (stop lap ${s.stops.join(" and ")}, ${pct(s.p)})`).join(", ");
@@ -701,6 +713,28 @@ function buildStatic() {
     <li><b>Reading it.</b> This is a statistical picture, not a forecast of one result. The favorite still loses in ${pct(1 - mc.win[fav])} of simulations. Standings before the race: ${champ}. ${D.standings[0].points - D.standings[1].points > 25 ? `${D.standings[0].code} has already secured the drivers' title (${D.standings[0].points - D.standings[1].points} points clear with 25 left to score).` : `The title is still open.`}</li>
   </ul>`;
   $("foot").textContent = `Built ${new Date(D.generated).toUTCString()} from OpenF1 data. Random seed ${D.seed}. Team colors are the ones published in the timing feed; a dark center dot marks each team's second car.`;
+}
+
+function lapFmt(t) { return `${Math.floor(t / 60)}:${(t % 60).toFixed(3).padStart(6, "0")}`; }
+function buildWeekend() {
+  const W = D.weekend;
+  if (!W) { $("wk-card").style.display = "none"; return; }
+  const idx = {}; D.drivers.forEach((d, i) => idx[d.code] = i);
+  const label = { "Practice 1": "FP1", "Practice 2": "FP2", "Practice 3": "FP3", "Qualifying": "Qualifying (pole)" };
+  const rows = W.sessions.map(s => {
+    let odds = s.odds;
+    if (s.kind === "Qualifying" && D.grid_source !== "qualifying")   // same numbers as the simulated grid above
+      odds = D.drivers.map((d, i) => ({ code: d.code, p: D.mc.pole[i] })).sort((a, b) => b.p - a.p);
+    const f = odds[0], next = odds.slice(1, 4).map(o => `${o.code} ${pct(o.p)}`).join(", ");
+    return `<tr><td><b>${label[s.kind]}</b></td><td class="mono">${s.start_local || ""}</td><td>${who(idx[f.code])} <span class="mono">${pct(f.p)}</span></td><td class="mono">${next}</td>` +
+      `<td class="mono num"><b>${lapFmt(s.time)}</b></td><td class="mono num">${lapFmt(s.time_lo)} to ${lapFmt(s.time_hi)}</td><td class="mono num">${lapFmt(s.yas_2025_best)}</td><td class="mono num">${s.backtest.top3_hits} of ${s.backtest.sessions}</td></tr>`;
+  }).join("");
+  $("wk").innerHTML = `<tr><th>Session</th><th>Starts (Yas time)</th><th>Most likely fastest</th><th>Next most likely</th><th class="num">Projected best lap</th><th class="num">Range (middle half of recent circuits)</th><th class="num">Best lap here in 2025</th><th class="num">Fastest was in model's top 3</th></tr>` + rows;
+  const fp1 = W.sessions[0];
+  $("wk-notes").innerHTML =
+    `<li><b>FP1 line-up.</b> ${fp1.confirmed_out.join(", ")} hand their cars to reserve drivers in FP1 (team announcements). ${fp1.required_out.join(" and ")} have no announcement, but each car must give two FP1 sessions to a rookie per season, theirs have given one, and this is the last FP1. All ${fp1.excluded.length} are left out of the FP1 odds.</li>` +
+    `<li><b>Who.</b> Each driver's gap to the best lap in every 2026 session of that type, weighted to recent rounds, plus the car and driver swings seen this season. Practice order depends on run plans and fuel, so the odds are flat. The last column is a check on 2026 rounds, predicting each only from earlier ones: how often the driver who ended up fastest was among this method's top three picks. Its single top pick was right in ${W.sessions.map(s => `${s.backtest.favorite_hits} of ${s.backtest.sessions} (${label[s.kind].split(" ")[0]})`).join(", ")}.</li>` +
+    `<li><b>Lap time.</b> Best lap of the same session here in 2025, times the median 2026/2025 ratio for that session type at the latest circuits run dry in both years (${W.sessions.map(s => `${label[s.kind].split(" ")[0]} ${s.ratio.toFixed(4)}`).join(", ")}). No 2026 car has lapped Yas Marina yet, so expect the real time anywhere in the range and sometimes outside it.</li>`;
 }
 
 /* ---------- wiring ---------- */
