@@ -28,6 +28,7 @@ simulating it.
 | Track | `f1sim/track.py` | Racing line, speed profile and pit-lane path from 2025 location telemetry |
 | Model | `f1sim/model.py` | Per-race regression (driver, fuel, compound, tyre age); recency-weighted pace; qualifying pace; start performance; reliability; safety car, VSC and red-flag rates; pit-stop times; tyre degradation and pit loss at Yas |
 | Simulate | `f1sim/sim.py` | Lap-by-lap race: strategy, overtaking, retirements, neutralisations, restarts |
+| Practice | `f1sim/practice.py` | Folds FP1 into the model: circuit lap-time ratio from FP1, tyre-corrected FP1 form carried into race, qualifying, FP2 and FP3 at rates measured on 2026 weekends |
 | Weekend | `f1sim/weekend.py` | Projected fastest driver and lap time for FP1, FP2, FP3 and qualifying |
 | Monte Carlo | `f1sim/run.py` | 20,000 races, odds, and one representative race per pattern (green, VSC, safety car, red flag) |
 | Page | `viewer/template.html`, `f1sim/build.py` | Self-contained animated viewer |
@@ -42,7 +43,7 @@ Calibrations that are fitted to data rather than assumed:
 
 ## What it cannot know
 
-No 2026 car had run at Yas Marina when this was built. The grid is simulated until qualifying is run.
+The grid is simulated until qualifying is run; once a session is in OpenF1, a re-run folds it in.
 Grid penalties, tyre allocations, late driver changes, team orders and weather (assumed dry) are not
 modeled, and the Soft tyre is left out because it was barely raced here in 2025. Treat the output as a
 spread of plausible races, not a forecast of one result.

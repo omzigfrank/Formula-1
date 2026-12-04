@@ -231,7 +231,7 @@ td .who { display: inline-flex; align-items: center; gap: 7px; }
     <div class="panel card"><h3 id="res-title">Result of the race shown above</h3><div class="scroll"><table id="result"></table></div></div>
   </section>
   <section class="panel card" id="wk-card">
-    <h3>Before the race: practice and qualifying projections</h3>
+    <h3>Before the race: practice and qualifying, updated after FP1</h3>
     <div class="scroll"><table id="wk"></table></div>
     <ul class="wknotes" id="wk-notes"></ul>
   </section>
@@ -410,6 +410,7 @@ function ranking(t) {
   const st = CARS.map(c => ({ c, s: carState(c, t) }));
   st.sort((a, b) => {
     if (!!a.s.out !== !!b.s.out) return a.s.out ? 1 : -1;
+    if (a.s.out) return a.c.rank - b.c.rank;   // retirements: classified by laps completed, then line order
     return b.s.prog - a.s.prog;
   });
   return st;
@@ -709,14 +710,14 @@ function buildStatic() {
   $("notes").innerHTML = `<ul>
     <li><b>Data.</b> OpenF1 timing for all ${nRaces} Grands Prix run in 2026: every lap, stint, pit stop, race-control message and result. ${fitted} dry races feed the pace model; later races count more (weight halves every 5 races, a setting checked by predicting each race from the ones before it).</li>
     <li><b>Race pace.</b> Per race, a regression splits each lap time into driver, fuel burn, compound and tyre age. A driver's pace is the weighted season average of that driver effect, plus car and driver form that varies weekend to weekend by the amount seen this season.</li>
-    <li><b>2026 lap time at Yas Marina.</b> No 2026 car has run here yet. The 2025 race pace (${c.ref_lap_2025.toFixed(2)}s reference) is scaled by ${c.car_ratio.toFixed(4)}, the median 2026/2025 ratio at the last 8 circuits raced dry in both years, giving ${c.ref_lap.toFixed(2)}s.</li>
+    <li><b>2026 lap time at Yas Marina.</b> The 2025 race pace (${c.ref_lap_2025.toFixed(2)}s reference) is scaled by ${c.car_ratio.toFixed(4)}, giving ${c.ref_lap.toFixed(2)}s. ${D.practice ? `That ratio comes from today's FP1, which ran ${((D.practice.circuit.fp1_ratio - 1) * 100).toFixed(1)}% slower than FP1 here in 2025; across ${D.practice.circuit.circuits} circuits this season a circuit's FP1 ratio tracked its race ratio closely (correlation ${D.practice.circuit.corr.toFixed(2)}). Before FP1 the estimate was ${D.practice.ratio_before.toFixed(4)} (${D.practice.ref_lap_before.toFixed(2)}s), from other circuits only.` : `That is the median 2026/2025 ratio at the last 8 circuits raced dry in both years.`}</li>
     <li><b>Tyres and strategy.</b> Degradation from the 2025 Yas race, adjusted by the season-wide 2025 to 2026 change: Medium ${(ty.MEDIUM.deg_pct * c.ref_lap / 100).toFixed(3)}s per lap, Hard ${(ty.HARD.deg_pct * c.ref_lap / 100).toFixed(3)}s per lap. A stop costs ${c.pit_loss.toFixed(1)}s under green, ${c.pit_loss_sc.toFixed(1)}s behind the safety car. Team preferences are fitted to the 2025 race here (of ${sf.cars} cars that started on Medium or Hard, ${pct(sf.two_stop_share_2025)} two-stopped and ${pct(sf.hard_start_share_2025)} started on the Hard; Medium starters pitted ${Math.abs(sf.undercut_bias).toFixed(0)} laps before the theoretical optimum). Most likely plans: ${strat}. The Soft is left out: only three cars raced it here in 2025, for 8 laps or fewer.</li>
   </ul><ul>
     <li><b>Classified finishers.</b> A car counts as classified if it completes ${mc.classified.need_laps} of ${LAPS} laps (90% of the distance), running or not. Average ${mc.classified.mean.toFixed(1)} of ${D.drivers.length}.</li>
     <li><b>Safety cars and red flags.</b> 2026 so far: ${se.sc_periods} safety cars, ${se.vsc_periods} virtual safety cars and ${se.red_flags} red flags in ${se.races} races. Yas Marina history (${yas}) pulls the rates toward this circuit. Each simulated retirement can trigger one, at the rate retirements did this season. Exactly one safety car: ${pct(mc.sc_dist[1] || 0)}; two or more: ${pct(1 - (mc.sc_dist[0] || 0) - (mc.sc_dist[1] || 0))}; safety car or red flag: ${pct(mc.p_sc_or_red)}.</li>
     <li><b>Qualifying into the race.</b> In 2026 the pole-sitter won ${ct.pole_won} of ${ct.races} races, a front-row starter ${ct.front_row_won}, and the pole-sitter led lap 1 in ${ct.pole_led_lap1}. Each simulated race runs qualifying first, carries that day's form into the race, and gives ${pct(cp.inc_p)} of cars a one-off time loss (about ${cp.inc_mean.toFixed(0)}s). Fitted to those counts, the simulator has the pole-sitter winning ${pct(cp.pole_won)} and a front-row starter ${pct(cp.front_row_won)} at season-average safety-car rates, a little below what happened, and ${pct(mc.pole_wins)} here.</li>
     <li><b>Overtaking.</b> One difficulty setting, tuned to on-track position swaps: ${D.overtake.yas25_rate.toFixed(2)} per green lap at Yas in 2025, times ${D.overtake.season_ratio.toFixed(2)} for how 2026 cars race at shared circuits. Known gap: simulated races move drivers ${mc.grid_move_sim.toFixed(1)} places between grid and finish on average, against ${mc.grid_move_2026.toFixed(1)} in 2026 races, mostly at the back of the grid (penalties and pit-lane starts are not modeled).</li>
-    <li><b>Not known yet.</b> Abu Dhabi practice and qualifying times, the real grid, grid penalties, tyre allocations, any late driver change, and team orders. Weather is assumed dry. Car positions inside a lap follow the 2025 racing-line speed profile.</li>
+    <li><b>Not known yet.</b> ${D.practice ? "FP2, FP3 and qualifying, the real grid," : "Abu Dhabi practice and qualifying times, the real grid,"} grid penalties, tyre allocations, any late driver change, and team orders. Weather is assumed dry. Car positions inside a lap follow the 2025 racing-line speed profile.</li>
     <li><b>Reading it.</b> This is a statistical picture, not a forecast of one result. The favorite still loses in ${pct(1 - mc.win[fav])} of simulations. Standings before the race: ${champ}. ${D.standings[0].points - D.standings[1].points > 25 ? `${D.standings[0].code} has already secured the drivers' title (${D.standings[0].points - D.standings[1].points} points clear with 25 left to score).` : `The title is still open.`}</li>
   </ul>`;
   $("foot").textContent = `Built ${new Date(D.generated).toUTCString()} from OpenF1 data. Random seed ${D.seed}. Team colors are the ones published in the timing feed; a dark center dot marks each team's second car.`;
@@ -728,20 +729,29 @@ function buildWeekend() {
   if (!W) { $("wk-card").style.display = "none"; return; }
   const idx = {}; D.drivers.forEach((d, i) => idx[d.code] = i);
   const label = { "Practice 1": "FP1", "Practice 2": "FP2", "Practice 3": "FP3", "Qualifying": "Qualifying (pole)" };
+  const chip = code => idx[code] != null ? who(idx[code]) : `<span class="who">${code}</span>`;
   const rows = W.sessions.map(s => {
     let odds = s.odds;
     if (s.kind === "Qualifying" && D.grid_source !== "qualifying")   // same numbers as the simulated grid above
       odds = D.drivers.map((d, i) => ({ code: d.code, p: D.mc.pole[i] })).sort((a, b) => b.p - a.p);
+    const before = `${s.before.odds[0].code} ${pct(s.before.odds[0].p)}, ${lapFmt(s.before.time)}`;
+    if (s.actual) {
+      const r = s.actual.result, w = r[0];
+      return `<tr><td><b>${label[s.kind]}</b></td><td class="mono">Done</td><td>${chip(w.code)} <span class="mono">fastest</span></td><td class="mono">${r.slice(1, 4).map(x => x.code).join(", ")}</td>` +
+        `<td class="mono num"><b>${lapFmt(w.time)}</b></td><td class="mono num">actual</td><td class="mono num">${before}</td></tr>`;
+    }
     const f = odds[0], next = odds.slice(1, 4).map(o => `${o.code} ${pct(o.p)}`).join(", ");
-    return `<tr><td><b>${label[s.kind]}</b></td><td class="mono">${s.start_local || ""}</td><td>${who(idx[f.code])} <span class="mono">${pct(f.p)}</span></td><td class="mono">${next}</td>` +
-      `<td class="mono num"><b>${lapFmt(s.time)}</b></td><td class="mono num">${lapFmt(s.time_lo)} to ${lapFmt(s.time_hi)}</td><td class="mono num">${lapFmt(s.yas_2025_best)}</td><td class="mono num">${s.backtest.top3_hits} of ${s.backtest.sessions}</td></tr>`;
+    return `<tr><td><b>${label[s.kind]}</b></td><td class="mono">${s.start_local || ""}</td><td>${chip(f.code)} <span class="mono">${pct(f.p)}</span></td><td class="mono">${next}</td>` +
+      `<td class="mono num"><b>${lapFmt(s.time)}</b></td><td class="mono num">${lapFmt(s.time_lo)} to ${lapFmt(s.time_hi)}</td><td class="mono num">${before}</td></tr>`;
   }).join("");
-  $("wk").innerHTML = `<tr><th>Session</th><th>Starts (Yas time)</th><th>Most likely fastest</th><th>Next most likely</th><th class="num">Projected best lap</th><th class="num">Range (middle half of recent circuits)</th><th class="num">Best lap here in 2025</th><th class="num">Fastest was in model's top 3</th></tr>` + rows;
-  const fp1 = W.sessions[0];
-  $("wk-notes").innerHTML =
-    `<li><b>FP1 line-up.</b> ${fp1.confirmed_out.join(", ")} hand their cars to reserve drivers in FP1 (team announcements). ${fp1.required_out.join(" and ")} have no announcement, but each car must give two FP1 sessions to a rookie per season, theirs have given one, and this is the last FP1. All ${fp1.excluded.length} are left out of the FP1 odds.</li>` +
-    `<li><b>Who.</b> Each driver's gap to the best lap in every 2026 session of that type, weighted to recent rounds, plus the car and driver swings seen this season. Practice order depends on run plans and fuel, so the odds are flat. The last column is a check on 2026 rounds, predicting each only from earlier ones: how often the driver who ended up fastest was among this method's top three picks. Its single top pick was right in ${W.sessions.map(s => `${s.backtest.favorite_hits} of ${s.backtest.sessions} (${label[s.kind].split(" ")[0]})`).join(", ")}.</li>` +
-    `<li><b>Lap time.</b> Best lap of the same session here in 2025, times the median 2026/2025 ratio for that session type at the latest circuits run dry in both years (${W.sessions.map(s => `${label[s.kind].split(" ")[0]} ${s.ratio.toFixed(4)}`).join(", ")}). No 2026 car has lapped Yas Marina yet, so expect the real time anywhere in the range and sometimes outside it.</li>`;
+  $("wk").innerHTML = `<tr><th>Session</th><th>Starts (Yas time)</th><th>Fastest / most likely fastest</th><th>Next</th><th class="num">Best lap</th><th class="num">Range</th><th class="num">Projection before FP1</th></tr>` + rows;
+  const fp1 = W.sessions[0], pr = D.practice;
+  const bt = W.sessions.map(s => `${label[s.kind].split(" ")[0]} ${s.backtest.favorite_hits} of ${s.backtest.sessions}`).join(", ");
+  $("wk-notes").innerHTML = (pr ? `<li><b>What FP1 changed.</b> Verstappen's 1:26.381 was set on the Medium; everyone near the front used the Soft, worth ${pr.medium_vs_soft.toFixed(2)}s here once track evolution is removed. ` +
+      `A driver's FP1 form relative to the field carries into FP2 at about ${pct(pr.links.fp2.own.beta)}, qualifying ${pct(pr.links.quali.own.beta)} and race pace ${pct(pr.links.race.own.beta)} (2026 weekends). ` +
+      `Ferrari and Mercedes ran slower than usual relative to the field, Red Bull and Sainz quicker. Lap times are now today's FP1 best scaled by how much faster each session was than FP1 here in 2023-25.</li>` : "") +
+    `<li><b>FP1 line-up miss.</b> Before FP1 I left out Hamilton and Bearman, reasoning that the rookie-session rule forced them to sit out. Both drove. Russell, Hadjar, Alonso and Stroll did hand over their cars, as announced; their FP1 information comes from the team-mate's run, and Aston Martin's from neither (both cars had reserves).</li>` +
+    `<li><b>Track record of this method in 2026.</b> Its single top pick was fastest in ${bt}. Treat every row as a spread, not a call.</li>`;
 }
 
 /* ---------- wiring ---------- */

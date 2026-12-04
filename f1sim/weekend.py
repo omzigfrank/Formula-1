@@ -5,6 +5,7 @@ type, recency-weighted, with car and driver noise as observed; 200,000 draws giv
 Lap time: the best lap of the same session at Yas Marina in 2025, scaled by the median 2026/2025 ratio of
 that session type at the most recent circuits run in both seasons."""
 import json
+import math
 import os
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
@@ -22,8 +23,8 @@ NOW = datetime.now(timezone.utc).isoformat()
 # Abu Dhabi FP1: race drivers who hand their car to a reserve.
 # Confirmed by team announcements (1-3 Dec 2026):
 FP1_CONFIRMED_OUT = {"RUS": "Frederik Vesti", "HAD": "Ayumu Iwasa", "ALO": "Jak Crawford", "STR": "Stoffel Vandoorne"}
-# Not announced, but required: each car must run a rookie in two FP1 sessions per season, this is the last
-# FP1, and these cars have done one (counted from 2026 FP1 classifications; matches published tallies).
+# Inferred from the rookie-session rule, and wrong: both drove in FP1. Kept only so the FP1 projection
+# shown on the page is the one that was published before the session.
 FP1_REQUIRED_OUT = {"HAM": "Ferrari reserve", "BEA": "Haas reserve"}
 FP1_SIT_OUT = {**FP1_CONFIRMED_OUT, **FP1_REQUIRED_OUT}
 
@@ -111,7 +112,25 @@ def _odds(mu, team_sd, driver_sd, entry, exclude=(), draws=200000, seed=5):
     return dict(zip(nums, top.tolist()))
 
 
+def _yas_ratio_to_fp1(kind):
+    """Best lap of a session divided by FP1's best lap, at Yas Marina 2023-25."""
+    out = []
+    for yr in (2023, 2024, 2025):
+        b = {}
+        for s in _sessions(yr):
+            if s["circuit_key"] == YAS and s["session_name"] in ("Practice 1", kind):
+                b[s["session_name"]] = _best_times(s)[2]
+        if b.get("Practice 1") and b.get(kind):
+            out.append(b[kind] / b["Practice 1"])
+    return out
+
+
 def build(log=print):
+    from . import practice
+    from .run import MODEL
+    with open(MODEL) as f:
+        base_model = json.load(f)
+    _, pu = practice.apply(base_model, log=lambda *_: None)
     s26, s25 = _sessions(2026), _sessions(2025)
     last_race = [s for s in s26 if s["session_name"] == "Race" and s["date_start"] < NOW and o.get("laps", f"session_key={s['session_key']}")][-1]
     entry_d = {d["driver_number"]: d for d in o.get("drivers", f"session_key={last_race['session_key']}")}
@@ -121,8 +140,8 @@ def build(log=print):
     for kind in KINDS:
         done = []
         for s in s26:
-            if s["session_name"] != kind or s["date_start"] > NOW:
-                continue
+            if s["session_name"] != kind or s["date_start"] > NOW or s["circuit_key"] == YAS:
+                continue   # history only: this weekend's own sessions are folded in by practice.py
             times, gaps, best, top = _best_times(s)
             if len(times) < 15:
                 continue
@@ -183,8 +202,30 @@ def build(log=print):
         if target:
             hh, mm, _ = (int(v) for v in target["gmt_offset"].split(":"))
             local = (datetime.fromisoformat(target["date_start"]) + timedelta(hours=hh, minutes=mm)).strftime("%a %H:%M")
+        before = dict(odds=[dict(code=code[num], p=round(p, 4)) for num, p in sorted(odds.items(), key=lambda kv: -kv[1])][:8],
+                      time=yas25 * ratio if yas25 else None)
+        actual, s_time, s_lo, s_hi, ratio_fp1 = None, None, None, None, None
+        if pu and kind == "Practice 1":
+            fp = pu["fp1"]
+            actual = dict(result=fp["result"], laps=fp["laps"], best=fp["raw_best"])
+        elif pu and kind in ("Practice 2", "Practice 3", "Qualifying"):
+            lk = pu["links"][{"Practice 2": "fp2", "Practice 3": "fp3", "Qualifying": "quali"}[kind]]
+            shift = {}
+            for d in pu["shifts"]:
+                c_, src, x = d[0], d[1], d[2]
+                num = next(k for k, v in code.items() if v == c_)
+                shift[num] = lk[src]["beta"] * x if src != "none" else 0.0
+            mu = {num: v + shift.get(num, 0.0) for num, v in mu.items()}
+            f = math.sqrt(1 - lk["own"]["r"] ** 2)
+            tsd, dsd = tsd * f, dsd * f
+            odds = _odds(mu, tsd, dsd, entry)
+            rs = _yas_ratio_to_fp1(kind)
+            if rs:
+                fb = pu["fp1"]["raw_best"]
+                ratio_fp1 = [float(x) for x in rs]
+                s_time, s_lo, s_hi = fb * float(np.median(rs)), fb * min(rs), fb * max(rs)
         ranked = sorted(odds.items(), key=lambda kv: -kv[1])
-        out["sessions"].append(dict(
+        out["sessions"].append(dict(before=before, actual=actual, updated=bool(pu and kind != "Practice 1"),
             kind=kind, start_utc=target["date_start"] if target else None, start_local=local, sessions_2026=n,
             odds=[dict(code=code[num], team=entry[num], p=round(p, 4), gap=round(mu[num], 3)) for num, p in ranked],
             odds_full_entry=[dict(code=code[num], p=round(p, 4)) for num, p in sorted(odds_all.items(), key=lambda kv: -kv[1])][:8],
@@ -196,7 +237,10 @@ def build(log=print):
             confirmed_out=[c for c in FP1_CONFIRMED_OUT] if kind == "Practice 1" else [],
             required_out=[c for c in FP1_REQUIRED_OUT] if kind == "Practice 1" else [],
             yas_2025_best=yas25, ratio=ratio, ratio_iqr=[lo, hi], ratio_circuits=dry[-8:], dropped=len(ratios) - len(dry),
-            time=yas25 * ratio if yas25 else None, time_lo=yas25 * lo if yas25 else None, time_hi=yas25 * hi if yas25 else None,
+            time=s_time if s_time else (yas25 * ratio if yas25 else None),
+            time_lo=s_lo if s_time else (yas25 * lo if yas25 else None),
+            time_hi=s_hi if s_time else (yas25 * hi if yas25 else None), yas_ratio_to_fp1=ratio_fp1,
+            time_basis=("fp1" if s_time else "season"),
         ))
         s = out["sessions"][-1]
         fmt = lambda t: f"{int(t // 60)}:{t % 60:06.3f}" if t else "n/a"

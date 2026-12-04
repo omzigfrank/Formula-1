@@ -278,6 +278,8 @@ def real_grid(model):
 def main(n_sims=20000):
     with open(MODEL) as f:
         model = json.load(f)
+    from . import practice
+    model, practice_update = practice.apply(model)
     rg = real_grid(model)
     grid, quali_z = rg if rg else (None, None)
     print("grid:", "real qualifying result" if grid else "simulated from season qualifying pace (qualifying not run yet)")
@@ -366,6 +368,10 @@ def main(n_sims=20000):
     trk = track.load()
     out = dict(
         generated=model["generated"], seed=SEED, grid_source=grid_source,
+        practice=dict(sessions=["Practice 1"], ref_lap_before=model["circuit"]["ref_lap_before_fp1"], ref_lap=model["circuit"]["ref_lap"],
+                      ratio_before=model["circuit"]["car_ratio_before_fp1"], circuit=practice_update["circuit"],
+                      medium_vs_soft=practice_update["fp1"]["offsets"].get("MEDIUM"), links=practice_update["links"],
+                      shifts=practice_update["shifts"], short_run=practice_update["fp1"]["short_run"]) if practice_update else None,
         drivers=[dict(code=d["code"], name=d["name"], team=d["team"], colour=d["colour"], number=d["number"],
                       pace=round(d["pace"], 3), quali=round(d["quali"], 3), dnf=round(d["dnf"], 3)) for d in P.drivers],
         circuit=dict(name="Yas Marina Circuit", laps=P.laps, length_km=5.281, ref_lap=round(P.ref, 3),
