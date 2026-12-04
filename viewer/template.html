@@ -346,7 +346,8 @@ function prep(s) {
       finish: c.dnf ? null : T[n - 1], rank: s.order.indexOf(i), res: s.result[s.order.indexOf(i)],
       slot: lap => (standing[lap] ? standing[lap].indexOf(i) : -1), endSlot: lap => (redEnd[lap] ? redEnd[lap].indexOf(i) : -1) };
   });
-  TEND = s.t_win + 45;
+  // run until every classified car has taken the flag (lapped cars finish up to a lap after the winner)
+  TEND = Math.max(s.t_win + 45, ...CARS.filter(c => !c.dnf && c.finish != null).map(c => c.finish + 15));
   PERIODS = s.periods.map(p => ({ kind: p.kind, tInc: p.t_inc, tDeploy: p.t_deploy, tEnd: p.t_end, lap0: p.lap0, lap1: p.lap1 }));
   HOLDS = PERIODS.filter(p => p.kind === "RED").map(p => ({ t: p.tEnd, done: false }));
 }

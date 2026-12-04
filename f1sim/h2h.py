@@ -83,7 +83,7 @@ def calibrate_shrink(kind):
                     obs[n].append((j, v))
         x = done[i]
         ent = {n: t for n, t in x["teams"].items() if n in x["t"]}
-        mu, tsd, dsd = W._fit(obs, [d["teams"] for d in done[:i]], i, ent, 1.2)
+        mu, tsd, dsd = W._fit(obs, [d["teams"] for d in done[:i]], i, ent, 1.0 if kind == "Qualifying" else 1.2)
         for a, b in _pairs(ent, x["t"]):
             p = Phi((mu[b] - mu[a]) / (math.sqrt(2) * dsd))
             rows.append((p, x["t"][a] < x["t"][b]))
@@ -118,9 +118,9 @@ def project(target):
     mu, dsd = s["gap_all"], s["driver_sd"]
     shrink = calibration()[target]["shrink"]
     done = [k for k in KINDS[:KINDS.index(target)] if practice.session_today(k)]
+    today = {k: practice.session_today(k) for k in done}
+    rates = {k: model_free(k, target) for k in done}
     base = done[-1] if done else None
-    today = practice.session_today(base) if base else None
-    rates = model_free(base, target) if base else None
     out = []
     by = defaultdict(list)
     for c, t in team.items():
@@ -129,25 +129,31 @@ def project(target):
         pm = Phi((mu[b] - mu[a]) / (math.sqrt(2) * dsd))
         pm_s = 0.5 + shrink * (pm - 0.5)
         basis, pf = "model only", None
-        if today:
-            laps = today["laps"]
-            ia, ib = a in laps and a not in today["short_run"], b in laps and b not in today["short_run"]
-            if ia and ib:
-                ta, tb = laps[a]["soft_equiv"], laps[b]["soft_equiv"]
-                m = abs(ta - tb) / min(ta, tb) * 100
-                r = next(x for x in rates["bins"] if x["lo"] <= m < x["hi"])
-                pf = r["rate"] if ta < tb else 1 - r["rate"]
-                basis = f"{a if ta < tb else b} {abs(ta - tb):.3f}s quicker in {base.replace('Practice ', 'FP')} ({r['won']} of {r['n']} repeated at that margin)"
-            elif ia != ib:
-                out_ = a if not ia else b
-                pf = rates["sit_out"]["rate"] if out_ == a else 1 - rates["sit_out"]["rate"]
-                basis = f"{out_} did not drive {base.replace('Practice ', 'FP')} (sit-out drivers won {rates['sit_out']['won']} of {rates['sit_out']['n']})"
+        full = lambda k, c: c in today[k]["laps"] and c not in today[k]["short_run"]
+        both = [k for k in done if full(k, a) and full(k, b)]
+        if both:
+            k = both[-1]                     # latest session in which both team-mates had a full run
+            laps = today[k]["laps"]
+            ta, tb = laps[a]["soft_equiv"], laps[b]["soft_equiv"]
+            m = abs(ta - tb) / min(ta, tb) * 100
+            r = next(x for x in rates[k]["bins"] if x["lo"] <= m < x["hi"])
+            pf = r["rate"] if ta < tb else 1 - r["rate"]
+            lab = k.replace("Practice ", "FP")
+            basis = f"{a if ta < tb else b} {abs(ta - tb):.3f}s quicker in {lab} ({r['won']} of {r['n']} repeated at that margin)"
+            if k != base:
+                miss = [c for c in (a, b) if not full(base, c)]
+                basis += f"; {', '.join(miss)} had no full run in {base.replace('Practice ', 'FP')}"
+        elif base and (full(base, a) != full(base, b)):
+            out_ = a if not full(base, a) else b
+            sr = rates[base]["sit_out"]
+            pf = sr["rate"] if out_ == a else 1 - sr["rate"]
+            basis = f"{out_} had no full run in {base.replace('Practice ', 'FP')} (such drivers won {sr['won']} of {sr['n']})"
         p = pm_s if pf is None else (pm_s + pf) / 2
         fav, dog = (a, b) if p >= 0.5 else (b, a)
         out.append(dict(team=t, pick=fav, other=dog, p=round(max(p, 1 - p), 3), model=round(pm_s if fav == a else 1 - pm_s, 3),
                         free=None if pf is None else round(pf if fav == a else 1 - pf, 3), basis=basis))
     out.sort(key=lambda x: -x["p"])
-    return dict(target=target, base=base, shrink=shrink, rates=rates, pairs=out)
+    return dict(target=target, base=base, shrink=shrink, rates=rates.get(base), pairs=out)
 
 
 def record(proj, published_at=None):

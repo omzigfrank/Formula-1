@@ -115,6 +115,44 @@ def _odds(mu, team_sd, driver_sd, entry, exclude=(), draws=200000, seed=5):
 Z80 = 1.2816   # half-width of an 80% interval, in standard deviations
 
 
+_SPREAD = {}
+
+
+def spread_slope(kind):
+    """How spread out actual gaps are relative to the projected ones, walk-forward over 2026 sessions of this type
+    (actual centred gap regressed on projected centred gap). Below 1 means the projections are too spread out."""
+    if kind in _SPREAD:
+        return _SPREAD[kind]
+    done = []
+    for s in _sessions(2026):
+        if s["session_name"] == kind and s["circuit_key"] != YAS and s["date_start"] < "2026-12-04":
+            t, g, b, top = _best_times(s)
+            if len(t) >= 15:
+                done.append(dict(g=g, teams={d["driver_number"]: d["team_name"] for d in o.get("drivers", f"session_key={s['session_key']}")}))
+    clip = 1.0 if kind == "Qualifying" else 1.2
+    slopes = []
+    for i in range(6, len(done)):
+        obs = defaultdict(list)
+        for j, x in enumerate(done[:i]):
+            for n, v in x["g"].items():
+                if v is not None:
+                    obs[n].append((j, v))
+        ent = {n: t for n, t in done[i]["teams"].items() if done[i]["g"].get(n) is not None}
+        mu, _, _ = _fit(obs, [x["teams"] for x in done[:i]], i, ent, clip)
+        ks = [n for n in ent if n in mu]
+        x = np.array([mu[n] for n in ks]); y = np.array([done[i]["g"][n] for n in ks])
+        x, y = x - np.median(x), y - np.median(y)
+        m = np.abs(y - x) < 1.5
+        slopes.append(float(np.polyfit(x[m], y[m], 1)[0]))
+    _SPREAD[kind] = dict(slope=float(np.clip(np.mean(slopes), 0.7, 1.0)), sessions=len(slopes), by_session=[round(v, 3) for v in slopes])
+    return _SPREAD[kind]
+
+
+def compress(mu, k):
+    med = float(np.median(list(mu.values())))
+    return {n: med + k * (v - med) for n, v in mu.items()}
+
+
 def _has_result(session):
     return len(o.get("session_result", f"session_key={session['session_key']}")) >= 15
 
@@ -204,6 +242,7 @@ def build(log=print):
         odds_all = _odds(mu, tsd, dsd, entry)
         # walk-forward check: predict each past session from the ones before it
         fav_hit, fav_p, p_actual, k, top2, top3 = 0, 0.0, 0.0, 0, 0, 0
+        fav_p_c, p_actual_c, fav_hit_c = 0.0, 0.0, 0
         for i in range(6, n):
             ent = {num: t for num, t in done[i]["teams"].items() if num in done[i]["gaps"] and done[i]["gaps"][num] is not None}
             m2, t2, d2 = _fit(observations(i), teams[:i], i, ent, clip)
@@ -213,6 +252,8 @@ def build(log=print):
             rank = sorted(od, key=od.get, reverse=True)
             top2 += actual in rank[:2]; top3 += actual in rank[:3]
             fav_hit += fav == actual; fav_p += od[fav]; p_actual += od.get(actual, 0.0); k += 1
+            odc = _odds(compress(m2, spread_slope(kind)["slope"]), t2, d2, ent, draws=20000, seed=i)
+            favc = max(odc, key=odc.get); fav_p_c += odc[favc]; p_actual_c += odc.get(actual, 0.0); fav_hit_c += favc == actual
         # tally of who actually topped this session type in 2026
         tally = defaultdict(int)
         for x in done:
@@ -277,7 +318,8 @@ def build(log=print):
             tally=sorted(([names.get(num, str(num)), c] for num, c in tally.items()), key=lambda kv: -kv[1]),
             backtest=dict(sessions=k, favorite_hits=int(fav_hit), top2_hits=int(top2), top3_hits=int(top3),
                           favorite_hit_rate=fav_hit / k if k else None, favorite_mean_p=fav_p / k if k else None,
-                          mean_p_actual=p_actual / k if k else None),
+                          mean_p_actual=p_actual / k if k else None,
+                          compressed=dict(favorite_hits=int(fav_hit_c), favorite_mean_p=fav_p_c / k if k else None, mean_p_actual=p_actual_c / k if k else None)),
             confirmed_out=[c for c in FP1_CONFIRMED_OUT] if kind == "Practice 1" else [],
             required_out=[c for c in FP1_REQUIRED_OUT] if kind == "Practice 1" else [],
             yas_2025_best=yas25, ratio=ratio, ratio_iqr=[lo, hi], ratio_circuits=dry[-8:], dropped=len(ratios) - len(dry),
