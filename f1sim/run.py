@@ -22,7 +22,8 @@ def monte_carlo(P, n_sims, seed=SEED, log=print):
     n = P.n
     pos = np.zeros((n_sims, n), np.int16)
     grid = np.zeros((n_sims, n), np.int16)
-    meta = np.zeros((n_sims, 6))  # n_sc, n_vsc, n_red, n_dnf, t_win, mean stops
+    meta = np.zeros((n_sims, 7))  # n_sc, n_vsc, n_red, n_dnf, t_win, mean stops, classified (90% of race distance)
+    need = int(0.9 * P.laps)
     t0 = time.time()
     for k in range(n_sims):
         r = Race(P, np.random.default_rng([seed, k])).run()
@@ -30,7 +31,8 @@ def monte_carlo(P, n_sims, seed=SEED, log=print):
             pos[k, i] = p + 1
         for p, i in enumerate(r["grid"]):
             grid[k, i] = p + 1
-        meta[k] = (r["n_sc"], r["n_vsc"], r["n_red"], len(r["dnf"]), r["t_win"], np.mean(r["stops"]))
+        meta[k] = (r["n_sc"], r["n_vsc"], r["n_red"], len(r["dnf"]), r["t_win"], np.mean(r["stops"]),
+                   sum(1 for x in r["laps_done"] if x >= need))
         pos[k, r["dnf"]] *= -1   # negative = not classified (retired)
     log(f"{n_sims} races simulated in {time.time() - t0:.1f}s")
     return pos, grid, meta
@@ -54,12 +56,12 @@ def sim_pass_rate(r, P):
     return swaps, laps
 
 
-def calibrate_tau(model, log=print):
+def calibrate_tau(model, log=print, **kw):
     """Pick the overtaking difficulty so simulated on-track swaps per green lap match the data-derived target."""
     target = model["overtake"]["target_rate"]
     best, rows = None, []
     for tau in (0.3, 0.5, 0.8, 1.2, 1.8, 2.7, 4.0, 6.0):
-        P = Params(model, overtake_tau=tau)
+        P = Params(model, overtake_tau=tau, **kw)
         sw = lp = 0
         for k in range(150):
             r = Race(P, np.random.default_rng([99, k]), record=True).run()
@@ -75,6 +77,57 @@ def calibrate_tau(model, log=print):
             f = (r0 - target) / (r0 - r1)
             return float(math.exp(math.log(t0) + f * (math.log(t1) - math.log(t0)))), target
     return (rows[0][0] if abs(rows[0][1] - target) < abs(rows[-1][1] - target) else rows[-1][0]), target
+
+
+def coupling_stats(P, n, seed=31):
+    """How qualifying carries into the race in the simulator, measured the same way as the 2026 data."""
+    pw = fr = ll = lw = 0
+    mv = {}
+    for k in range(n):
+        r = Race(P, np.random.default_rng([seed, k])).run()
+        w, g = r["order"][0], r["grid"]
+        pw += w == g[0]; fr += w in g[:2]; ll += r["lap1_leader"] == g[0]; lw += r["lap1_leader"] == w
+        gp = {d: i + 1 for i, d in enumerate(g)}
+        for p_, d in enumerate(r["order"], 1):
+            if d not in r["dnf"]:
+                mv.setdefault(gp[d], []).append(abs(p_ - gp[d]))
+    return dict(pole_won=pw / n, front_row_won=fr / n, pole_led_lap1=ll / n, lap1_leader_won=lw / n, move=mv)
+
+
+def calibrate_coupling(model, tau, log=print):
+    """Fit three numbers to 2026 races: how much of qualifying form carries into the race (rho) and how often /
+    how badly a car loses time in a one-off incident. Targets: how often the pole-sitter, a front-row starter and
+    the lap-1 leader won, and how far classified cars finished from their grid slot, by grid position."""
+    import copy
+    ct = model["coupling_targets"]
+    N = ct["races"]
+    # the targets are season-wide, so calibrate with season-wide safety-car rates (not the calmer Yas Marina ones)
+    season = copy.deepcopy(model)
+    nz = season["neutralisation"]
+    for k in ("SC", "VSC", "RED"):
+        sc = nz["yas_scale"][k] or 1.0
+        nz["p_given_dnf"][k] /= sc; nz["independent_rate"][k] /= sc
+    best, table = None, []
+    for rho in (0.85, 0.95, 1.0):
+        for inc_p, inc_mean in ((0.0, 16.0), (0.15, 16.0), (0.3, 16.0)):
+            P = Params(season, overtake_tau=tau, rho=rho, incidents=(inc_p, inc_mean))
+            st = coupling_stats(P, 2500)
+            nll = -sum(ct[k] * math.log(st[k]) + (N - ct[k]) * math.log(1 - st[k]) for k in ("pole_won", "front_row_won", "lap1_leader_won"))
+            z2, sims = 0.0, []
+            for b in ct["move"]:
+                sim = float(np.mean(np.concatenate([st["move"].get(g, []) for g in range(b["lo"], b["hi"] + 1)])))
+                sims.append(sim)
+                if b["hi"] <= 8:      # points-paying end of the grid; the back is dominated by penalties and pit-lane starts
+                    z2 += ((sim - b["mean_abs"]) / b["se"]) ** 2
+            loss = nll + 0.5 * z2
+            row = dict(rho=rho, inc_p=inc_p, inc_mean=inc_mean, pole_won=st["pole_won"], front_row_won=st["front_row_won"],
+                       lap1_leader_won=st["lap1_leader_won"], pole_led_lap1=st["pole_led_lap1"], move=sims, loss=loss)
+            table.append(row)
+            log(f"  rho={rho:<4} incidents p={inc_p:<4}: pole wins {st['pole_won']:.2f}, front row {st['front_row_won']:.2f}, "
+                f"lap-1 leader {st['lap1_leader_won']:.2f}, pole leads lap 1 {st['pole_led_lap1']:.2f}, move {[round(x, 2) for x in sims]}, loss {loss:.2f}")
+            if best is None or loss < best["loss"]:
+                best = row
+    return best
 
 
 def pick(pos, grid, mask, mean_pos, mean_grid):
@@ -101,6 +154,8 @@ def export_race(P, k, seed=SEED):
         for lap0, c in enumerate(comps):
             if lap0 == 0 or c != comps[lap0 - 1] or r["hist_age"][i][lap0] == 0 and lap0 > 0:
                 stints.append([c[0], lap0 + 1])
+        if not stints:   # retired on lap 1: never completed a lap
+            stints = [[r["start_comp"][i][0], 1]]
         dn = None
         if r["dnf_lap"][i]:
             L = r["dnf_lap"][i]
@@ -154,6 +209,9 @@ def export_race(P, k, seed=SEED):
         else:
             events.append(dict(lap=p["lap0"], t=t_inc, kind="red", text=f"Red flag{cause}. Race suspended"))
             events.append(dict(lap=p["lap0"] + 1, t=t_end, kind="green", text="Standing restart"))
+    for i, lap, loss in r["incidents"]:
+        if loss >= 4:
+            events.append(dict(lap=lap, t=r["hist_T"][i][lap - 1] - loss, kind="dnf", text=f"{codes[i]} loses {loss:.0f}s (off track)"))
     # lead changes and on-track passes inside the top ten
     for lap, a, b in r["passes"]:
         pa = lap_order[lap - 1].index(a) + 1 if a in lap_order[lap - 1] else 99
@@ -203,17 +261,32 @@ def real_grid(model):
     order = [nums.index(x["driver_number"]) for x in sorted((x for x in g if x.get("position")), key=lambda x: x["position"]) if x["driver_number"] in nums]
     if len(order) < len(nums) - 2:
         return None
-    return order + [i for i in range(len(nums)) if i not in order]
+    # how far above or below their usual qualifying level each driver was (carried into race form)
+    z = [0.0] * len(nums)
+    tot = math.hypot(model["quali_form"]["team_sd"], model["quali_form"]["driver_sd"])
+    for x in o.get("session_result", f"session_key={q['session_key']}", refresh=True):
+        dur, gap = x.get("duration"), x.get("gap_to_leader")
+        if x["driver_number"] in nums and isinstance(dur, list) and isinstance(gap, list):
+            seg = [(t, gg) for t, gg in zip(dur, gap) if isinstance(t, (int, float)) and isinstance(gg, (int, float))]
+            if seg and seg[-1][0] - seg[-1][1] > 0:
+                i = nums.index(x["driver_number"])
+                obs = seg[-1][1] / (seg[-1][0] - seg[-1][1]) * 100
+                z[i] = float(np.clip((obs - model["drivers"][i]["quali"]) / tot, -2.5, 2.5))
+    return order + [i for i in range(len(nums)) if i not in order], z
 
 
 def main(n_sims=20000):
     with open(MODEL) as f:
         model = json.load(f)
-    grid = real_grid(model)
+    rg = real_grid(model)
+    grid, quali_z = rg if rg else (None, None)
     print("grid:", "real qualifying result" if grid else "simulated from season qualifying pace (qualifying not run yet)")
-    tau, target = calibrate_tau(model)
-    print(f"overtaking tau = {tau:.2f}")
-    P = Params(model, overtake_tau=tau, grid=grid)
+    print("quali-race coupling and incidents:")
+    cpl = calibrate_coupling(model, 1.5)
+    kw = dict(rho=cpl["rho"], incidents=(cpl["inc_p"], cpl["inc_mean"]))
+    tau, target = calibrate_tau(model, **kw)
+    print(f"overtaking tau = {tau:.2f}, coupling {kw}")
+    P = Params(model, overtake_tau=tau, grid=grid, quali_z=quali_z, **kw)
     grid_source = "qualifying" if grid else "simulated"
     pos, grid, meta = monte_carlo(P, n_sims)
     n = P.n
@@ -228,7 +301,8 @@ def main(n_sims=20000):
         exp_pts += (pos == p).mean(0) * v
     sc, vsc, red, ndnf = meta[:, 0], meta[:, 1], meta[:, 2], meta[:, 3]
     mc = dict(
-        n_sims=n_sims, tau=tau, pass_target=target, grid_move_sim=float(np.abs(a - grid)[classified].mean()),
+        n_sims=n_sims, tau=tau, pass_target=target, coupling=cpl, coupling_targets=model["coupling_targets"],
+        pole_wins=float(np.mean([(pos[k, g_] == 1) for k, g_ in enumerate(np.argmin(grid, axis=1))])), grid_move_sim=float(np.abs(a - grid)[classified].mean()),
         grid_move_2026=model["start"].get("grid_to_finish_abs_change"),
         win=win.round(4).tolist(), podium=podium.round(4).tolist(), points=points.round(4).tolist(),
         mean_pos=mean_pos.round(2).tolist(), dnf=(~classified).mean(0).round(4).tolist(), pole=pole.round(4).tolist(),
@@ -239,6 +313,11 @@ def main(n_sims=20000):
         t_win=dict(median=float(np.median(meta[:, 4])), p10=float(np.percentile(meta[:, 4], 10)), p90=float(np.percentile(meta[:, 4], 90)),
                    green_median=float(np.median(meta[(sc == 0) & (vsc == 0) & (red == 0), 4]))),
         mean_stops=float(meta[:, 5].mean()),
+        sc_dist={int(k): float(v) / n_sims for k, v in sorted(Counter(sc.astype(int)).items())}, sc_mean=float(sc.mean()),
+        p_sc_or_red=float(((sc > 0) | (red > 0)).mean()),
+        classified=dict(mean=float(meta[:, 6].mean()), median=float(np.median(meta[:, 6])), p10=float(np.percentile(meta[:, 6], 10)),
+                        p90=float(np.percentile(meta[:, 6], 90)), need_laps=int(0.9 * P.laps),
+                        dist={int(k): float(v) / n_sims for k, v in sorted(Counter(meta[:, 6].astype(int)).items())}),
     )
     # championship: points before the race + points scored in each simulated race
     st = {s["number"]: s["points"] for s in model["standings"]}

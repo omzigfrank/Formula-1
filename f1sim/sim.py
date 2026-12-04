@@ -17,7 +17,8 @@ COMPOUNDS = ("MEDIUM", "HARD")   # SOFT is not modelled (see model.py)
 class Params:
     """Static, pre-computed inputs shared by all simulated races."""
 
-    def __init__(self, model, overtake_tau=1.0, grid=None):
+    def __init__(self, model, overtake_tau=1.0, grid=None, rho=None, race_noise=1.0, quali_z=None, incidents=(0.0, 10.0),
+                 pass_threshold=0.0):
         c = model["circuit"]
         self.model = model
         self.laps = c["laps"]
@@ -29,6 +30,7 @@ class Params:
         self.pit_loss = self.pit_in + self.pit_out
         self.lap1_extra = c["lap1_extra"]
         self.tau = overtake_tau
+        self.pass_threshold = pass_threshold   # s/lap of pace advantage needed before a pass becomes possible
         self.drivers = model["drivers"]
         self.n = len(self.drivers)
         self.codes = [d["code"] for d in self.drivers]
@@ -40,7 +42,13 @@ class Params:
         self.dnf = np.array([d["dnf"] for d in self.drivers])
         self.sigma = np.array([d["lap_sigma"] for d in self.drivers]) / 100 * self.ref * 0.75
         self.form, self.qform = model["form"], model["quali_form"]
-        self.form_corr = model.get("form_quali_corr", 0.5)
+        # quali-race coupling: rho = share of a weekend's form that shows up in both sessions,
+        # race_noise scales the part of race form that is independent of qualifying (calibrated in run.py)
+        self.rho = model.get("form_quali_corr", 0.5) if rho is None else rho
+        self.race_noise = race_noise
+        self.tails = model.get("tails", {})
+        self.inc_p, self.inc_mean = incidents   # one-off time losses (spin, off, damage, penalty): chance per car, mean seconds
+        self.quali_z = quali_z   # with a real grid: each driver's standardised qualifying over/under-performance
         self.start_gaps = model["start"]["lap1_gap_by_pos"]
         self.rel = model["reliability"]
         nz = model["neutralisation"]
@@ -57,7 +65,9 @@ class Params:
         self.stop_sd, self.slow_extra = pit["normal_sd"], pit["slow_extra"] or [4.0]
         self.fixed_grid = grid  # list of driver indices in grid order, when the real grid is known
         self.strategies = self._strategy_table()
-        self.start_sd = self._calibrate_start_sd(model["start"]["delta_sd"])
+        ct = model.get("coupling_targets") or {}
+        keep = ct["pole_led_lap1"] / ct["races"] if ct.get("races") else 0.6
+        self.start_front, self.start_back = self._calibrate_start_sd(model["start"]["delta_sd"], keep)
 
     # -- tyre / strategy ------------------------------------------------------------------------
     def stint_cost(self, comp, m):
@@ -142,20 +152,28 @@ class Params:
                 s["stops"] = tuple(st)
         return out
 
-    def _calibrate_start_sd(self, target):
+    def start_sd(self, slot):
+        """Spread of the launch, in grid places: small at the front, larger in the pack."""
+        return self.start_front + (self.start_back - self.start_front) * min(1.0, slot / 9.0)
+
+    def _calibrate_start_sd(self, target_sd, target_keep):
+        """Fit the launch spread at the front and in the pack to two facts from 2026 starts: how often the
+        pole-sitter still leads after lap 1, and the overall spread of lap-1 position changes."""
         rng = np.random.default_rng(7)
-        best = (9, 1.0)
-        base = np.arange(1, self.n + 1, dtype=float)
-        for sd in np.arange(0.4, 4.01, 0.2):
-            ch = []
-            for _ in range(400):
-                order = np.argsort(base + rng.normal(0, sd, self.n))
-                pos = np.empty(self.n); pos[order] = base
-                ch.extend(pos - base)
-            err = abs(np.std(ch) - target)
-            if err < best[0]:
-                best = (err, float(sd))
-        return best[1]
+        n = self.n
+        base = np.arange(1, n + 1, dtype=float)
+        z = rng.normal(0, 1, (3000, n))
+        best = (9e9, 0.6, 2.5)
+        for sf in np.arange(0.2, 2.01, 0.1):
+            for sb in np.arange(1.0, 5.01, 0.25):
+                sd = sf + (sb - sf) * np.minimum(1.0, np.arange(n) / 9.0)
+                order = np.argsort(base[None, :] + z * sd[None, :], axis=1)
+                pos = np.empty_like(order); np.put_along_axis(pos, order, np.arange(1, n + 1)[None, :].repeat(len(z), 0), axis=1)
+                ch = np.clip(pos - base[None, :], -6, 6)
+                err = ((order[:, 0] == 0).mean() - target_keep) ** 2 * 25 + (ch.std() - target_sd) ** 2
+                if err < best[0]:
+                    best = (err, float(sf), float(sb))
+        return best[1], best[2]
 
 
 class Race:
@@ -166,15 +184,30 @@ class Race:
         P, rng = self.P, self.rng
         n, N = P.n, P.laps
         # --- weekend form and grid -------------------------------------------------------------
-        t_form = rng.normal(0, P.form["team_sd"], len(P.teams))
-        pace = P.pace + t_form[P.team_idx] + rng.normal(0, P.form["driver_sd"], n)
+        nt = len(P.teams)
+        a, c = math.sqrt(P.rho), math.sqrt(1 - P.rho)      # shared and session-specific shares of form
         if P.fixed_grid is not None:
             grid = list(P.fixed_grid)
+            # qualifying has happened: carry each driver's actual over/under-performance into the race
+            z = np.zeros(n) if P.quali_z is None else np.asarray(P.quali_z, float)
+            tot = math.hypot(P.form["team_sd"], P.form["driver_sd"])
+            e = P.form["team_sd"] * rng.normal(0, 1, nt)[P.team_idx] + P.form["driver_sd"] * rng.normal(0, 1, n)
+            pace = P.pace + P.rho * z * tot + math.sqrt(1 - P.rho ** 2) * P.race_noise * e
         else:
-            rho = P.form_corr
-            tq = rho * t_form / max(P.form["team_sd"], 1e-9) * P.qform["team_sd"] + math.sqrt(1 - rho ** 2) * rng.normal(0, P.qform["team_sd"], len(P.teams))
-            q = P.quali + tq[P.team_idx] + rng.normal(0, P.qform["driver_sd"], n)
+            ts, ds = rng.normal(0, 1, nt), rng.normal(0, 1, n)   # weekend form shared by qualifying and race
+            q = (P.quali + P.qform["team_sd"] * (a * ts + c * rng.normal(0, 1, nt))[P.team_idx]
+                 + P.qform["driver_sd"] * (a * ds + c * rng.normal(0, 1, n)))
+            tq = P.tails.get("quali")
+            if tq and tq["excess"]:   # bad qualifying (crash, traffic, no lap): starts out of position, race pace unaffected
+                bad = rng.random(n) < tq["p"]
+                q = q + bad * rng.choice(tq["excess"], n)
             grid = list(np.argsort(q))
+            pace = (P.pace + P.form["team_sd"] * (a * ts + c * P.race_noise * rng.normal(0, 1, nt))[P.team_idx]
+                    + P.form["driver_sd"] * (a * ds + c * P.race_noise * rng.normal(0, 1, n)))
+        tr = P.tails.get("race")
+        if tr and tr["excess"]:       # bad race day (damage, penalty, set-up miss): slower all afternoon
+            bad = rng.random(n) < tr["p"]
+            pace = pace + bad * rng.choice(tr["excess"], n)
         base_lap = P.ref * (1 + pace / 100)
 
         # --- strategy -----------------------------------------------------------------------------
@@ -225,6 +258,10 @@ class Race:
             for _ in range(rng.poisson(nz["independent_rate"][kind])):
                 events.append(dict(kind=kind, lap=int(rng.integers(2, N - 1)), cause=None))
         events.sort(key=lambda e: (e["lap"], {"RED": 0, "SC": 1, "VSC": 2}[e["kind"]]))
+        incident = {}
+        for i in range(n):
+            if P.inc_p and rng.random() < P.inc_p:
+                incident[(i, int(rng.integers(2, N + 1)))] = float(rng.exponential(P.inc_mean))
         status = ["GREEN"] * (N + 2)   # status[lap] for lap 1..N
         deploy = {}                    # lap at whose end cars may pit under the neutralisation
         red_after = set()              # laps after which the race is stopped and restarted
@@ -267,7 +304,7 @@ class Race:
 
         def free_lap(i, lap):
             off, deg = P.tyre[comp[i]]
-            return base_lap[i] + P.fuel_per_lap * lap + off + deg * age[i] + noise[lap][i] * P.sigma[i]
+            return base_lap[i] + P.fuel_per_lap * lap + off + deg * age[i] + noise[lap][i] * P.sigma[i] + incident.get((i, lap), 0.0)
 
         def do_stop(i, lap, new_comp, under):
             stop = max(1.8, P.stop_med[i] + rng.normal(0, P.stop_sd))
@@ -290,9 +327,11 @@ class Race:
 
         # --- lap 1: standing start -----------------------------------------------------------------
         def standing_start(order_in, lap, t_base):
-            score = [g + 1 + P.startp[i] + rng.normal(0, P.start_sd) for g, i in enumerate(order_in)]
+            score = [g + 1 + P.startp[i] + rng.normal(0, P.start_sd(g)) for g, i in enumerate(order_in)]
             order = [i for _, i in sorted(zip(score, order_in))]
             lead = order[0]
+            if lap == 1:
+                self.lap1_leader = lead
             lead_t = free_lap(lead, lap) + P.lap1_extra
             for pos, i in enumerate(order):
                 gap = P.start_gaps[min(pos, len(P.start_gaps) - 1)]
@@ -430,8 +469,8 @@ class Race:
                         a = done[pos - 1]
                         if cur >= T[a] + G_MIN:
                             break
-                        adv = fl[a] - f
-                        p = 1 - math.exp(-max(adv, 0.0) / P.tau) if adv > 0 else 0.02
+                        adv = fl[a] - f - P.pass_threshold
+                        p = 1 - math.exp(-adv / P.tau) if adv > 0 else 0.01
                         if pitting_out[a] > 0 and pitting_out[i] == 0:
                             p = max(p, 0.85)   # car ahead is just out of the pits on cold tyres / merged alongside
                         if rng.random() < p:
@@ -473,11 +512,12 @@ class Race:
         running = [i for i in range(n) if dnf_lap[i] is None]
         retired = [i for i in range(n) if dnf_lap[i] is not None]
         order = sorted(running, key=lambda i: (-laps_done[i], t_fin[i])) + sorted(retired, key=lambda i: (-laps_done[i], t_fin[i]))
-        res = dict(order=order, grid=grid, t_win=t_win, laps_done=laps_done, dnf=[i for i in range(n) if dnf_lap[i] is not None],
+        res = dict(order=order, grid=grid, t_win=t_win, laps_done=laps_done, lap1_leader=getattr(self, "lap1_leader", None), dnf=[i for i in range(n) if dnf_lap[i] is not None],
                    n_sc=sum(p["kind"] == "SC" for p in periods), n_vsc=sum(p["kind"] == "VSC" for p in periods),
                    n_red=sum(p["kind"] == "RED" for p in periods), stops=[len(p) for p in pits])
         if self.record:
             res.update(hist_T=hist_T, hist_comp=hist_comp, hist_age=hist_age, pits=pits, periods=periods, status=status[1:N + 1],
                        dnf_lap=dnf_lap, dnf_frac=dnf_frac, t_fin=t_fin, passes=passes, pace=pace.tolist(),
+                       incidents=[(i, lap, loss) for (i, lap), loss in incident.items() if status[lap] == "GREEN" and len(hist_T[i]) >= lap],
                        start_comp=[h[0] if h else comp[i] for i, h in enumerate(hist_comp)])
         return res

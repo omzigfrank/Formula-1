@@ -101,10 +101,16 @@ def build(log=print):
             if c != f["base"] and f["base"] == "MEDIUM":
                 off_pct[c].append((i, v / ref * 100))
 
-    def robust_mean(obs, weights, clip=0.8):
+    tails = {}   # bad-day outliers that the clipping below removes from the pace estimates; re-used by the simulator
+
+    def robust_mean(obs, weights, clip=0.8, tail=None):
         idx = [i for i, _ in obs]
         x = np.array([v for _, v in obs]); w = np.array([weights[i] for i in idx])
         med = _wmedian(x, w)
+        if tail:
+            t = tails.setdefault(tail, dict(n=0, excess=[]))
+            t["n"] += len(x)
+            t["excess"] += [float(v - med - clip) for v in x if v > med + clip]
         x = np.clip(x, med - clip, med + clip)
         return _wmean(x, w), float(w.sum()), x, idx
 
@@ -115,7 +121,7 @@ def build(log=print):
         obs = pace_obs.get(n, [])
         tp = team_pace.get(team_of[n], 0.0)
         if obs:
-            mu, wsum, x, idx = robust_mean(obs, w_pace)
+            mu, wsum, x, idx = robust_mean(obs, w_pace, tail="race")
             # teammate-relative shrinkage for drivers with little data
             k = 1.5
             mu_s = (mu * wsum + tp * k) / (wsum + k)
@@ -184,7 +190,7 @@ def build(log=print):
         obs = q_obs.get(n, [])
         tq = q_team_mu.get(d["team"], 1.5)
         if obs:
-            mu, wsum, x, idx = robust_mean(obs, w_pace, clip=1.0)
+            mu, wsum, x, idx = robust_mean(obs, w_pace, clip=1.0, tail="quali")
             d["quali"] = (mu * wsum + tq * 1.5) / (wsum + 1.5)
             for i, xv in zip(idx, x):
                 q_resid[i][n] = xv - mu
@@ -254,6 +260,36 @@ def build(log=print):
             moves.append(float(np.mean(ch)))
     start["grid_to_finish_abs_change"] = float(np.mean(moves)) if moves else None
     start["grid_to_finish_races"] = len(moves)
+    # how strongly qualifying carries into the race (targets for the simulator's quali-race coupling)
+    cp = dict(races=0, pole_led_lap1=0, lap1_leader_won=0, pole_won=0, front_row_won=0)
+    for i, r in enumerate(races):
+        if i not in grids:
+            continue
+        win = next((x["driver_number"] for x in r["result"] if x.get("position") == 1), None)
+        pole = next((n for n, g in grids[i].items() if g == 1), None)
+        l2 = r["laps"][r["laps"]["lap_number"] == 2].dropna(subset=["t0"]).sort_values("t0")
+        if win is None or pole is None or l2.empty:
+            continue
+        lead1 = int(l2["driver_number"].iloc[0])
+        cp["races"] += 1
+        cp["pole_led_lap1"] += lead1 == pole
+        cp["lap1_leader_won"] += lead1 == win
+        cp["pole_won"] += pole == win
+        cp["front_row_won"] += grids[i].get(win, 99) <= 2
+    cp = {k: int(v) for k, v in cp.items()}
+    # grid-to-finish movement of classified cars by grid position (mean absolute places, with standard error)
+    buckets = [(1, 1), (2, 2), (3, 4), (5, 8), (9, 14), (15, 22)]
+    by = {bk: [] for bk in buckets}
+    for i, r in enumerate(races):
+        if i not in grids:
+            continue
+        for x in r["result"]:
+            g = grids[i].get(x["driver_number"])
+            if g and isinstance(x.get("position"), int) and not x.get("dnf") and not x.get("dns") and not x.get("dsq"):
+                for lo, hi in buckets:
+                    if lo <= g <= hi:
+                        by[(lo, hi)].append(abs(x["position"] - g))
+    cp["move"] = [dict(lo=lo, hi=hi, mean_abs=float(np.mean(v)), se=float(np.std(v) / np.sqrt(len(v))), n=len(v)) for (lo, hi), v in by.items()]
 
     # ---- reliability ---------------------------------------------------------------------------
     dnf_w = defaultdict(float); n_w = defaultdict(float); tdnf = defaultdict(float); tn = defaultdict(float)
@@ -476,7 +512,8 @@ def build(log=print):
                                           weight=round(w_pace[i], 3)) for i, r in enumerate(races)],
         drivers=sorted(drivers.values(), key=lambda d: d["pace"]), form=form, quali_form=quali_form, start=start,
         form_quali_corr=form_quali_corr, pit_lane_time=trk["pit"]["lane_time_2025_s"] - 2.3 + y_stop_med,
-        overtake=overtake, reliability=reliability, neutralisation=neut, pit=pit_model, circuit=circuit, standings=standings,
+        overtake=overtake, coupling_targets=cp,
+        tails={k: dict(p=len(v["excess"]) / v["n"], excess=sorted(round(e, 3) for e in v["excess"]), n=v["n"]) for k, v in tails.items()}, reliability=reliability, neutralisation=neut, pit=pit_model, circuit=circuit, standings=standings,
         team_pace=team_pace,
     )
     with open(OUT, "w") as f:

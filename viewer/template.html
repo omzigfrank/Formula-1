@@ -294,7 +294,7 @@ function prep(s) {
     const T = c.T.slice(0, n);
     const pitIn = {}, pitOut = {};
     c.pits.forEach(p => { pitIn[p.lap] = p; pitOut[p.lap + 1] = p; });
-    return { i, d: D.drivers[i], second: second[i], T, n, pitIn, pitOut, dnf: c.dnf, stints: c.stints,
+    return { i, d: D.drivers[i], second: second[i], T, n, pitIn, pitOut, dnf: c.dnf, stints: c.stints, start: c.start,
       finish: c.dnf ? null : T[n - 1], rank: s.order.indexOf(i), res: s.result[s.order.indexOf(i)],
       slot: lap => (standing[lap] ? standing[lap].indexOf(i) : -1), endSlot: lap => (redEnd[lap] ? redEnd[lap].indexOf(i) : -1) };
   });
@@ -370,7 +370,7 @@ function timeAtProg(c, prog, tMax) {     // when did car c reach this progress? 
   return (lo + hi) / 2;
 }
 function tyreAt(c, lap) {
-  let cur = c.stints[0];
+  let cur = c.stints[0] || [c.start || "M", 1];
   for (const s of c.stints) if (s[1] <= lap) cur = s;
   return { comp: cur[0], age: lap - cur[1] };
 }
@@ -668,13 +668,18 @@ function buildStatic() {
   $("mc-sub").textContent = `Every race above is one draw. These figures are the spread across all of them, ` + (realGrid ? `starting from the real qualifying grid.` : `with the grid simulated from season qualifying pace because qualifying has not been run yet.`);
   if (realGrid) $("polebars").parentElement.style.display = "none";
   const fav = mc.win.indexOf(Math.max(...mc.win));
+  // narrowest run of outcomes around the most likely classified count that covers at least 78% of simulations
+  const cd = mc.classified.dist, clsMode = +Object.entries(cd).sort((x, y) => y[1] - x[1])[0][0];
+  let clsLo = clsMode, clsHi = clsMode, clsMass = cd[clsMode];
+  while (clsMass < 0.78) { const a = cd[clsLo - 1] || 0, b = cd[clsHi + 1] || 0; if (a >= b) { clsLo--; clsMass += a; } else { clsHi++; clsMass += b; } }
   const tiles = [
     [pct(mc.win[fav]), `${D.drivers[fav].code} wins (favorite)`],
     [pct(mc.p_sc), "at least one safety car"],
     [pct(mc.p_vsc), "at least one virtual safety car"],
     [pct(mc.p_red), "red flag"],
     [pct(mc.p_green), "green from lights to flag"],
-    [mc.mean_dnf.toFixed(1), "retirements on average"],
+    [String(clsMode), `classified finishers, most likely (${clsLo} to ${clsHi} in ${pct(clsMass)} of simulations)`],
+    [pct(mc.pole_wins), "pole-sitter wins"],
     [hms(mc.t_win.green_median), "winner's time, green-flag race"],
   ];
   $("tiles").innerHTML = tiles.map(t => `<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
@@ -697,7 +702,7 @@ function buildStatic() {
   $("odds").innerHTML = `<tr><th>Driver</th><th>Team</th><th>Avg grid</th><th>Pole</th><th>Win</th><th>Podium</th><th>Points</th><th>Avg finish</th><th>Retires</th><th>Pts now</th><th>${titleOpen ? "Title" : "Exp. pts"}</th></tr>` +
     byMean.map(i => { const d = D.drivers[i]; return `<tr><td>${who(i)}</td><td style="font-family:var(--display)">${d.team}</td><td>${mc.mean_grid[i].toFixed(1)}</td><td>${pct(mc.pole[i])}</td><td>${pct(mc.win[i], 1)}</td><td>${pct(mc.podium[i])}</td><td>${pct(mc.points[i])}</td><td>${mc.mean_pos[i].toFixed(1)}</td><td>${pct(mc.dnf[i])}</td><td>${mc.points_before[i]}</td><td>${titleOpen ? pct(mc.title[i], 1) : mc.exp_pts[i].toFixed(1)}</td></tr>`; }).join("");
   buildWeekend();
-  const c = D.circuit, nz = D.neutralisation, se = nz.season, ty = c.tyre, sf = D.strategy_fit;
+  const c = D.circuit, nz = D.neutralisation, se = nz.season, ty = c.tyre, sf = D.strategy_fit, ct = mc.coupling_targets, cp = mc.coupling;
   const yas = nz.yas_history.map(y => `${y.year}: ${y.SC} SC, ${y.VSC} VSC`).join("; ");
   const strat = D.strategies.slice(0, 4).map(s => `${s.seq.join("-")} (stop lap ${s.stops.join(" and ")}, ${pct(s.p)})`).join(", ");
   const champ = D.standings.slice(0, 3).map(s => `${s.code} ${s.points}`).join(", ");
@@ -707,8 +712,10 @@ function buildStatic() {
     <li><b>2026 lap time at Yas Marina.</b> No 2026 car has run here yet. The 2025 race pace (${c.ref_lap_2025.toFixed(2)}s reference) is scaled by ${c.car_ratio.toFixed(4)}, the median 2026/2025 ratio at the last 8 circuits raced dry in both years, giving ${c.ref_lap.toFixed(2)}s.</li>
     <li><b>Tyres and strategy.</b> Degradation from the 2025 Yas race, adjusted by the season-wide 2025 to 2026 change: Medium ${(ty.MEDIUM.deg_pct * c.ref_lap / 100).toFixed(3)}s per lap, Hard ${(ty.HARD.deg_pct * c.ref_lap / 100).toFixed(3)}s per lap. A stop costs ${c.pit_loss.toFixed(1)}s under green, ${c.pit_loss_sc.toFixed(1)}s behind the safety car. Team preferences are fitted to the 2025 race here (of ${sf.cars} cars that started on Medium or Hard, ${pct(sf.two_stop_share_2025)} two-stopped and ${pct(sf.hard_start_share_2025)} started on the Hard; Medium starters pitted ${Math.abs(sf.undercut_bias).toFixed(0)} laps before the theoretical optimum). Most likely plans: ${strat}. The Soft is left out: only three cars raced it here in 2025, for 8 laps or fewer.</li>
   </ul><ul>
-    <li><b>Safety cars and red flags.</b> 2026 so far: ${se.sc_periods} safety cars, ${se.vsc_periods} virtual safety cars and ${se.red_flags} red flags in ${se.races} races. Yas Marina history (${yas}) pulls the rates toward this circuit. Each simulated retirement can trigger one, at the rate retirements did this season.</li>
-    <li><b>Overtaking.</b> One difficulty setting, tuned to on-track position swaps: ${D.overtake.yas25_rate.toFixed(2)} per green lap at Yas in 2025, times ${D.overtake.season_ratio.toFixed(2)} for how 2026 cars race at shared circuits. Check: simulated races move drivers ${mc.grid_move_sim.toFixed(1)} places between grid and finish on average, against ${mc.grid_move_2026.toFixed(1)} in 2026 races.</li>
+    <li><b>Classified finishers.</b> A car counts as classified if it completes ${mc.classified.need_laps} of ${LAPS} laps (90% of the distance), running or not. Average ${mc.classified.mean.toFixed(1)} of ${D.drivers.length}.</li>
+    <li><b>Safety cars and red flags.</b> 2026 so far: ${se.sc_periods} safety cars, ${se.vsc_periods} virtual safety cars and ${se.red_flags} red flags in ${se.races} races. Yas Marina history (${yas}) pulls the rates toward this circuit. Each simulated retirement can trigger one, at the rate retirements did this season. Exactly one safety car: ${pct(mc.sc_dist[1] || 0)}; two or more: ${pct(1 - (mc.sc_dist[0] || 0) - (mc.sc_dist[1] || 0))}; safety car or red flag: ${pct(mc.p_sc_or_red)}.</li>
+    <li><b>Qualifying into the race.</b> In 2026 the pole-sitter won ${ct.pole_won} of ${ct.races} races, a front-row starter ${ct.front_row_won}, and the pole-sitter led lap 1 in ${ct.pole_led_lap1}. Each simulated race runs qualifying first, carries that day's form into the race, and gives ${pct(cp.inc_p)} of cars a one-off time loss (about ${cp.inc_mean.toFixed(0)}s). Fitted to those counts, the simulator has the pole-sitter winning ${pct(cp.pole_won)} and a front-row starter ${pct(cp.front_row_won)} at season-average safety-car rates, a little below what happened, and ${pct(mc.pole_wins)} here.</li>
+    <li><b>Overtaking.</b> One difficulty setting, tuned to on-track position swaps: ${D.overtake.yas25_rate.toFixed(2)} per green lap at Yas in 2025, times ${D.overtake.season_ratio.toFixed(2)} for how 2026 cars race at shared circuits. Known gap: simulated races move drivers ${mc.grid_move_sim.toFixed(1)} places between grid and finish on average, against ${mc.grid_move_2026.toFixed(1)} in 2026 races, mostly at the back of the grid (penalties and pit-lane starts are not modeled).</li>
     <li><b>Not known yet.</b> Abu Dhabi practice and qualifying times, the real grid, grid penalties, tyre allocations, any late driver change, and team orders. Weather is assumed dry. Car positions inside a lap follow the 2025 racing-line speed profile.</li>
     <li><b>Reading it.</b> This is a statistical picture, not a forecast of one result. The favorite still loses in ${pct(1 - mc.win[fav])} of simulations. Standings before the race: ${champ}. ${D.standings[0].points - D.standings[1].points > 25 ? `${D.standings[0].code} has already secured the drivers' title (${D.standings[0].points - D.standings[1].points} points clear with 25 left to score).` : `The title is still open.`}</li>
   </ul>`;
