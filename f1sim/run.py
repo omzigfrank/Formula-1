@@ -17,6 +17,7 @@ OUT = os.path.join(ROOT, "data", "simulation.json")
 SEED = 20261206
 QSEG = [None]   # qualifying segment parameters (quali.measure), set in main()
 LAST_QCUT = [None]
+GRID_SOURCE = [None]
 POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
 
 
@@ -264,9 +265,14 @@ def real_grid(model):
     except Exception:
         return None
     nums = [d["number"] for d in model["drivers"]]
+    source = "starting grid"
+    if not g:   # official starting grid not published yet: use the qualifying classification (no penalties applied)
+        g = [x for x in o.get("session_result", f"session_key={q['session_key']}", refresh=True) if isinstance(x.get("position"), int)]
+        source = "qualifying classification"
     order = [nums.index(x["driver_number"]) for x in sorted((x for x in g if x.get("position")), key=lambda x: x["position"]) if x["driver_number"] in nums]
     if len(order) < len(nums) - 2:
         return None
+    GRID_SOURCE[0] = source
     # how far above or below their usual qualifying level each driver was (carried into race form)
     z = [0.0] * len(nums)
     tot = math.hypot(model["quali_form"]["team_sd"], model["quali_form"]["driver_sd"])
@@ -301,7 +307,7 @@ def main(n_sims=20000):
     model, practice_update = practice.apply(model)
     rg = real_grid(model)
     grid, quali_z = rg if rg else (None, None)
-    print("grid:", "real qualifying result" if grid else "simulated from season qualifying pace (qualifying not run yet)")
+    print("grid:", f"real qualifying result ({GRID_SOURCE[0]})" if grid else "simulated from season qualifying pace (qualifying not run yet)")
     print("quali-race coupling and incidents:")
     from . import quali
     QSEG[0] = quali.measure()
@@ -417,7 +423,7 @@ def main(n_sims=20000):
 
     trk = track.load()
     out = dict(
-        generated=model["generated"], seed=SEED, grid_source=grid_source,
+        generated=model["generated"], seed=SEED, grid_source=grid_source, grid_detail=GRID_SOURCE[0] if grid_source == "qualifying" else None,
         practice=dict(sessions=practice_update["sessions"], ref_lap_before=model["circuit"]["ref_lap_before_fp1"], ref_lap=model["circuit"]["ref_lap"],
                       ratio_before=model["circuit"]["car_ratio_before_fp1"], circuit=practice_update["circuit"],
                       offsets={k: v["offsets"] for k, v in practice_update["today"].items()}, links=practice_update["links"],

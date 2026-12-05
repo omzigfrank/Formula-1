@@ -190,11 +190,16 @@ def score():
             continue
         drv = {d["driver_number"]: d["name_acronym"] for d in o.get("drivers", f"session_key={s['session_key']}")}
         t = {drv[n]: v for n, v in W._best_times(s)[0].items() if n in drv}
+        if kind == "Qualifying":   # knockout: who qualified ahead is decided by the classification, not by last-segment times
+            pos = {drv[x["driver_number"]]: x["position"] for x in res if isinstance(x.get("position"), int) and x["driver_number"] in drv}
+            t = {c: 80.0 + pos[c] * 0.001 for c in pos} | {c: v for c, v in t.items() if c not in pos}
         hits, brier, n = 0, 0.0, 0
         for pr in e["pairs"]:
             if pr["pick"] in t and pr["other"] in t:
                 won = t[pr["pick"]] < t[pr["other"]]
                 pr["result"] = dict(won=bool(won), pick_time=t[pr["pick"]], other_time=t[pr["other"]])
+                if kind == "Qualifying":
+                    pr["result"] = dict(won=bool(won), pick_pos=pos.get(pr["pick"]), other_pos=pos.get(pr["other"]))
                 hits += won; brier += (pr["p"] - won) ** 2; n += 1
             else:
                 pr["result"] = dict(won=None, note="one of them set no time")

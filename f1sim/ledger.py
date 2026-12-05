@@ -127,11 +127,16 @@ def score(log=print):
         err = {c: ((a_gap[c] - am) - (p["gap"][c] - pm)) / 100 * best for c in ran}   # seconds, + = slower than projected
         prank = {c: r + 1 for r, c in enumerate(sorted(ran, key=lambda c: p["gap"][c]))}
         arank = {c: r + 1 for r, c in enumerate(sorted(ran, key=lambda c: a_gap[c]))}
+        if kind == "Qualifying":   # knockout: the classification, not the last segment's gap, decides the order
+            off = {drv[x["driver_number"]]: x["position"] for x in res if isinstance(x.get("position"), int) and x["driver_number"] in drv}
+            arank = {c: r + 1 for r, c in enumerate(sorted(ran, key=lambda c: off.get(c, 99)))}
+            if p.get("mean_grid"):
+                prank = {c: r + 1 for r, c in enumerate(sorted(ran, key=lambda c: p["mean_grid"].get(c, 99)))}
         within = p["time_lo"] <= best <= p["time_hi"]
         e["actual"] = dict(
             best=best, fastest=top_c, time_error=best - p["time"], within_range=within,
             p_actual_fastest=p["fastest"].get(top_c, 0.0), favourite=max(p["fastest"], key=p["fastest"].get),
-            rank_corr=_spearman(p["gap"], {c: a_gap[c] for c in ran}),
+            rank_corr=_spearman(p["gap"], {c: a_gap[c] for c in ran}) if kind != "Qualifying" else _spearman({c: prank[c] for c in ran}, {c: arank[c] for c in ran}),
             mean_pos_error=float(np.mean([abs(prank[c] - arank[c]) for c in ran])),
             gap_mae=float(np.median([abs(v) for v in err.values()])),
             drivers=[dict(code=c, proj_pos=prank[c], pos=arank[c], err=round(err[c], 3), time=a_time.get(c)) for c in sorted(ran, key=lambda c: arank[c])],

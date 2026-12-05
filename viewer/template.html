@@ -753,7 +753,7 @@ function buildStatic() {
   $("speeds").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; speed = +b.dataset.v; [...$("speeds").children].forEach(x => x.setAttribute("aria-pressed", x === b)); updateRuntime(); });
   $("mc-title").textContent = `What ${mc.n_sims.toLocaleString("en-US")} simulated races say`;
   const realGrid = D.grid_source === "qualifying";
-  $("mc-sub").textContent = `Every race above is one draw. These figures are the spread across all of them, ` + (realGrid ? `starting from the real qualifying grid.` : `with the grid simulated from season qualifying pace because qualifying has not been run yet.`);
+  $("mc-sub").textContent = `Every race above is one draw. These figures are the spread across all of them, ` + (realGrid ? `starting from the real qualifying grid${D.grid_detail === "qualifying classification" ? " (the qualifying classification: the official starting grid, with any penalties, is not published yet)" : ""}.` : `with the grid simulated from season qualifying pace because qualifying has not been run yet.`);
   if (realGrid) $("polebars").parentElement.style.display = "none";
   const fav = mc.win.indexOf(Math.max(...mc.win));
   // narrowest run of outcomes around the most likely classified count that covers at least 78% of simulations
@@ -973,6 +973,7 @@ function buildH2H() {
     $("hh-table").innerHTML = `<tr><th>Pick</th><th>Over</th><th class="num">Chance</th><th class="num">Model</th><th class="num">History</th><th>Result</th><th>Why</th></tr>` +
       e.pairs.map(p => {
         const r = p.result, res = !r ? '<span class="pill wait">pending</span>' : r.won == null ? '<span class="pill wait">no time</span>'
+          : r.pick_pos != null ? `<span class="pill ${r.won ? "ok" : "miss"}">${r.won ? "right" : "wrong"}</span> <span class="mono">P${r.pick_pos} vs P${r.other_pos}</span>`
           : r.won ? `<span class="pill ok">right</span> <span class="mono">${(r.other_time - r.pick_time).toFixed(3)}s</span>` : `<span class="pill miss">wrong</span> <span class="mono">${(r.pick_time - r.other_time).toFixed(3)}s</span>`;
         return `<tr><td>${chip(p.pick)}</td><td>${chip(p.other)}</td><td class="mono num"><b>${pct(p.p)}</b></td><td class="mono num">${pct(p.model)}</td><td class="mono num">${p.free == null ? "–" : pct(p.free)}</td><td>${res}</td><td style="color:var(--muted);font-size:12.5px">${p.basis}</td></tr>`;
       }).join("");
