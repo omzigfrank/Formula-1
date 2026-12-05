@@ -1,0 +1,1637 @@
+{
+ "sessions": {
+  "Practice 2": {
+   "kind": "Practice 2",
+   "start_utc": "2026-12-04T13:00:00+00:00",
+   "session_key": 11430,
+   "published_at": "2026-12-04T12:28:15+00:00",
+   "frozen": true,
+   "projection": {
+    "fastest": {
+     "VER": 0.2923,
+     "RUS": 0.2356,
+     "ANT": 0.1238,
+     "PIA": 0.0993,
+     "LEC": 0.0702,
+     "HAD": 0.0611,
+     "NOR": 0.0591,
+     "HAM": 0.043,
+     "GAS": 0.0116,
+     "LIN": 0.0019,
+     "LAW": 0.0008,
+     "BEA": 0.0004,
+     "SAI": 0.0003,
+     "HUL": 0.0003,
+     "BOR": 0.0002,
+     "COL": 0.0001,
+     "ALB": 0.0001,
+     "PER": 0.0,
+     "ALO": 0.0,
+     "STR": 0.0,
+     "CAM": 0.0,
+     "BOT": 0.0
+    },
+    "gap": {
+     "NOR": 0.914,
+     "VER": 0.429,
+     "BOR": 2.126,
+     "HAD": 0.828,
+     "GAS": 1.396,
+     "PER": 3.26,
+     "ANT": 0.658,
+     "ALO": 2.93,
+     "LEC": 0.898,
+     "STR": 3.244,
+     "ALB": 2.331,
+     "HUL": 2.104,
+     "LAW": 1.908,
+     "LIN": 1.765,
+     "COL": 2.149,
+     "HAM": 1.011,
+     "CAM": 3.002,
+     "SAI": 2.077,
+     "RUS": 0.485,
+     "BOT": 3.667,
+     "PIA": 0.789,
+     "BEA": 1.966
+    },
+    "excluded": [],
+    "time": 85.11346580769587,
+    "time_lo": 84.94753652127596,
+    "time_hi": 85.55735791795638,
+    "range_kind": "middle half"
+   },
+   "actual": {
+    "best": 85.178,
+    "fastest": "NOR",
+    "time_error": 0.06453419230412294,
+    "within_range": true,
+    "p_actual_fastest": 0.0591,
+    "favourite": "VER",
+    "rank_corr": 0.9006211180124224,
+    "mean_pos_error": 2.272727272727273,
+    "gap_mae": 0.3115000000000023,
+    "drivers": [
+     {
+      "code": "NOR",
+      "proj_pos": 7,
+      "pos": 1,
+      "err": -0.431,
+      "time": 85.178
+     },
+     {
+      "code": "VER",
+      "proj_pos": 1,
+      "pos": 2,
+      "err": 0.123,
+      "time": 85.319
+     },
+     {
+      "code": "RUS",
+      "proj_pos": 2,
+      "pos": 3,
+      "err": 0.527,
+      "time": 85.77
+     },
+     {
+      "code": "LEC",
+      "proj_pos": 6,
+      "pos": 4,
+      "err": 0.259,
+      "time": 85.854
+     },
+     {
+      "code": "ANT",
+      "proj_pos": 3,
+      "pos": 5,
+      "err": 0.599,
+      "time": 85.99
+     },
+     {
+      "code": "HAD",
+      "proj_pos": 5,
+      "pos": 6,
+      "err": 0.479,
+      "time": 86.014
+     },
+     {
+      "code": "PIA",
+      "proj_pos": 4,
+      "pos": 7,
+      "err": 0.553,
+      "time": 86.055
+     },
+     {
+      "code": "HAM",
+      "proj_pos": 8,
+      "pos": 8,
+      "err": 0.438,
+      "time": 86.129
+     },
+     {
+      "code": "GAS",
+      "proj_pos": 9,
+      "pos": 9,
+      "err": 0.235,
+      "time": 86.254
+     },
+     {
+      "code": "HUL",
+      "proj_pos": 14,
+      "pos": 10,
+      "err": -0.238,
+      "time": 86.384
+     },
+     {
+      "code": "BOR",
+      "proj_pos": 15,
+      "pos": 11,
+      "err": -0.161,
+      "time": 86.48
+     },
+     {
+      "code": "COL",
+      "proj_pos": 16,
+      "pos": 12,
+      "err": -0.181,
+      "time": 86.48
+     },
+     {
+      "code": "BEA",
+      "proj_pos": 12,
+      "pos": 13,
+      "err": 0.276,
+      "time": 86.781
+     },
+     {
+      "code": "LAW",
+      "proj_pos": 11,
+      "pos": 14,
+      "err": 0.347,
+      "time": 86.802
+     },
+     {
+      "code": "LIN",
+      "proj_pos": 10,
+      "pos": 15,
+      "err": 0.755,
+      "time": 87.088
+     },
+     {
+      "code": "CAM",
+      "proj_pos": 19,
+      "pos": 16,
+      "err": -0.188,
+      "time": 87.199
+     },
+     {
+      "code": "SAI",
+      "proj_pos": 13,
+      "pos": 17,
+      "err": 0.603,
+      "time": 87.202
+     },
+     {
+      "code": "ALO",
+      "proj_pos": 18,
+      "pos": 18,
+      "err": -0.016,
+      "time": 87.31
+     },
+     {
+      "code": "ALB",
+      "proj_pos": 17,
+      "pos": 19,
+      "err": 0.605,
+      "time": 87.421
+     },
+     {
+      "code": "BOT",
+      "proj_pos": 22,
+      "pos": 20,
+      "err": -0.224,
+      "time": 87.73
+     },
+     {
+      "code": "PER",
+      "proj_pos": 21,
+      "pos": 21,
+      "err": 0.223,
+      "time": 87.83
+     },
+     {
+      "code": "STR",
+      "proj_pos": 20,
+      "pos": 22,
+      "err": 0.39,
+      "time": 87.983
+     }
+    ],
+    "reserves": [],
+    "scored_at": "2026-12-05T20:24:13+00:00"
+   }
+  },
+  "Practice 3": {
+   "kind": "Practice 3",
+   "start_utc": "2026-12-05T10:30:00+00:00",
+   "session_key": 11431,
+   "published_at": "2026-12-05T03:21:15+00:00",
+   "frozen": true,
+   "projection": {
+    "fastest": {
+     "VER": 0.3754,
+     "RUS": 0.2062,
+     "NOR": 0.1563,
+     "ANT": 0.1182,
+     "LEC": 0.057,
+     "PIA": 0.0258,
+     "HAD": 0.0244,
+     "HAM": 0.0167,
+     "LIN": 0.0062,
+     "GAS": 0.0059,
+     "HUL": 0.0032,
+     "COL": 0.0022,
+     "LAW": 0.0016,
+     "BOR": 0.0008,
+     "CAM": 0.0001,
+     "SAI": 0.0001,
+     "BEA": 0.0001,
+     "ALO": 0.0,
+     "ALB": 0.0,
+     "PER": 0.0,
+     "STR": 0.0,
+     "BOT": 0.0
+    },
+    "gap": {
+     "NOR": 0.738,
+     "VER": 0.432,
+     "BOR": 1.908,
+     "HAD": 0.998,
+     "GAS": 1.565,
+     "PER": 3.389,
+     "ANT": 0.728,
+     "ALO": 2.794,
+     "LEC": 1.03,
+     "STR": 3.699,
+     "ALB": 2.666,
+     "HUL": 1.688,
+     "LAW": 1.796,
+     "LIN": 1.552,
+     "COL": 1.724,
+     "HAM": 1.262,
+     "CAM": 2.243,
+     "SAI": 2.236,
+     "RUS": 0.603,
+     "BOT": 3.795,
+     "PIA": 1.098,
+     "BEA": 2.201
+    },
+    "excluded": [],
+    "time": 85.0923293940156,
+    "time_lo": 84.58699155240846,
+    "time_hi": 85.59766723562272,
+    "range_kind": "80% interval"
+   },
+   "actual": {
+    "best": 84.902,
+    "fastest": "NOR",
+    "time_error": -0.1903293940155919,
+    "within_range": true,
+    "p_actual_fastest": 0.1563,
+    "favourite": "VER",
+    "rank_corr": 0.917560700169396,
+    "mean_pos_error": 1.8181818181818181,
+    "gap_mae": 0.21764301999999913,
+    "drivers": [
+     {
+      "code": "NOR",
+      "proj_pos": 4,
+      "pos": 1,
+      "err": -0.246,
+      "time": 84.902
+     },
+     {
+      "code": "RUS",
+      "proj_pos": 2,
+      "pos": 2,
+      "err": 0.029,
+      "time": 85.062
+     },
+     {
+      "code": "PIA",
+      "proj_pos": 7,
+      "pos": 3,
+      "err": -0.349,
+      "time": 85.104
+     },
+     {
+      "code": "VER",
+      "proj_pos": 1,
+      "pos": 4,
+      "err": 0.267,
+      "time": 85.155
+     },
+     {
+      "code": "ANT",
+      "proj_pos": 3,
+      "pos": 5,
+      "err": 0.157,
+      "time": 85.296
+     },
+     {
+      "code": "HAD",
+      "proj_pos": 5,
+      "pos": 6,
+      "err": -0.024,
+      "time": 85.344
+     },
+     {
+      "code": "HAM",
+      "proj_pos": 8,
+      "pos": 7,
+      "err": -0.228,
+      "time": 85.365
+     },
+     {
+      "code": "LEC",
+      "proj_pos": 6,
+      "pos": 8,
+      "err": 0.076,
+      "time": 85.472
+     },
+     {
+      "code": "LIN",
+      "proj_pos": 9,
+      "pos": 9,
+      "err": -0.208,
+      "time": 85.631
+     },
+     {
+      "code": "BOR",
+      "proj_pos": 14,
+      "pos": 10,
+      "err": -0.395,
+      "time": 85.746
+     },
+     {
+      "code": "LAW",
+      "proj_pos": 13,
+      "pos": 11,
+      "err": -0.079,
+      "time": 85.967
+     },
+     {
+      "code": "HUL",
+      "proj_pos": 11,
+      "pos": 12,
+      "err": 0.018,
+      "time": 85.972
+     },
+     {
+      "code": "COL",
+      "proj_pos": 12,
+      "pos": 13,
+      "err": 0.409,
+      "time": 86.394
+     },
+     {
+      "code": "BEA",
+      "proj_pos": 15,
+      "pos": 14,
+      "err": 0.072,
+      "time": 86.462
+     },
+     {
+      "code": "ALB",
+      "proj_pos": 18,
+      "pos": 15,
+      "err": -0.066,
+      "time": 86.719
+     },
+     {
+      "code": "SAI",
+      "proj_pos": 16,
+      "pos": 16,
+      "err": 0.442,
+      "time": 86.861
+     },
+     {
+      "code": "CAM",
+      "proj_pos": 17,
+      "pos": 17,
+      "err": 0.482,
+      "time": 86.907
+     },
+     {
+      "code": "GAS",
+      "proj_pos": 10,
+      "pos": 18,
+      "err": 1.06,
+      "time": 86.91
+     },
+     {
+      "code": "ALO",
+      "proj_pos": 19,
+      "pos": 19,
+      "err": 0.191,
+      "time": 87.084
+     },
+     {
+      "code": "STR",
+      "proj_pos": 21,
+      "pos": 20,
+      "err": -0.303,
+      "time": 87.359
+     },
+     {
+      "code": "BOT",
+      "proj_pos": 22,
+      "pos": 21,
+      "err": -0.282,
+      "time": 87.461
+     },
+     {
+      "code": "PER",
+      "proj_pos": 20,
+      "pos": 22,
+      "err": 0.126,
+      "time": 87.524
+     }
+    ],
+    "reserves": [],
+    "scored_at": "2026-12-05T20:24:13+00:00"
+   }
+  },
+  "Qualifying": {
+   "kind": "Qualifying",
+   "start_utc": "2026-12-05T14:00:00+00:00",
+   "session_key": 11432,
+   "published_at": "2026-12-05T12:32:43+00:00",
+   "frozen": true,
+   "projection": {
+    "fastest": {
+     "ANT": 0.0588,
+     "VER": 0.2274,
+     "LEC": 0.0294,
+     "RUS": 0.2236,
+     "HAM": 0.0436,
+     "NOR": 0.241,
+     "PIA": 0.0392,
+     "HAD": 0.1211,
+     "GAS": 0.0034,
+     "LAW": 0.0036,
+     "COL": 0.0002,
+     "LIN": 0.005,
+     "BOR": 0.0008,
+     "HUL": 0.0028,
+     "BEA": 0.0002,
+     "SAI": 0.0,
+     "ALB": 0.0,
+     "CAM": 0.0,
+     "ALO": 0.0,
+     "STR": 0.0,
+     "PER": 0.0,
+     "BOT": 0.0
+    },
+    "gap": {
+     "NOR": 0.442,
+     "VER": 0.444,
+     "BOR": 1.627,
+     "HAD": 0.584,
+     "GAS": 1.394,
+     "PER": 2.913,
+     "ANT": 0.748,
+     "ALO": 2.434,
+     "LEC": 0.97,
+     "STR": 2.575,
+     "ALB": 2.008,
+     "HUL": 1.44,
+     "LAW": 1.403,
+     "LIN": 1.319,
+     "COL": 1.784,
+     "HAM": 0.893,
+     "CAM": 2.08,
+     "SAI": 2.003,
+     "RUS": 0.456,
+     "BOT": 2.858,
+     "PIA": 0.844,
+     "BEA": 1.867
+    },
+    "excluded": [],
+    "time": 83.92342142670994,
+    "time_lo": 83.12800048390143,
+    "time_hi": 84.71884236951844,
+    "range_kind": "80% interval",
+    "q3": {
+     "ANT": 0.907,
+     "VER": 0.9596,
+     "LEC": 0.8208,
+     "RUS": 0.9602,
+     "HAM": 0.8583,
+     "NOR": 0.9612,
+     "PIA": 0.8711,
+     "HAD": 0.9444,
+     "GAS": 0.4854,
+     "LAW": 0.474,
+     "COL": 0.1587,
+     "LIN": 0.5544,
+     "BOR": 0.274,
+     "HUL": 0.4386,
+     "BEA": 0.1284,
+     "SAI": 0.0734,
+     "ALB": 0.0732,
+     "CAM": 0.046,
+     "ALO": 0.0078,
+     "STR": 0.0031,
+     "PER": 0.0002,
+     "BOT": 0.0004
+    },
+    "q1_out": {
+     "ANT": 0.0212,
+     "VER": 0.0172,
+     "LEC": 0.0254,
+     "RUS": 0.0182,
+     "HAM": 0.0246,
+     "NOR": 0.0182,
+     "PIA": 0.0199,
+     "HAD": 0.0181,
+     "GAS": 0.0698,
+     "LAW": 0.0739,
+     "COL": 0.2424,
+     "LIN": 0.0616,
+     "BOR": 0.1485,
+     "HUL": 0.0835,
+     "BEA": 0.2912,
+     "SAI": 0.407,
+     "ALB": 0.412,
+     "CAM": 0.4838,
+     "ALO": 0.7786,
+     "STR": 0.8636,
+     "PER": 0.9664,
+     "BOT": 0.9548
+    },
+    "mean_grid": {
+     "ANT": 5.92,
+     "VER": 3.92,
+     "LEC": 7.45,
+     "RUS": 4.01,
+     "HAM": 6.84,
+     "NOR": 3.91,
+     "PIA": 6.58,
+     "HAD": 4.79,
+     "GAS": 10.77,
+     "LAW": 10.91,
+     "COL": 14.04,
+     "LIN": 10.27,
+     "BOR": 12.73,
+     "HUL": 11.19,
+     "BEA": 14.53,
+     "SAI": 15.57,
+     "ALB": 15.6,
+     "CAM": 16.17,
+     "ALO": 18.24,
+     "STR": 19.01,
+     "PER": 20.37,
+     "BOT": 20.18
+    },
+    "front": {
+     "ANT": 0.1576,
+     "VER": 0.4138,
+     "LEC": 0.0756,
+     "RUS": 0.3954,
+     "HAM": 0.1039,
+     "NOR": 0.413,
+     "PIA": 0.1126,
+     "HAD": 0.2808,
+     "GAS": 0.0109,
+     "LAW": 0.0106,
+     "COL": 0.0006,
+     "LIN": 0.0148,
+     "BOR": 0.002,
+     "HUL": 0.0074,
+     "BEA": 0.0006,
+     "SAI": 0.0001,
+     "ALB": 0.0001,
+     "CAM": 0.0002,
+     "ALO": 0.0,
+     "STR": 0.0,
+     "PER": 0.0,
+     "BOT": 0.0
+    }
+   },
+   "actual": {
+    "best": 83.956,
+    "fastest": "HAD",
+    "time_error": 0.03257857329006697,
+    "within_range": true,
+    "p_actual_fastest": 0.1211,
+    "favourite": "NOR",
+    "rank_corr": 0.9582156973461323,
+    "mean_pos_error": 1.0909090909090908,
+    "gap_mae": 0.11270467495202376,
+    "drivers": [
+     {
+      "code": "HAD",
+      "proj_pos": 4,
+      "pos": 1,
+      "err": -0.374,
+      "time": 83.956
+     },
+     {
+      "code": "ANT",
+      "proj_pos": 5,
+      "pos": 2,
+      "err": -0.395,
+      "time": 84.073
+     },
+     {
+      "code": "RUS",
+      "proj_pos": 3,
+      "pos": 3,
+      "err": -0.063,
+      "time": 84.16
+     },
+     {
+      "code": "VER",
+      "proj_pos": 2,
+      "pos": 4,
+      "err": -0.049,
+      "time": 84.164
+     },
+     {
+      "code": "PIA",
+      "proj_pos": 6,
+      "pos": 5,
+      "err": -0.327,
+      "time": 84.222
+     },
+     {
+      "code": "HAM",
+      "proj_pos": 7,
+      "pos": 6,
+      "err": -0.365,
+      "time": 84.225
+     },
+     {
+      "code": "NOR",
+      "proj_pos": 1,
+      "pos": 7,
+      "err": 0.098,
+      "time": 84.309
+     },
+     {
+      "code": "LEC",
+      "proj_pos": 8,
+      "pos": 8,
+      "err": -0.264,
+      "time": 84.39
+     },
+     {
+      "code": "LIN",
+      "proj_pos": 9,
+      "pos": 9,
+      "err": 0.019,
+      "time": 84.966
+     },
+     {
+      "code": "LAW",
+      "proj_pos": 11,
+      "pos": 10,
+      "err": 0.201,
+      "time": 85.219
+     },
+     {
+      "code": "GAS",
+      "proj_pos": 10,
+      "pos": 11,
+      "err": 0.003,
+      "time": 85.169
+     },
+     {
+      "code": "HUL",
+      "proj_pos": 12,
+      "pos": 12,
+      "err": 0.005,
+      "time": 85.21
+     },
+     {
+      "code": "COL",
+      "proj_pos": 14,
+      "pos": 13,
+      "err": -0.174,
+      "time": 85.32
+     },
+     {
+      "code": "BEA",
+      "proj_pos": 15,
+      "pos": 14,
+      "err": -0.016,
+      "time": 85.548
+     },
+     {
+      "code": "SAI",
+      "proj_pos": 16,
+      "pos": 15,
+      "err": 0.122,
+      "time": 85.801
+     },
+     {
+      "code": "BOR",
+      "proj_pos": 13,
+      "pos": 16,
+      "err": -0.325,
+      "time": 85.476
+     },
+     {
+      "code": "ALB",
+      "proj_pos": 17,
+      "pos": 17,
+      "err": -0.023,
+      "time": 86.102
+     },
+     {
+      "code": "CAM",
+      "proj_pos": 18,
+      "pos": 18,
+      "err": 0.27,
+      "time": 86.458
+     },
+     {
+      "code": "ALO",
+      "proj_pos": 19,
+      "pos": 19,
+      "err": 0.028,
+      "time": 86.513
+     },
+     {
+      "code": "STR",
+      "proj_pos": 20,
+      "pos": 20,
+      "err": 0.204,
+      "time": 86.81
+     },
+     {
+      "code": "BOT",
+      "proj_pos": 21,
+      "pos": 21,
+      "err": 0.007,
+      "time": 86.851
+     },
+     {
+      "code": "PER",
+      "proj_pos": 22,
+      "pos": 22,
+      "err": 0.103,
+      "time": 86.994
+     }
+    ],
+    "reserves": [],
+    "scored_at": "2026-12-05T20:24:13+00:00",
+    "knockout": {
+     "q3_brier": 0.050825814545454547,
+     "q3_brier_base": 0.2479338842975206,
+     "q1_brier": 0.047215435,
+     "q1_brier_base": 0.1983471074380165,
+     "q3_hits": 9,
+     "q3_called": 9,
+     "grid_rank_corr": 0.9582156973461323,
+     "front_row_p": [
+      0.1576,
+      0.2808
+     ]
+    }
+   }
+  },
+  "Race": {
+   "kind": "Race",
+   "start_utc": "2026-12-06T13:00:00+00:00",
+   "session_key": 11436,
+   "published_at": "2026-12-05T20:24:13+00:00",
+   "frozen": false,
+   "projection": {
+    "win": {
+     "ANT": 0.4594,
+     "VER": 0.134,
+     "LEC": 0.0214,
+     "RUS": 0.0223,
+     "HAM": 0.0904,
+     "NOR": 0.0078,
+     "PIA": 0.0409,
+     "HAD": 0.2236,
+     "GAS": 0.0,
+     "LAW": 0.0,
+     "COL": 0.0,
+     "LIN": 0.0,
+     "BOR": 0.0,
+     "HUL": 0.0,
+     "BEA": 0.0,
+     "SAI": 0.0,
+     "ALB": 0.0,
+     "CAM": 0.0,
+     "ALO": 0.0,
+     "STR": 0.0,
+     "PER": 0.0,
+     "BOT": 0.0
+    },
+    "mean_pos": {
+     "ANT": 3.41,
+     "VER": 5.42,
+     "LEC": 6.65,
+     "RUS": 6.83,
+     "HAM": 5.11,
+     "NOR": 7.42,
+     "PIA": 5.89,
+     "HAD": 4.47,
+     "GAS": 10.63,
+     "LAW": 12.54,
+     "COL": 12.15,
+     "LIN": 12.64,
+     "BOR": 10.88,
+     "HUL": 12.24,
+     "BEA": 14.73,
+     "SAI": 15.09,
+     "ALB": 15.92,
+     "CAM": 16.42,
+     "ALO": 17.92,
+     "STR": 19.16,
+     "PER": 18.39,
+     "BOT": 19.09
+    },
+    "time": 5332.788790675218,
+    "time_lo": 5261.73047878391,
+    "time_hi": 5528.980645920737,
+    "range_kind": "10th to 90th percentile",
+    "p_sc": 0.2931,
+    "sc_dist": {
+     "0": 0.7069,
+     "1": 0.24735,
+     "2": 0.04155,
+     "3": 0.0039,
+     "4": 0.0003
+    },
+    "p_vsc": 0.4902,
+    "p_red": 0.09725,
+    "classified": {
+     "mean": 18.45855,
+     "median": 19.0,
+     "p10": 16.0,
+     "p90": 20.0,
+     "need_laps": 52,
+     "dist": {
+      "11": 0.00015,
+      "12": 0.00045,
+      "13": 0.00155,
+      "14": 0.00805,
+      "15": 0.0301,
+      "16": 0.07505,
+      "17": 0.1467,
+      "18": 0.22415,
+      "19": 0.24525,
+      "20": 0.1758,
+      "21": 0.0785,
+      "22": 0.01425
+     }
+    }
+   }
+  },
+  "Practice 1": {
+   "kind": "Practice 1",
+   "start_utc": "2026-12-04T09:30:00+00:00",
+   "session_key": 11429,
+   "published_at": "2026-12-04T05:14:49+00:00",
+   "frozen": true,
+   "projection": {
+    "fastest": {
+     "ANT": 0.3041,
+     "LEC": 0.298,
+     "VER": 0.1992,
+     "NOR": 0.1091,
+     "PIA": 0.0606,
+     "LIN": 0.0092,
+     "BOR": 0.0068,
+     "LAW": 0.0059,
+     "GAS": 0.0035,
+     "HUL": 0.0021,
+     "COL": 0.0012,
+     "CAM": 0.0002,
+     "ALB": 0.0,
+     "SAI": 0.0,
+     "PER": 0.0,
+     "BOT": 0.0
+    },
+    "gap": {
+     "NOR": 0.903,
+     "VER": 0.707,
+     "BOR": 1.793,
+     "HAD": 1.28,
+     "GAS": 1.965,
+     "PER": 3.545,
+     "ANT": 0.515,
+     "ALO": 2.494,
+     "LEC": 0.526,
+     "STR": 3.325,
+     "ALB": 2.928,
+     "HUL": 2.049,
+     "LAW": 1.813,
+     "LIN": 1.705,
+     "COL": 2.18,
+     "HAM": 0.726,
+     "CAM": 2.652,
+     "SAI": 2.89,
+     "RUS": 0.43,
+     "BOT": 3.572,
+     "PIA": 1.075,
+     "BEA": 2.232
+    },
+    "excluded": [
+     "HAD",
+     "ALO",
+     "STR",
+     "HAM",
+     "RUS",
+     "BEA"
+    ],
+    "time": 86.93074302535173,
+    "time_lo": 86.6660955415565,
+    "time_hi": 87.57420209748345,
+    "range_kind": "middle half"
+   },
+   "actual": {
+    "best": 86.381,
+    "fastest": "VER",
+    "time_error": -0.5497430253517308,
+    "within_range": false,
+    "p_actual_fastest": 0.1992,
+    "favourite": "ANT",
+    "rank_corr": 0.8431372549019607,
+    "mean_pos_error": 2.2222222222222223,
+    "gap_mae": 0.19371217499999832,
+    "drivers": [
+     {
+      "code": "VER",
+      "proj_pos": 3,
+      "pos": 1,
+      "err": 0.034,
+      "time": 86.381
+     },
+     {
+      "code": "LEC",
+      "proj_pos": 2,
+      "pos": 2,
+      "err": 0.444,
+      "time": 86.635
+     },
+     {
+      "code": "HAM",
+      "proj_pos": 4,
+      "pos": 3,
+      "err": 0.31,
+      "time": 86.673
+     },
+     {
+      "code": "PIA",
+      "proj_pos": 6,
+      "pos": 4,
+      "err": 0.042,
+      "time": 86.707
+     },
+     {
+      "code": "ANT",
+      "proj_pos": 1,
+      "pos": 5,
+      "err": 0.546,
+      "time": 86.727
+     },
+     {
+      "code": "NOR",
+      "proj_pos": 5,
+      "pos": 6,
+      "err": 0.541,
+      "time": 87.057
+     },
+     {
+      "code": "BEA",
+      "proj_pos": 13,
+      "pos": 7,
+      "err": -0.424,
+      "time": 87.24
+     },
+     {
+      "code": "GAS",
+      "proj_pos": 10,
+      "pos": 8,
+      "err": -0.151,
+      "time": 87.283
+     },
+     {
+      "code": "SAI",
+      "proj_pos": 15,
+      "pos": 9,
+      "err": -0.877,
+      "time": 87.356
+     },
+     {
+      "code": "LIN",
+      "proj_pos": 7,
+      "pos": 10,
+      "err": 0.171,
+      "time": 87.38
+     },
+     {
+      "code": "BOR",
+      "proj_pos": 8,
+      "pos": 11,
+      "err": 0.214,
+      "time": 87.499
+     },
+     {
+      "code": "HUL",
+      "proj_pos": 11,
+      "pos": 12,
+      "err": 0.03,
+      "time": 87.536
+     },
+     {
+      "code": "COL",
+      "proj_pos": 12,
+      "pos": 13,
+      "err": -0.036,
+      "time": 87.583
+     },
+     {
+      "code": "LAW",
+      "proj_pos": 9,
+      "pos": 14,
+      "err": 0.449,
+      "time": 87.751
+     },
+     {
+      "code": "ALB",
+      "proj_pos": 16,
+      "pos": 15,
+      "err": -0.173,
+      "time": 88.092
+     },
+     {
+      "code": "CAM",
+      "proj_pos": 14,
+      "pos": 16,
+      "err": 0.082,
+      "time": 88.109
+     },
+     {
+      "code": "PER",
+      "proj_pos": 17,
+      "pos": 17,
+      "err": -0.057,
+      "time": 88.741
+     },
+     {
+      "code": "BOT",
+      "proj_pos": 18,
+      "pos": 18,
+      "err": 2.58,
+      "time": 91.402
+     }
+    ],
+    "reserves": [
+     {
+      "code": "IWA",
+      "time": 86.723
+     },
+     {
+      "code": "VES",
+      "time": 87.023
+     },
+     {
+      "code": "VAN",
+      "time": 88.764
+     },
+     {
+      "code": "CRA",
+      "time": 89.242
+     }
+    ],
+    "scored_at": "2026-12-05T20:24:13+00:00"
+   }
+  }
+ },
+ "notes": [
+  {
+   "after": "After FP1",
+   "text": "Scored. Best lap 86.381s by VER (-0.550s against the projection, outside the range); I gave VER 20%; running order correlation 0.84.",
+   "at": "2026-12-04T12:56:03+00:00"
+  },
+  {
+   "after": "After FP1",
+   "text": "Changed: race reference lap re-estimated from FP1 (92.51s to 92.02s; a circuit's FP1 ratio tracked its race ratio at r = 0.89 this season). FP1 form, relative to the field, now carries into FP2, FP3, qualifying and race pace at rates fitted on 2026 weekends. Medium-tire laps converted to Soft-equivalent (0.46s). Official classified times only: Norris's and Lawson's deleted laps had been counted. Lap-time ranges for later sessions widened to 80% intervals sized from 2025-to-2026 changes at other circuits (FP2's range was already published and is scored as published). The race winning-time range now includes the uncertainty in the reference lap.",
+   "at": "2026-12-04T12:56:03+00:00"
+  },
+  {
+   "after": "Lesson from FP1",
+   "text": "I assumed Hamilton and Bearman had to hand over their cars under the rookie rule; both drove. Line-ups are now taken only from team announcements.",
+   "at": "2026-12-04T12:56:03+00:00"
+  },
+  {
+   "after": "After FP2",
+   "text": "Scored. Best lap 85.178s by NOR (+0.065s against the projection, inside the range); I gave NOR 6%; running order correlation 0.90. Folded into the model: race reference lap 92.51s before practice, now 92.02s (from FP1).",
+   "at": "2026-12-04T14:35:19+00:00"
+  },
+  {
+   "after": "After FP2",
+   "text": "FP2 head-to-heads: 3 of 7 right against 4.1 expected from the chances given (Brier 0.239; a coin flip scores 0.250). Norris, whom I had at 6% to top FP2, ran 0.43s quicker than projected relative to the field.",
+   "at": "2026-12-04T14:43:27+00:00"
+  },
+  {
+   "after": "After FP2",
+   "text": "Changed: when a driver had no full run in the latest session (Lindblad did 7 laps in FP2), his head-to-head now uses the latest session in which both team-mates had a full run, instead of the rate for drivers who sat out; small-sample head-to-head rates are pulled toward 50%. Tested and not applied: shrinking the season projections' gaps toward the field median (actual gaps ran about 9% tighter than projected over 2026). It made favorites less overconfident but gave the actual fastest driver slightly less probability on average, so it would have made the forecasts worse. The race animation now runs until every classified car has taken the flag.",
+   "at": "2026-12-04T14:43:27+00:00"
+  },
+  {
+   "after": "After FP2",
+   "text": "Model rebuilt to read every 2026 session, not only Grands Prix and their qualifying: 6 sprints, 6 sprint qualifying sessions, long runs from 25 practice sessions and 6 test days. Weights set by predicting each Grand Prix from the weekends before it: sprint 0.5, practice long runs 0.2, test day 0.25 of a Grand Prix for race pace; sprint retirements 0.25; sprint qualifying 0.0 for qualifying pace (it did not improve the prediction). Tire wear now also uses this weekend's long runs. Win odds moved: VER 38% to 36%, NOR 11% to 13%, HAD 5% to 4%. Pole odds did not change. Projections frozen before FP1 and FP2 are untouched.",
+   "at": "2026-12-05T03:21:25+00:00"
+  },
+  {
+   "after": "After FP3",
+   "text": "Scored. Best lap 84.902s by NOR (-0.190s against the projection, inside the range); I gave NOR 16%; running order correlation 0.92. Folded into the model: race reference lap 92.51s before practice, now 92.02s (from FP1).",
+   "at": "2026-12-05T12:10:16+00:00"
+  },
+  {
+   "after": "After FP3",
+   "text": "Head-to-heads so far: 9 of 18 right against 11.7 expected (z = -1.33, Brier 0.250, a coin flip). Tested: a strict walk-forward replay of 2026 (no season-wide rates) says the method's chances run about 7 points too cautious (stated 59%, right 66%, n = 451). Stretching them helped qualifying out of sample slightly (log loss 0.613 to 0.605), hurt FP3 (0.609 to 0.675), and would have hurt this weekend's 18 picks (0.692 to 0.761). Not applied: the gain is not consistent. Norris topped FP2 and FP3 with chances of 6% and 16%: the model has underrated him at Yas Marina.",
+   "at": "2026-12-05T12:11:34+00:00"
+  },
+  {
+   "after": "Before qualifying",
+   "text": "Added a qualifying simulation run as the real session is: Q1 with all 22 cars, 6 out; Q2 with 16, 6 out; Q3 with 10. Each car gets a fresh lap in every segment, with lap-to-lap noise of 0.29% measured over 22 qualifying sessions in 2026, on top of its weekend pace. It gives pole, front-row, Q3 and knockout chances; its pole odds agree with the race simulation's grid within 1 point. Using the knockout inside the race simulation was tested and not adopted: it made pole-sitters win only 37 to 40% of simulated races against 68% in 2026. Its own cut-off gaps ran about 0.3s wider than 2026's, so cut-off times use the gaps actually seen this season.",
+   "at": "2026-12-05T12:33:29+00:00"
+  },
+  {
+   "after": "After qualifying",
+   "text": "Scored. Best lap 83.956s by HAD (+0.033s against the projection, inside the range); I gave HAD 12%; running order correlation 0.95.",
+   "at": "2026-12-05T15:34:20+00:00"
+  },
+  {
+   "after": "After qualifying",
+   "text": "Qualifying scored against the knockout simulation frozen before the session (committed 12:33 UTC): pole time 1:23.956 against 1:23.923 projected (+0.033s, inside the 80% interval); Hadjar took pole with 12% (my fourth pick; favorite Norris 24% qualified seventh); classification order correlation 0.96; all 9 drivers given at least 50% to reach Q3 did (Brier 0.051 against 0.248 for a no-information guess); Q1 exits Brier 0.047 against 0.198. Qualifying head-to-heads 5 of 11 against 7.0 expected; across the weekend 14 of 29 against 18.6 (z = -1.81): team-mate battles have been closer than this method's chances, consistently in all three sessions. No further head-to-heads are projected, so nothing is changed.",
+   "at": "2026-12-05T15:38:56+00:00"
+  },
+  {
+   "after": "After qualifying",
+   "text": "Race rerun from the qualifying classification (the official starting grid is not published yet; a later check picks up any penalties). Known limit, not changed before the race freezes: in simulated grids the pole-sitter wins 54% of races against 68% in 2026 and a front-row starter 78% against 91%, so the simulator likely understates the pole-sitter's chances here too.",
+   "at": "2026-12-05T15:38:56+00:00"
+  }
+ ],
+ "h2h": {
+  "Practice 2": {
+   "published_at": "2026-12-04T12:25:00+00:00",
+   "where": "chat answer (the seven match-ups in your betting app)",
+   "frozen": true,
+   "base": "Practice 1",
+   "pairs": [
+    {
+     "team": "Williams",
+     "pick": "SAI",
+     "other": "ALB",
+     "p": 0.688,
+     "model": 0.595,
+     "free": 0.78,
+     "basis": "SAI 0.736s quicker in FP1 (32 of 41 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_time": 87.202,
+      "other_time": 87.421
+     }
+    },
+    {
+     "team": "Red Bull Racing",
+     "pick": "VER",
+     "other": "HAD",
+     "p": 0.624,
+     "model": 0.641,
+     "free": 0.606,
+     "basis": "HAD did not drive FP1 (sit-out drivers won 13 of 33)",
+     "result": {
+      "won": true,
+      "pick_time": 85.319,
+      "other_time": 86.014
+     }
+    },
+    {
+     "team": "Racing Bulls",
+     "pick": "LIN",
+     "other": "LAW",
+     "p": 0.587,
+     "model": 0.555,
+     "free": 0.618,
+     "basis": "LIN 0.371s quicker in FP1",
+     "result": {
+      "won": false,
+      "pick_time": 87.088,
+      "other_time": 86.802
+     }
+    },
+    {
+     "team": "McLaren",
+     "pick": "PIA",
+     "other": "NOR",
+     "p": 0.583,
+     "model": 0.548,
+     "free": 0.618,
+     "basis": "PIA 0.350s quicker in FP1",
+     "result": {
+      "won": false,
+      "pick_time": 86.055,
+      "other_time": 85.178
+     }
+    },
+    {
+     "team": "Ferrari",
+     "pick": "LEC",
+     "other": "HAM",
+     "p": 0.572,
+     "model": 0.543,
+     "free": 0.6,
+     "basis": "LEC 0.038s quicker in FP1 (12 of 20 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_time": 85.854,
+      "other_time": 86.129
+     }
+    },
+    {
+     "team": "Audi",
+     "pick": "BOR",
+     "other": "HUL",
+     "p": 0.546,
+     "model": 0.492,
+     "free": 0.6,
+     "basis": "BOR 0.037s quicker in FP1 (12 of 20 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_time": 86.48,
+      "other_time": 86.384
+     }
+    },
+    {
+     "team": "Mercedes",
+     "pick": "ANT",
+     "other": "RUS",
+     "p": 0.52,
+     "model": 0.434,
+     "free": 0.606,
+     "basis": "RUS did not drive FP1 (sit-out drivers won 13 of 33)",
+     "result": {
+      "won": false,
+      "pick_time": 85.99,
+      "other_time": 85.77
+     }
+    }
+   ],
+   "score": {
+    "hits": 3,
+    "n": 7,
+    "brier": 0.23926828571428568,
+    "coin_flip_brier": 0.25,
+    "expected_hits": 4.12
+   }
+  },
+  "Practice 3": {
+   "published_at": "2026-12-05T03:21:16+00:00",
+   "frozen": true,
+   "base": "Practice 2",
+   "pairs": [
+    {
+     "team": "Aston Martin",
+     "pick": "ALO",
+     "other": "STR",
+     "p": 0.823,
+     "model": 0.984,
+     "free": 0.662,
+     "basis": "ALO 0.673s quicker in FP2 (40 of 58 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_time": 87.084,
+      "other_time": 87.359
+     }
+    },
+    {
+     "team": "Red Bull Racing",
+     "pick": "VER",
+     "other": "HAD",
+     "p": 0.786,
+     "model": 0.91,
+     "free": 0.662,
+     "basis": "VER 0.695s quicker in FP2 (40 of 58 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_time": 85.155,
+      "other_time": 85.344
+     }
+    },
+    {
+     "team": "Williams",
+     "pick": "SAI",
+     "other": "ALB",
+     "p": 0.747,
+     "model": 0.846,
+     "free": 0.649,
+     "basis": "SAI 0.219s quicker in FP2 (56 of 84 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_time": 86.861,
+      "other_time": 86.719
+     }
+    },
+    {
+     "team": "McLaren",
+     "pick": "NOR",
+     "other": "PIA",
+     "p": 0.733,
+     "model": 0.803,
+     "free": 0.662,
+     "basis": "NOR 0.877s quicker in FP2 (40 of 58 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_time": 84.902,
+      "other_time": 85.104
+     }
+    },
+    {
+     "team": "Ferrari",
+     "pick": "LEC",
+     "other": "HAM",
+     "p": 0.679,
+     "model": 0.709,
+     "free": 0.649,
+     "basis": "LEC 0.275s quicker in FP2 (56 of 84 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_time": 85.472,
+      "other_time": 85.365
+     }
+    },
+    {
+     "team": "Audi",
+     "pick": "HUL",
+     "other": "BOR",
+     "p": 0.674,
+     "model": 0.699,
+     "free": 0.649,
+     "basis": "HUL 0.096s quicker in FP2 (56 of 84 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_time": 85.972,
+      "other_time": 85.746
+     }
+    },
+    {
+     "team": "Alpine",
+     "pick": "GAS",
+     "other": "COL",
+     "p": 0.648,
+     "model": 0.647,
+     "free": 0.649,
+     "basis": "GAS 0.226s quicker in FP2 (56 of 84 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_time": 86.91,
+      "other_time": 86.394
+     }
+    },
+    {
+     "team": "Mercedes",
+     "pick": "RUS",
+     "other": "ANT",
+     "p": 0.633,
+     "model": 0.617,
+     "free": 0.649,
+     "basis": "RUS 0.220s quicker in FP2 (56 of 84 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_time": 85.062,
+      "other_time": 85.296
+     }
+    },
+    {
+     "team": "Racing Bulls",
+     "pick": "LIN",
+     "other": "LAW",
+     "p": 0.624,
+     "model": 0.719,
+     "free": 0.529,
+     "basis": "LIN 0.371s quicker in FP1 (31 of 58 repeated at that margin); LIN had no full run in FP2",
+     "result": {
+      "won": true,
+      "pick_time": 85.631,
+      "other_time": 85.967
+     }
+    },
+    {
+     "team": "Haas F1 Team",
+     "pick": "BEA",
+     "other": "CAM",
+     "p": 0.594,
+     "model": 0.54,
+     "free": 0.649,
+     "basis": "BEA 0.418s quicker in FP2 (56 of 84 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_time": 86.462,
+      "other_time": 86.907
+     }
+    },
+    {
+     "team": "Cadillac",
+     "pick": "PER",
+     "other": "BOT",
+     "p": 0.592,
+     "model": 0.832,
+     "free": 0.351,
+     "basis": "BOT 0.100s quicker in FP2 (56 of 84 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_time": 87.524,
+      "other_time": 87.461
+     }
+    }
+   ],
+   "score": {
+    "hits": 6,
+    "n": 11,
+    "brier": 0.25754627272727276,
+    "coin_flip_brier": 0.25,
+    "expected_hits": 7.533
+   }
+  },
+  "Qualifying": {
+   "published_at": "2026-12-05T12:32:43+00:00",
+   "frozen": true,
+   "base": "Practice 3",
+   "pairs": [
+    {
+     "team": "McLaren",
+     "pick": "NOR",
+     "other": "PIA",
+     "p": 0.716,
+     "model": 0.753,
+     "free": 0.68,
+     "basis": "NOR 0.202s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_pos": 7,
+      "other_pos": 5
+     }
+    },
+    {
+     "team": "Alpine",
+     "pick": "GAS",
+     "other": "COL",
+     "p": 0.713,
+     "model": 0.747,
+     "free": 0.68,
+     "basis": "GAS 0.195s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_pos": 11,
+      "other_pos": 13
+     }
+    },
+    {
+     "team": "Mercedes",
+     "pick": "RUS",
+     "other": "ANT",
+     "p": 0.687,
+     "model": 0.695,
+     "free": 0.68,
+     "basis": "RUS 0.234s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_pos": 3,
+      "other_pos": 2
+     }
+    },
+    {
+     "team": "Haas F1 Team",
+     "pick": "BEA",
+     "other": "CAM",
+     "p": 0.663,
+     "model": 0.647,
+     "free": 0.68,
+     "basis": "BEA 0.445s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_pos": 14,
+      "other_pos": 18
+     }
+    },
+    {
+     "team": "Red Bull Racing",
+     "pick": "VER",
+     "other": "HAD",
+     "p": 0.639,
+     "model": 0.598,
+     "free": 0.68,
+     "basis": "VER 0.189s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_pos": 4,
+      "other_pos": 1
+     }
+    },
+    {
+     "team": "Aston Martin",
+     "pick": "ALO",
+     "other": "STR",
+     "p": 0.639,
+     "model": 0.599,
+     "free": 0.68,
+     "basis": "ALO 0.275s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_pos": 19,
+      "other_pos": 20
+     }
+    },
+    {
+     "team": "Racing Bulls",
+     "pick": "LIN",
+     "other": "LAW",
+     "p": 0.62,
+     "model": 0.56,
+     "free": 0.68,
+     "basis": "LIN 0.336s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_pos": 9,
+      "other_pos": 10
+     }
+    },
+    {
+     "team": "Ferrari",
+     "pick": "HAM",
+     "other": "LEC",
+     "p": 0.617,
+     "model": 0.555,
+     "free": 0.68,
+     "basis": "HAM 0.107s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": true,
+      "pick_pos": 6,
+      "other_pos": 8
+     }
+    },
+    {
+     "team": "Williams",
+     "pick": "ALB",
+     "other": "SAI",
+     "p": 0.588,
+     "model": 0.496,
+     "free": 0.68,
+     "basis": "ALB 0.142s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_pos": 17,
+      "other_pos": 15
+     }
+    },
+    {
+     "team": "Cadillac",
+     "pick": "PER",
+     "other": "BOT",
+     "p": 0.554,
+     "model": 0.461,
+     "free": 0.647,
+     "basis": "BOT 0.063s quicker in FP3 (7 of 24 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_pos": 22,
+      "other_pos": 21
+     }
+    },
+    {
+     "team": "Audi",
+     "pick": "BOR",
+     "other": "HUL",
+     "p": 0.525,
+     "model": 0.37,
+     "free": 0.68,
+     "basis": "BOR 0.226s quicker in FP3 (65 of 93 repeated at that margin)",
+     "result": {
+      "won": false,
+      "pick_pos": 16,
+      "other_pos": 12
+     }
+    }
+   ],
+   "score": {
+    "hits": 5,
+    "n": 11,
+    "brier": 0.26714354545454544,
+    "coin_flip_brier": 0.25,
+    "expected_hits": 6.961
+   }
+  }
+ }
+}
