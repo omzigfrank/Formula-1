@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T14:40:32.081977+00:00",
+ "generated": "2026-12-05T03:17:43.515497+00:00",
  "sessions": [
   {
    "before": {
@@ -293,6 +293,7 @@
    "start_utc": "2026-12-04T09:30:00+00:00",
    "start_local": "Fri 13:30",
    "sessions_2026": 21,
+   "sprint_qualifying": null,
    "odds": [
     {
      "code": "ANT",
@@ -848,6 +849,7 @@
    "start_utc": "2026-12-04T13:00:00+00:00",
    "start_local": "Fri 17:00",
    "sessions_2026": 16,
+   "sprint_qualifying": null,
    "odds": [
     {
      "code": "RUS",
@@ -1176,6 +1178,7 @@
    "start_utc": "2026-12-05T10:30:00+00:00",
    "start_local": "Sat 14:30",
    "sessions_2026": 16,
+   "sprint_qualifying": null,
    "odds": [
     {
      "code": "VER",
@@ -1510,6 +1513,10 @@
    "start_utc": "2026-12-05T14:00:00+00:00",
    "start_local": "Sat 18:00",
    "sessions_2026": 22,
+   "sprint_qualifying": {
+    "sessions": 0,
+    "weight": 0.0
+   },
    "odds": [
     {
      "code": "VER",

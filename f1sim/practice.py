@@ -18,6 +18,7 @@ import numpy as np
 
 from . import openf1 as o
 from . import model as M
+from . import season
 from . import weekend as W
 
 YAS = 70
@@ -160,7 +161,83 @@ def _targets(model):
     return tgt
 
 
-def fit_links(model, kinds, hist):
+def long_run_residuals(kinds):
+    """meeting -> each driver's long-run pace in the practice sessions run so far, against that driver's usual
+    long-run pace this season, centred on the field. Also returns the combined long runs by meeting."""
+    wl = season.weekend_long_runs(tuple(kinds))
+    yas_mk = _session(kinds[0])["meeting_key"]
+    pool = defaultdict(list)
+    for mk, w in wl.items():
+        if mk != yas_mk:
+            for n, v in w["delta"].items():
+                pool[n].append(v)
+    usual = {n: float(np.median(v)) for n, v in pool.items()}
+    return {mk: centred({n: v - usual[n] for n, v in w["delta"].items() if n in usual}) for mk, w in wl.items()}, wl, yas_mk
+
+
+def long_run_stage(rows, lr_res):
+    """Second step of the race link: what is left of race form after the best-lap link, regressed on the
+    weekend's long-run residual. Kept only if it predicts weekends it was not fitted on (leave one weekend out)."""
+    pts = [(mk, lr_res[mk][n], e) for mk, n, e in rows if n in lr_res.get(mk, {})]
+    out = dict(slope=0.0, used=False, n=len(pts), weekends=len({p[0] for p in pts}))
+    if len(pts) < 60:
+        return out
+    mks = np.array([p[0] for p in pts]); x = np.array([p[1] for p in pts]); y = np.array([p[2] for p in pts])
+    slope = float((x * y).sum() / (x * x).sum())
+    sse0 = sse1 = 0.0
+    for mk in set(mks.tolist()):
+        tr = mks != mk
+        b = (x[tr] * y[tr]).sum() / (x[tr] ** 2).sum()
+        sse0 += float((y[~tr] ** 2).sum()); sse1 += float(((y[~tr] - b * x[~tr]) ** 2).sum())
+    used = bool(sse1 < sse0 and slope > 0)
+    out.update(slope=slope if used else 0.0, fitted_slope=slope, used=used, corr=float(np.corrcoef(x, y)[0, 1]),
+               out_of_sample_gain=1 - sse1 / sse0)
+    return out
+
+
+def tyre_from_long_runs(m, wl, yas_mk):
+    """Tire wear at Yas Marina from this weekend's long runs. Across 2026 weekends the lap-time slope inside a
+    race stint (wear plus fuel burn) is regressed on the slope inside that weekend's practice long runs; the
+    Yas Marina long runs then give a wear estimate, which is averaged with the estimate from last year's race
+    in proportion to how well each has predicted this season."""
+    pts = []
+    for r in M.completed_races(2026):
+        f, mk = r["fit"], r["session"]["meeting_key"]
+        if not f or mk not in wl:
+            continue
+        ref = float(np.median(list(f["driver"].values())))
+        for c, (sl, nl) in wl[mk]["slope"].items():
+            if c in f["deg"] and nl >= 30:
+                pts.append((sl / wl[mk]["ref"] * 100, (f["fuel"] + f["deg"][c]) / ref * 100, c, r["session"]["circuit_short_name"]))
+    out = dict(pairs=len(pts), used=False, compounds={})
+    if len(pts) < 10 or yas_mk not in wl:
+        return out
+    a = np.array([(p[0], p[1]) for p in pts])
+    b, a0 = np.polyfit(a[:, 0], a[:, 1], 1)
+    resid_sd = float((a[:, 1] - (b * a[:, 0] + a0)).std())
+    out.update(slope=float(b), intercept=float(a0), resid_sd=resid_sd, corr=float(np.corrcoef(a.T)[0, 1]))
+    if b <= 0:
+        return out
+    c_ = m["circuit"]
+    fuel_lap = c_["fuel_total_pct"] / c_["laps"]
+    for c in ("MEDIUM", "HARD"):
+        sl, nl = wl[yas_mk]["slope"].get(c, (None, 0))
+        t = c_["tyre"][c]
+        if sl is None or nl < 20:
+            out["compounds"][c] = dict(laps=int(nl), used=False)
+            continue
+        fp = float(b * sl / wl[yas_mk]["ref"] * 100 + a0 - fuel_lap)
+        s0 = t.get("prior_resid_sd") or resid_sd
+        wgt = s0 ** 2 / (s0 ** 2 + resid_sd ** 2)
+        lo, hi = sorted((0.5 * t["yas25_deg_pct"], 2.0 * t["yas25_deg_pct"]))
+        post = float(np.clip(t["deg_pct"] + wgt * (fp - t["deg_pct"]), lo, hi))
+        out["compounds"][c] = dict(laps=int(nl), long_run_slope_s=float(sl), from_practice=fp, before=t["deg_pct"], weight=float(wgt), after=post, used=True)
+        t["deg_pct_before_practice"], t["deg_pct"] = t["deg_pct"], post
+        out["used"] = True
+    return out
+
+
+def fit_links(model, kinds, hist, lr_res=None):
     """Regression weights from this weekend's practice residuals to each later target, fitted on 2026 weekends.
 
     hist: kind -> (per-meeting history, usual gaps). Returns target -> dict(sessions, coef, r2, n), plus the
@@ -189,17 +266,25 @@ def fit_links(model, kinds, hist):
         used = [k for k in kinds if ORDER[k] < ORDER[TARGET_KIND[key]]]
         if not used:
             continue
-        X, y = [], []
+        X, y, rows = [], [], []
         for mk, ys in per.items():
             if not all(mk in res[k] for k in used):
                 continue
             for n, v in ys.items():
                 if all(n in res[k][mk] for k in used):
-                    X.append([res[k][mk][n] for k in used]); y.append(v)
+                    X.append([res[k][mk][n] for k in used]); y.append(v); rows.append((mk, n))
         X, y = np.array(X), np.array(y)
         coef, *_ = np.linalg.lstsq(X, y, rcond=None)
-        r2 = 1 - float(((y - X @ coef) ** 2).sum() / (y ** 2).sum())
+        e = y - X @ coef
+        r2 = 1 - float((e ** 2).sum() / (y ** 2).sum())
         out[key] = dict(sessions=used, coef=[float(c) for c in coef], r2=max(r2, 0.0), n=int(len(y)))
+        if key == "race" and lr_res is not None:
+            st = long_run_stage([(mk, n, float(v)) for (mk, n), v in zip(rows, e)], lr_res)
+            if st["used"]:
+                e2 = np.array([v - st["slope"] * lr_res.get(mk, {}).get(n, 0.0) for (mk, n), v in zip(rows, e)])
+                st["r2_before"] = out[key]["r2"]
+                out[key]["r2"] = max(1 - float((e2 ** 2).sum() / (y ** 2).sum()), out[key]["r2"])
+            out[key]["long_run"] = st
     return out, impute
 
 
@@ -235,7 +320,8 @@ def apply(model, log=print):
     kinds = [k for k in PRACTICE if k in today]
     m = copy.deepcopy(model)
     hist = {k: _history(k) for k in kinds}
-    links, impute = fit_links(m, kinds, hist)
+    lr_res, wl, yas_mk = long_run_residuals(kinds)
+    links, impute = fit_links(m, kinds, hist, lr_res)
     cr = circuit_ratio(m, kinds, hist, today)
     c = m["circuit"]
     c["ref_lap_before_fp1"], c["car_ratio_before_fp1"] = c["ref_lap"], c["car_ratio"]
@@ -259,6 +345,16 @@ def apply(model, log=print):
     shift = {}
     for key, lk in links.items():
         shift[key] = {cd: float(sum(cf * xs[cd][k][0] for cf, k in zip(lk["coef"], lk["sessions"]))) for cd in xs}
+    # this weekend's long runs: the second step of the race link, and tire wear
+    st = links["race"].get("long_run", dict(used=False, slope=0.0))
+    lr_today = {code[n]: float(v) for n, v in lr_res.get(yas_mk, {}).items() if n in racers}
+    lr_shift = {cd: st["slope"] * lr_today.get(cd, 0.0) for cd in xs}
+    for cd in xs:
+        shift["race"][cd] += lr_shift[cd]
+    tyres = tyre_from_long_runs(m, wl, yas_mk)
+    long_run = dict(link=st, today={cd: round(v, 3) for cd, v in lr_today.items()}, shift={cd: round(v, 3) for cd, v in lr_shift.items()},
+                    sessions=wl.get(yas_mk, {}).get("sessions", []), weekends=len(wl) - (yas_mk in wl),
+                    yas_slopes={c: dict(s_per_lap=v[0], laps=v[1]) for c, v in wl.get(yas_mk, {}).get("slope", {}).items()}, tyres=tyres)
     shifts = []
     for d in m["drivers"]:
         cd = d["code"]
@@ -271,10 +367,12 @@ def apply(model, log=print):
     latest = today[kinds[-1]]
     m["practice_update"] = dict(sessions=kinds, today=today, fp1=today.get("Practice 1"), latest=latest, links=links,
                                 impute=impute, x={cd: {k: v for k, v in d.items()} for cd, d in xs.items()}, shift=shift,
-                                circuit=cr, form_scale=dict(race=fr, quali=fq), shifts=shifts)
+                                circuit=cr, form_scale=dict(race=fr, quali=fq), shifts=shifts, long_run=long_run)
     log(f"practice folded in ({', '.join(SHORT[k].upper() for k in kinds)}): ref lap {c['ref_lap_before_fp1']:.3f}s -> {c['ref_lap']:.3f}s "
         f"(ratio {cr['prior']:.4f} -> {cr['predicted']:.4f} from {cr['chosen']}); "
-        + ", ".join(f"{k} r2 {v['r2']:.2f}" for k, v in links.items()))
+        + ", ".join(f"{k} r2 {v['r2']:.2f}" for k, v in links.items())
+        + f"; long runs {'used' if st['used'] else 'not used'} (slope {st.get('fitted_slope', 0):.2f}, n {st.get('n', 0)}); "
+        + "tires " + (", ".join(f"{c} {v['before']:.4f} -> {v['after']:.4f} %/lap" for c, v in tyres["compounds"].items() if v.get("used")) or "unchanged"))
     return m, m["practice_update"]
 
 

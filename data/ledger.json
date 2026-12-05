@@ -228,14 +228,14 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-04T14:43:13+00:00"
+    "scored_at": "2026-12-05T03:21:15+00:00"
    }
   },
   "Practice 3": {
    "kind": "Practice 3",
    "start_utc": "2026-12-05T10:30:00+00:00",
    "session_key": 11431,
-   "published_at": "2026-12-04T14:43:13+00:00",
+   "published_at": "2026-12-05T03:21:15+00:00",
    "frozen": false,
    "projection": {
     "fastest": {
@@ -297,28 +297,28 @@
    "kind": "Qualifying",
    "start_utc": "2026-12-05T14:00:00+00:00",
    "session_key": 11432,
-   "published_at": "2026-12-04T14:43:13+00:00",
+   "published_at": "2026-12-05T03:21:15+00:00",
    "frozen": false,
    "projection": {
     "fastest": {
      "ANT": 0.1016,
-     "VER": 0.3673,
+     "VER": 0.367,
      "LEC": 0.0358,
      "RUS": 0.2046,
      "HAM": 0.0328,
      "NOR": 0.1498,
      "PIA": 0.0227,
-     "HAD": 0.0679,
+     "HAD": 0.0678,
      "GAS": 0.007,
      "LAW": 0.0032,
      "COL": 0.0007,
-     "HUL": 0.0037,
+     "LIN": 0.0026,
      "BOR": 0.0002,
-     "LIN": 0.0016,
+     "HUL": 0.003,
      "BEA": 0.0004,
      "SAI": 0.0004,
-     "CAM": 0.0,
-     "ALB": 0.0001,
+     "ALB": 0.0,
+     "CAM": 0.0001,
      "ALO": 0.0,
      "STR": 0.0,
      "PER": 0.0,
@@ -359,89 +359,90 @@
    "kind": "Race",
    "start_utc": "2026-12-06T13:00:00+00:00",
    "session_key": 11436,
-   "published_at": "2026-12-04T14:43:13+00:00",
+   "published_at": "2026-12-05T03:21:15+00:00",
    "frozen": false,
    "projection": {
     "win": {
-     "ANT": 0.1648,
-     "VER": 0.3818,
-     "LEC": 0.0784,
-     "RUS": 0.1009,
-     "HAM": 0.0726,
-     "NOR": 0.1058,
-     "PIA": 0.0323,
-     "HAD": 0.054,
-     "GAS": 0.0051,
-     "LAW": 0.0005,
-     "COL": 0.0012,
-     "HUL": 0.001,
-     "BOR": 0.0005,
-     "LIN": 0.0005,
-     "BEA": 0.0002,
-     "SAI": 0.0002,
-     "CAM": 0.0,
+     "ANT": 0.167,
+     "VER": 0.3644,
+     "LEC": 0.0756,
+     "RUS": 0.106,
+     "HAM": 0.0683,
+     "NOR": 0.1308,
+     "PIA": 0.0348,
+     "HAD": 0.0448,
+     "GAS": 0.0052,
+     "LAW": 0.0008,
+     "COL": 0.001,
+     "LIN": 0.0004,
+     "BOR": 0.0002,
+     "HUL": 0.0004,
+     "BEA": 0.0001,
+     "SAI": 0.0,
      "ALB": 0.0,
+     "CAM": 0.0,
      "ALO": 0.0,
      "STR": 0.0,
      "PER": 0.0,
      "BOT": 0.0
     },
     "mean_pos": {
-     "ANT": 4.86,
-     "VER": 4.7,
+     "ANT": 4.88,
+     "VER": 4.66,
      "LEC": 6.63,
-     "RUS": 6.22,
+     "RUS": 6.34,
      "HAM": 6.36,
-     "NOR": 6.22,
-     "PIA": 7.24,
-     "HAD": 6.38,
-     "GAS": 10.2,
-     "LAW": 11.93,
-     "COL": 12.16,
-     "HUL": 11.62,
-     "BOR": 12.39,
-     "LIN": 13.43,
-     "BEA": 14.53,
-     "SAI": 13.55,
-     "CAM": 14.44,
-     "ALB": 15.97,
-     "ALO": 17.82,
-     "STR": 19.15,
-     "PER": 18.06,
-     "BOT": 19.12
+     "NOR": 5.93,
+     "PIA": 7.17,
+     "HAD": 6.69,
+     "GAS": 10.03,
+     "LAW": 11.79,
+     "COL": 12.14,
+     "LIN": 13.33,
+     "BOR": 12.46,
+     "HUL": 11.69,
+     "BEA": 14.47,
+     "SAI": 13.66,
+     "ALB": 16.0,
+     "CAM": 14.77,
+     "ALO": 17.78,
+     "STR": 19.13,
+     "PER": 18.02,
+     "BOT": 19.07
     },
-    "time": 5346.919496733626,
-    "time_lo": 5266.586306463363,
-    "time_hi": 5544.147830801878,
+    "time": 5332.997341557104,
+    "time_lo": 5256.319344712619,
+    "time_hi": 5533.0311443577,
     "range_kind": "10th to 90th percentile",
-    "p_sc": 0.2966,
+    "p_sc": 0.29885,
     "sc_dist": {
-     "0": 0.7034,
-     "1": 0.2548,
-     "2": 0.038,
-     "3": 0.00365,
-     "4": 0.00015
+     "0": 0.70115,
+     "1": 0.25385,
+     "2": 0.0415,
+     "3": 0.0033,
+     "4": 0.0002
     },
-    "p_vsc": 0.51945,
-    "p_red": 0.10535,
+    "p_vsc": 0.49035,
+    "p_red": 0.09515,
     "classified": {
-     "mean": 18.5501,
+     "mean": 18.46365,
      "median": 19.0,
      "p10": 16.0,
-     "p90": 21.0,
+     "p90": 20.0,
      "need_laps": 52,
      "dist": {
+      "11": 0.00015,
       "12": 0.00035,
-      "13": 0.0019,
-      "14": 0.0069,
-      "15": 0.0259,
-      "16": 0.0701,
-      "17": 0.1353,
+      "13": 0.0024,
+      "14": 0.00885,
+      "15": 0.02875,
+      "16": 0.0755,
+      "17": 0.144,
       "18": 0.22215,
-      "19": 0.2498,
-      "20": 0.18685,
-      "21": 0.084,
-      "22": 0.01675
+      "19": 0.2487,
+      "20": 0.17515,
+      "21": 0.07955,
+      "22": 0.01445
      }
     }
    }
@@ -664,7 +665,7 @@
       "time": 89.242
      }
     ],
-    "scored_at": "2026-12-04T14:43:13+00:00"
+    "scored_at": "2026-12-05T03:21:15+00:00"
    }
   }
  },
@@ -698,6 +699,11 @@
    "after": "After FP2",
    "text": "Changed: when a driver had no full run in the latest session (Lindblad did 7 laps in FP2), his head-to-head now uses the latest session in which both team-mates had a full run, instead of the rate for drivers who sat out; small-sample head-to-head rates are pulled toward 50%. Tested and not applied: shrinking the season projections' gaps toward the field median (actual gaps ran about 9% tighter than projected over 2026). It made favorites less overconfident but gave the actual fastest driver slightly less probability on average, so it would have made the forecasts worse. The race animation now runs until every classified car has taken the flag.",
    "at": "2026-12-04T14:43:27+00:00"
+  },
+  {
+   "after": "After FP2",
+   "text": "Model rebuilt to read every 2026 session, not only Grands Prix and their qualifying: 6 sprints, 6 sprint qualifying sessions, long runs from 25 practice sessions and 6 test days. Weights set by predicting each Grand Prix from the weekends before it: sprint 0.5, practice long runs 0.2, test day 0.25 of a Grand Prix for race pace; sprint retirements 0.25; sprint qualifying 0.0 for qualifying pace (it did not improve the prediction). Tire wear now also uses this weekend's long runs. Win odds moved: VER 38% to 36%, NOR 11% to 13%, HAD 5% to 4%. Pole odds did not change. Projections frozen before FP1 and FP2 are untouched.",
+   "at": "2026-12-05T03:21:25+00:00"
   }
  ],
  "h2h": {
@@ -815,7 +821,7 @@
    }
   },
   "Practice 3": {
-   "published_at": "2026-12-04T14:43:13+00:00",
+   "published_at": "2026-12-05T03:21:16+00:00",
    "frozen": false,
    "base": "Practice 2",
    "pairs": [
@@ -921,7 +927,7 @@
    ]
   },
   "Qualifying": {
-   "published_at": "2026-12-04T14:43:13+00:00",
+   "published_at": "2026-12-05T03:21:16+00:00",
    "frozen": false,
    "base": "Practice 2",
    "pairs": [

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T05:22:44.947477+00:00",
+ "generated": "2026-12-05T03:17:43.514508+00:00",
  "season_races": [
   {
    "key": 11234,
@@ -185,12 +185,13 @@
    "code": "ANT",
    "team": "Mercedes",
    "colour": "#00D7B6",
-   "pace": -1.565642483725175,
+   "pace": -1.5571992329268658,
    "pace_races": 21,
+   "pace_sessions": 46,
    "lap_sigma": 0.4702382857464302,
    "quali": 0.2749326259797017,
-   "start": 0.3448275862068966,
-   "dnf": 0.048898833947514334
+   "start": 0.45714285714285713,
+   "dnf": 0.050609941615633966
   },
   {
    "number": 3,
@@ -198,12 +199,13 @@
    "code": "VER",
    "team": "Red Bull Racing",
    "colour": "#4781D7",
-   "pace": -1.3125126645926966,
+   "pace": -1.2852560084077322,
    "pace_races": 19,
+   "pace_sessions": 43,
    "lap_sigma": 0.40621057883260386,
    "quali": 0.4463604529958963,
-   "start": -0.4074074074074074,
-   "dnf": 0.10559482536095062
+   "start": 0.030303030303030304,
+   "dnf": 0.1067277214067769
   },
   {
    "number": 16,
@@ -211,12 +213,13 @@
    "code": "LEC",
    "team": "Ferrari",
    "colour": "#ED1131",
-   "pace": -1.2848172329043,
+   "pace": -1.2761658925725745,
    "pace_races": 20,
+   "pace_sessions": 43,
    "lap_sigma": 0.5036620169180493,
    "quali": 0.6333085159936266,
-   "start": -0.4482758620689655,
-   "dnf": 0.09294635060756075
+   "start": -0.4,
+   "dnf": 0.09188278502883154
   },
   {
    "number": 63,
@@ -224,12 +227,13 @@
    "code": "RUS",
    "team": "Mercedes",
    "colour": "#00D7B6",
-   "pace": -1.2435755021046242,
+   "pace": -1.265364804655237,
    "pace_races": 20,
+   "pace_sessions": 46,
    "lap_sigma": 0.5059559248143823,
    "quali": 0.26381839427989473,
-   "start": 0.6551724137931034,
-   "dnf": 0.10455123436313836
+   "start": 0.9714285714285714,
+   "dnf": 0.1153736062868909
   },
   {
    "number": 44,
@@ -237,12 +241,13 @@
    "code": "HAM",
    "team": "Ferrari",
    "colour": "#ED1131",
-   "pace": -1.2069104888474467,
+   "pace": -1.1827938164036063,
    "pace_races": 20,
-   "lap_sigma": 0.49078767816524715,
+   "pace_sessions": 39,
+   "lap_sigma": 0.48048806649693576,
    "quali": 0.6732286367530159,
-   "start": -0.6551724137931034,
-   "dnf": 0.0633524704521417
+   "start": -0.7714285714285715,
+   "dnf": 0.06258119476555471
   },
   {
    "number": 1,
@@ -250,12 +255,13 @@
    "code": "NOR",
    "team": "McLaren",
    "colour": "#F47600",
-   "pace": -1.1020583042587542,
+   "pace": -1.153106667446704,
    "pace_races": 20,
-   "lap_sigma": 0.5398308595249316,
+   "pace_sessions": 43,
+   "lap_sigma": 0.5193078823988869,
    "quali": 0.5105977722516595,
-   "start": 0.14285714285714285,
-   "dnf": 0.09626863787501456
+   "start": 0.08823529411764706,
+   "dnf": 0.09757142907794603
   },
   {
    "number": 81,
@@ -263,12 +269,13 @@
    "code": "PIA",
    "team": "McLaren",
    "colour": "#F47600",
-   "pace": -0.9659352949004607,
+   "pace": -0.9799255249784357,
    "pace_races": 19,
+   "pace_sessions": 45,
    "lap_sigma": 0.5099908242293203,
    "quali": 0.8064407125272312,
-   "start": 0.14814814814814814,
-   "dnf": 0.05711084148305419
+   "start": 0.09090909090909091,
+   "dnf": 0.06868618041946281
   },
   {
    "number": 6,
@@ -276,12 +283,13 @@
    "code": "HAD",
    "team": "Red Bull Racing",
    "colour": "#4781D7",
-   "pace": -0.9099018413986786,
+   "pace": -0.8552521020521011,
    "pace_races": 17,
+   "pace_sessions": 39,
    "lap_sigma": 0.631972661985299,
    "quali": 0.7247137329626928,
-   "start": 1.0384615384615385,
-   "dnf": 0.06167346373976028
+   "start": 1.096774193548387,
+   "dnf": 0.0740993431550956
   },
   {
    "number": 10,
@@ -289,12 +297,13 @@
    "code": "GAS",
    "team": "Alpine",
    "colour": "#00A1E8",
-   "pace": -0.06979021798515114,
+   "pace": -0.10649382833337906,
    "pace_races": 20,
+   "pace_sessions": 42,
    "lap_sigma": 0.526859004175361,
    "quali": 1.4607081019418784,
-   "start": -0.10344827586206896,
-   "dnf": 0.09675713246894031
+   "start": -0.34285714285714286,
+   "dnf": 0.09776079298548375
   },
   {
    "number": 30,
@@ -302,12 +311,13 @@
    "code": "LAW",
    "team": "Racing Bulls",
    "colour": "#6C98FF",
-   "pace": -0.02460216971909336,
+   "pace": -0.05666283037663415,
    "pace_races": 20,
+   "pace_sessions": 43,
    "lap_sigma": 0.4636174611373155,
    "quali": 1.252132601719159,
-   "start": -0.27586206896551724,
-   "dnf": 0.06737227677991232
+   "start": -0.4,
+   "dnf": 0.06695474562952718
   },
   {
    "number": 43,
@@ -315,38 +325,13 @@
    "code": "COL",
    "team": "Alpine",
    "colour": "#00A1E8",
-   "pace": 0.09477592693667634,
+   "pace": 0.06775032838528251,
    "pace_races": 21,
+   "pace_sessions": 46,
    "lap_sigma": 0.5923050641290716,
    "quali": 1.6972258139395755,
-   "start": -0.8275862068965517,
-   "dnf": 0.16720382508663192
-  },
-  {
-   "number": 27,
-   "name": "Nico HULKENBERG",
-   "code": "HUL",
-   "team": "Audi",
-   "colour": "#F50537",
-   "pace": 0.12571421428678223,
-   "pace_races": 19,
-   "lap_sigma": 0.5731627368560066,
-   "quali": 1.4826145076616508,
-   "start": 1.0,
-   "dnf": 0.08313388263331499
-  },
-  {
-   "number": 5,
-   "name": "Gabriel BORTOLETO",
-   "code": "BOR",
-   "team": "Audi",
-   "colour": "#F50537",
-   "pace": 0.14668921748582242,
-   "pace_races": 19,
-   "lap_sigma": 0.5434014385411288,
-   "quali": 1.7607730601791576,
-   "start": 0.7857142857142857,
-   "dnf": 0.07334456577611702
+   "start": -0.9142857142857143,
+   "dnf": 0.1771726310650119
   },
   {
    "number": 41,
@@ -354,12 +339,41 @@
    "code": "LIN",
    "team": "Racing Bulls",
    "colour": "#6C98FF",
-   "pace": 0.16712430967708364,
+   "pace": 0.12287579219567468,
    "pace_races": 20,
+   "pace_sessions": 43,
    "lap_sigma": 0.5054387739012447,
    "quali": 1.4477085503416802,
-   "start": -0.35714285714285715,
-   "dnf": 0.22292867114994672
+   "start": -0.18181818181818182,
+   "dnf": 0.22385523872920082
+  },
+  {
+   "number": 5,
+   "name": "Gabriel BORTOLETO",
+   "code": "BOR",
+   "team": "Audi",
+   "colour": "#F50537",
+   "pace": 0.12483381536349542,
+   "pace_races": 19,
+   "pace_sessions": 36,
+   "lap_sigma": 0.5434014385411288,
+   "quali": 1.7607730601791576,
+   "start": 0.8823529411764706,
+   "dnf": 0.08923901315858387
+  },
+  {
+   "number": 27,
+   "name": "Nico HULKENBERG",
+   "code": "HUL",
+   "team": "Audi",
+   "colour": "#F50537",
+   "pace": 0.12816031043858317,
+   "pace_races": 19,
+   "pace_sessions": 37,
+   "lap_sigma": 0.5731627368560066,
+   "quali": 1.4826145076616508,
+   "start": 1.3333333333333333,
+   "dnf": 0.08874935653923281
   },
   {
    "number": 87,
@@ -367,12 +381,13 @@
    "code": "BEA",
    "team": "Haas F1 Team",
    "colour": "#9C9FA2",
-   "pace": 0.46628949438571304,
+   "pace": 0.4735556738986743,
    "pace_races": 20,
-   "lap_sigma": 0.5524665541912893,
+   "pace_sessions": 45,
+   "lap_sigma": 0.5177564754156021,
    "quali": 1.891474866879798,
-   "start": -0.06896551724137931,
-   "dnf": 0.21677157214753903
+   "start": -0.45714285714285713,
+   "dnf": 0.21418268986272085
   },
   {
    "number": 55,
@@ -380,25 +395,13 @@
    "code": "SAI",
    "team": "Williams",
    "colour": "#1868DB",
-   "pace": 0.7498615032259279,
+   "pace": 0.7662800184360958,
    "pace_races": 21,
+   "pace_sessions": 45,
    "lap_sigma": 0.5566043961456864,
    "quali": 2.153294740656292,
-   "start": -1.2758620689655173,
-   "dnf": 0.1352268974628434
-  },
-  {
-   "number": 51,
-   "name": "Rafael CAMARA",
-   "code": "CAM",
-   "team": "Haas F1 Team",
-   "colour": "#9C9FA2",
-   "pace": 0.7628448159003254,
-   "pace_races": 2,
-   "lap_sigma": 0.7148841533294701,
-   "quali": 2.157526922747033,
-   "start": 0.6363636363636364,
-   "dnf": 0.10392301014395725
+   "start": -1.1428571428571428,
+   "dnf": 0.1356633375108578
   },
   {
    "number": 23,
@@ -406,12 +409,27 @@
    "code": "ALB",
    "team": "Williams",
    "colour": "#1868DB",
-   "pace": 0.85161552663185,
+   "pace": 0.8464083111659922,
    "pace_races": 19,
+   "pace_sessions": 43,
    "lap_sigma": 0.6176116934771255,
    "quali": 2.2012103336313666,
-   "start": -0.7777777777777778,
-   "dnf": 0.2580705288328459
+   "start": -0.9090909090909091,
+   "dnf": 0.267588636606329
+  },
+  {
+   "number": 51,
+   "name": "Rafael CAMARA",
+   "code": "CAM",
+   "team": "Haas F1 Team",
+   "colour": "#9C9FA2",
+   "pace": 0.8817825021794915,
+   "pace_races": 2,
+   "pace_sessions": 5,
+   "lap_sigma": 0.7148841533294701,
+   "quali": 2.157526922747033,
+   "start": 0.6363636363636364,
+   "dnf": 0.10308326807254066
   },
   {
    "number": 14,
@@ -419,12 +437,13 @@
    "code": "ALO",
    "team": "Aston Martin",
    "colour": "#229971",
-   "pace": 1.1108348750980517,
+   "pace": 1.1445098931601245,
    "pace_races": 20,
+   "pace_sessions": 32,
    "lap_sigma": 0.6666080281517518,
    "quali": 2.6037521302607205,
-   "start": -0.5517241379310345,
-   "dnf": 0.4586116704661764
+   "start": -0.5428571428571428,
+   "dnf": 0.4586075134436829
   },
   {
    "number": 18,
@@ -432,12 +451,13 @@
    "code": "STR",
    "team": "Aston Martin",
    "colour": "#229971",
-   "pace": 1.591587984299078,
+   "pace": 1.5648894838971654,
    "pace_races": 18,
+   "pace_sessions": 28,
    "lap_sigma": 0.6624580484992879,
    "quali": 2.9046563783259507,
-   "start": -0.3103448275862069,
-   "dnf": 0.5936266793101932
+   "start": -0.29411764705882354,
+   "dnf": 0.598534292558795
   },
   {
    "number": 11,
@@ -445,12 +465,13 @@
    "code": "PER",
    "team": "Cadillac",
    "colour": "#909090",
-   "pace": 1.6443845776126325,
+   "pace": 1.6296320754580265,
    "pace_races": 19,
+   "pace_sessions": 38,
    "lap_sigma": 0.619853902369128,
    "quali": 3.0035314779123437,
-   "start": -1.0344827586206897,
-   "dnf": 0.2861801046226823
+   "start": -0.9714285714285714,
+   "dnf": 0.29716776396380606
   },
   {
    "number": 77,
@@ -458,54 +479,55 @@
    "code": "BOT",
    "team": "Cadillac",
    "colour": "#909090",
-   "pace": 2.19797778675873,
+   "pace": 2.1390811252784627,
    "pace_races": 19,
+   "pace_sessions": 42,
    "lap_sigma": 0.7286344621251477,
    "quali": 3.101288154772235,
-   "start": -0.14285714285714285,
-   "dnf": 0.4135791982592534
+   "start": -0.17647058823529413,
+   "dnf": 0.4266097235981317
   }
  ],
  "form": {
-  "team_sd": 0.3417192530544039,
-  "driver_sd": 0.28473917157973017
+  "team_sd": 0.34629484877015926,
+  "driver_sd": 0.2859319282234375
  },
  "quali_form": {
   "team_sd": 0.3433558932097225,
   "driver_sd": 0.37161524641144367
  },
  "start": {
-  "delta_sd": 2.4518249063622695,
-  "delta_sd_raw": 3.0416679785473457,
+  "delta_sd": 2.403333866568976,
+  "delta_sd_raw": 2.9876300662237356,
   "delta_iqr_sd": 2.2238695329873983,
   "lap1_gap_by_pos": [
    0.0,
-   0.8919999599456787,
-   1.8075000047683716,
-   2.5759998559951782,
-   3.1920000314712524,
-   4.009999990463257,
-   4.715000033378601,
-   5.589500069618225,
-   6.322500109672546,
-   6.61050009727478,
-   7.36900007724762,
-   7.699000000953674,
-   8.439000010490417,
-   8.99399995803833,
-   9.292999863624573,
-   9.865500092506409,
-   10.337499976158142,
-   10.83299994468689,
-   11.581999778747559,
-   12.215999841690063,
-   13.204500079154968,
-   13.248999953269958
+   0.878000020980835,
+   1.7349998950958252,
+   2.453000068664551,
+   3.0910000801086426,
+   3.823000192642212,
+   4.379999876022339,
+   5.457000017166138,
+   6.022000074386597,
+   6.453000068664551,
+   7.129000186920166,
+   7.562000036239624,
+   8.407999992370605,
+   8.881999969482422,
+   9.281999826431274,
+   9.832000017166138,
+   10.348999977111816,
+   10.789999961853027,
+   11.542499899864197,
+   12.224999904632568,
+   12.984500050544739,
+   13.531000018119812
   ],
   "grid_to_finish_abs_change": 2.8248144286954546,
   "grid_to_finish_races": 21
  },
- "form_quali_corr": 0.44932859289331417,
+ "form_quali_corr": 0.4560671794768653,
  "pit_lane_time": 37.34899988174439,
  "overtake": {
   "yas25_rate": 1.0178571428571428,
@@ -606,6 +628,8 @@
   "lap1_leader_won": 10,
   "pole_won": 15,
   "front_row_won": 20,
+  "starts": 28,
+  "pole_led_lap1_starts": 19,
   "move": [
    {
     "lo": 1,
@@ -653,47 +677,45 @@
  },
  "tails": {
   "race": {
-   "p": 0.09443099273607748,
+   "p": 0.08958837772397095,
    "excess": [
     0.002,
-    0.002,
+    0.008,
+    0.01,
     0.014,
     0.021,
-    0.021,
-    0.027,
     0.031,
     0.033,
     0.036,
-    0.047,
-    0.072,
     0.112,
+    0.122,
     0.124,
     0.131,
     0.181,
+    0.189,
     0.214,
-    0.219,
-    0.237,
+    0.244,
+    0.286,
     0.308,
     0.308,
     0.34,
     0.362,
+    0.372,
     0.373,
+    0.391,
+    0.409,
     0.435,
-    0.444,
     0.448,
-    0.501,
+    0.47,
     0.525,
-    0.529,
-    0.549,
-    0.567,
     0.633,
     0.661,
     0.732,
-    0.942,
-    1.121,
-    1.426,
+    0.785,
+    0.963,
+    1.269,
     1.436,
-    1.652
+    1.495
    ],
    "n": 413
   },
@@ -743,7 +765,7 @@
   }
  },
  "reliability": {
-  "field_dnf_rate": 0.17106617596118687,
+  "field_dnf_rate": 0.17575467525904986,
   "lap1_share": 0.046511627906976744,
   "dnf_frac": [
    0.028,
@@ -841,7 +863,7 @@
    "races_with_red": 4,
    "dnfs": 86,
    "linked_to_dnf": {
-    "SC": 13,
+    "SC": 15,
     "VSC": 11,
     "RED": 1
    },
@@ -849,7 +871,16 @@
     "SC": 3,
     "VSC": 15,
     "RED": 4
-   }
+   },
+   "sprints": {
+    "n": 6,
+    "sc_periods": 2,
+    "vsc_periods": 0,
+    "red_flags": 0,
+    "dnfs": 13,
+    "distance_in_races": 1.993691397154395
+   },
+   "races_equivalent": 23.993691397154397
   },
   "yas_history": [
    {
@@ -872,24 +903,24 @@
    }
   ],
   "yas_rate": {
-   "SC": 0.3636363636363636,
-   "VSC": 0.7575757575757577,
-   "RED": 0.11363636363636363
+   "SC": 0.3750985978367372,
+   "VSC": 0.7084757524308428,
+   "RED": 0.10419405495464924
   },
   "yas_scale": {
    "SC": 0.49999999999999994,
-   "VSC": 0.6410256410256411,
+   "VSC": 0.6538057140843231,
    "RED": 0.5
   },
   "p_given_dnf": {
-   "SC": 0.07558139534883719,
-   "VSC": 0.08199165175909363,
-   "RED": 0.005813953488372093
+   "SC": 0.07575757575757575,
+   "VSC": 0.07264507934270256,
+   "RED": 0.005050505050505051
   },
   "independent_rate": {
-   "SC": 0.06818181818181816,
-   "VSC": 0.4370629370629371,
-   "RED": 0.09090909090909091
+   "SC": 0.06251643297278953,
+   "VSC": 0.40873601101779394,
+   "RED": 0.08335524396371939
   },
   "sc_laps": [
    1,
@@ -902,6 +933,8 @@
    4,
    4,
    4,
+   4,
+   5,
    5,
    6,
    6,
@@ -937,69 +970,69 @@
    3,
    3
   ],
-  "sc_lap_ratio": 1.5096277447646411,
+  "sc_lap_ratio": 1.5049891206962756,
   "vsc_lap_ratio": 1.2872619500452425
  },
  "pit": {
   "teams": {
    "Alpine": {
     "median": 2.9,
-    "slow_rate": 0.0952209845490478,
-    "n": 59
+    "slow_rate": 0.0941662838768948,
+    "n": 60
    },
    "McLaren": {
-    "median": 2.9,
-    "slow_rate": 0.24695335481159827,
-    "n": 49
+    "median": 2.8499999999999996,
+    "slow_rate": 0.23920721100627274,
+    "n": 51
    },
    "Haas F1 Team": {
     "median": 3.3,
-    "slow_rate": 0.18365472910927458,
+    "slow_rate": 0.18399428367274026,
     "n": 53
    },
    "Williams": {
     "median": 2.8499999999999996,
-    "slow_rate": 0.18922399914135452,
-    "n": 67
+    "slow_rate": 0.20483506014052638,
+    "n": 71
    },
    "Racing Bulls": {
     "median": 2.7,
-    "slow_rate": 0.06720952843947497,
+    "slow_rate": 0.067524115755627,
     "n": 58
    },
    "Aston Martin": {
-    "median": 2.8,
-    "slow_rate": 0.18875442739079104,
-    "n": 46
+    "median": 2.8499999999999996,
+    "slow_rate": 0.17951931985394298,
+    "n": 49
    },
    "Mercedes": {
     "median": 2.6,
-    "slow_rate": 0.10770898252269341,
-    "n": 51
+    "slow_rate": 0.12050222018067676,
+    "n": 53
    },
    "Cadillac": {
     "median": 3.3,
-    "slow_rate": 0.29016012396694213,
-    "n": 54
+    "slow_rate": 0.2860252287905021,
+    "n": 55
    },
    "Audi": {
     "median": 2.6,
-    "slow_rate": 0.1042896497441952,
+    "slow_rate": 0.10462920430766089,
     "n": 53
    },
    "Ferrari": {
     "median": 2.6,
-    "slow_rate": 0.11426997245179064,
-    "n": 65
+    "slow_rate": 0.11157973858938489,
+    "n": 67
    },
    "Red Bull Racing": {
-    "median": 2.6500000000000004,
-    "slow_rate": 0.15950413223140497,
-    "n": 50
+    "median": 2.6,
+    "slow_rate": 0.17083290115133284,
+    "n": 52
    }
   },
   "field_median": 3.0,
-  "normal_sd": 0.6266546417163296,
+  "normal_sd": 0.6330768635499128,
   "slow_extra": [
    2.1,
    2.1,
@@ -1013,6 +1046,8 @@
    2.3,
    2.4,
    2.4,
+   2.4,
+   2.5,
    2.5,
    2.5,
    2.5,
@@ -1052,6 +1087,7 @@
    5.0,
    5.3,
    5.4,
+   5.4,
    5.5,
    5.5,
    5.6,
@@ -1087,6 +1123,7 @@
    10.4,
    10.5,
    10.6,
+   10.7,
    10.8,
    10.8,
    11.4,
@@ -1205,6 +1242,8 @@
     "season26_deg_pct": 0.04989287436889098,
     "season25_deg_pct": 0.048983653813691186,
     "factor": 1.018561713641412,
+    "prior_resid_sd": 0.04149521192263887,
+    "prior_circuits": 17,
     "offset_pct": 0.0,
     "yas25_offset_pct": 0.0
    },
@@ -1214,6 +1253,8 @@
     "season26_deg_pct": 0.045072957261956356,
     "season25_deg_pct": 0.03489480950335086,
     "factor": 1.2916808517790623,
+    "prior_resid_sd": 0.024164903885329093,
+    "prior_circuits": 12,
     "offset_pct": 0.4596921937182318,
     "yas25_offset_pct": 0.5109845374018335
    }
@@ -1705,16 +1746,349 @@
   }
  ],
  "team_pace": {
-  "McLaren": -1.0377485252345375,
-  "Red Bull Racing": -1.0707221695866578,
-  "Audi": 0.12562054936519063,
-  "Alpine": 0.0075337743954517426,
-  "Cadillac": 1.924538774865315,
-  "Mercedes": -1.4068973185669473,
-  "Aston Martin": 1.3718020509845144,
-  "Ferrari": -1.2432942350061584,
-  "Williams": 0.7682211432323744,
-  "Racing Bulls": 0.1338510098248494,
-  "Haas F1 Team": 0.5672628514009611
+  "McLaren": -1.0554883135193003,
+  "Red Bull Racing": -1.008248450774735,
+  "Audi": 0.11683962340916314,
+  "Alpine": -0.017538505435775485,
+  "Cadillac": 1.8944043998457796,
+  "Mercedes": -1.4126147580339632,
+  "Aston Martin": 1.3508589421236439,
+  "Ferrari": -1.2324004722109407,
+  "Williams": 0.7663209513562297,
+  "Racing Bulls": 0.10048360851966953,
+  "Haas F1 Team": 0.5831905796888561
+ },
+ "sources": {
+  "weights": {
+   "sprint": 0.5,
+   "long_run": 0.2,
+   "testing": 0.25,
+   "sprint_quali": 0.0,
+   "sprint_dnf": 0.25
+  },
+  "grands_prix": 22,
+  "sprints": 6,
+  "sprint_qualifying": 6,
+  "practice_long_run_sessions": 25,
+  "test_days": 6,
+  "pace_observations": {
+   "race": 435,
+   "sprint": 107,
+   "long_run": 287,
+   "testing": 89
+  },
+  "quali_observations": {
+   "qualifying": 478,
+   "sprint_qualifying": 0
+  },
+  "sessions_run": {
+   "practice": 56,
+   "test_days": 6,
+   "qualifying": 22,
+   "sprint_qualifying": 6,
+   "sprints": 6,
+   "grands_prix": 22
+  },
+  "sprint_starts": 6,
+  "sprint_distance_in_races": 1.993691397154395,
+  "long_run_laps": 5854,
+  "sessions": [
+   {
+    "key": 11465,
+    "circuit": "Sakhir",
+    "date": "2026-02-11",
+    "kind": "Day 1",
+    "source": "testing",
+    "weight": 0.011
+   },
+   {
+    "key": 11466,
+    "circuit": "Sakhir",
+    "date": "2026-02-12",
+    "kind": "Day 2",
+    "source": "testing",
+    "weight": 0.011
+   },
+   {
+    "key": 11467,
+    "circuit": "Sakhir",
+    "date": "2026-02-13",
+    "kind": "Day 3",
+    "source": "testing",
+    "weight": 0.011
+   },
+   {
+    "key": 11470,
+    "circuit": "Sakhir",
+    "date": "2026-02-18",
+    "kind": "Day 1",
+    "source": "testing",
+    "weight": 0.011
+   },
+   {
+    "key": 11469,
+    "circuit": "Sakhir",
+    "date": "2026-02-19",
+    "kind": "Day 2",
+    "source": "testing",
+    "weight": 0.011
+   },
+   {
+    "key": 11468,
+    "circuit": "Sakhir",
+    "date": "2026-02-20",
+    "kind": "Day 3",
+    "source": "testing",
+    "weight": 0.011
+   },
+   {
+    "key": 11235,
+    "circuit": "Shanghai",
+    "date": "2026-03-13",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0117
+   },
+   {
+    "key": 11240,
+    "circuit": "Shanghai",
+    "date": "2026-03-14",
+    "kind": "Sprint",
+    "source": "sprint",
+    "weight": 0.0302
+   },
+   {
+    "key": 11247,
+    "circuit": "Suzuka",
+    "date": "2026-03-27",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.0134
+   },
+   {
+    "key": 11270,
+    "circuit": "Miami",
+    "date": "2026-05-01",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0154
+   },
+   {
+    "key": 11275,
+    "circuit": "Miami",
+    "date": "2026-05-02",
+    "kind": "Sprint",
+    "source": "sprint",
+    "weight": 0.0398
+   },
+   {
+    "key": 11281,
+    "circuit": "Montreal",
+    "date": "2026-05-22",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0177
+   },
+   {
+    "key": 11286,
+    "circuit": "Montreal",
+    "date": "2026-05-23",
+    "kind": "Sprint",
+    "source": "sprint",
+    "weight": 0.0458
+   },
+   {
+    "key": 11292,
+    "circuit": "Monte Carlo",
+    "date": "2026-06-05",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0203
+   },
+   {
+    "key": 11300,
+    "circuit": "Catalunya",
+    "date": "2026-06-12",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0233
+   },
+   {
+    "key": 11301,
+    "circuit": "Catalunya",
+    "date": "2026-06-12",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.0233
+   },
+   {
+    "key": 11309,
+    "circuit": "Spielberg",
+    "date": "2026-06-26",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.0268
+   },
+   {
+    "key": 11316,
+    "circuit": "Silverstone",
+    "date": "2026-07-03",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0308
+   },
+   {
+    "key": 11321,
+    "circuit": "Silverstone",
+    "date": "2026-07-04",
+    "kind": "Sprint",
+    "source": "sprint",
+    "weight": 0.0797
+   },
+   {
+    "key": 11329,
+    "circuit": "Spa-Francorchamps",
+    "date": "2026-07-18",
+    "kind": "Practice 3",
+    "source": "long_run",
+    "weight": 0.0354
+   },
+   {
+    "key": 11335,
+    "circuit": "Hungaroring",
+    "date": "2026-07-24",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0406
+   },
+   {
+    "key": 11336,
+    "circuit": "Hungaroring",
+    "date": "2026-07-24",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.0406
+   },
+   {
+    "key": 11343,
+    "circuit": "Zandvoort",
+    "date": "2026-08-21",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0467
+   },
+   {
+    "key": 11348,
+    "circuit": "Zandvoort",
+    "date": "2026-08-22",
+    "kind": "Sprint",
+    "source": "sprint",
+    "weight": 0.1207
+   },
+   {
+    "key": 11354,
+    "circuit": "Monza",
+    "date": "2026-09-04",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0536
+   },
+   {
+    "key": 11355,
+    "circuit": "Monza",
+    "date": "2026-09-04",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.0536
+   },
+   {
+    "key": 11363,
+    "circuit": "Madring",
+    "date": "2026-09-11",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.0616
+   },
+   {
+    "key": 11371,
+    "circuit": "Baku",
+    "date": "2026-09-24",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.0707
+   },
+   {
+    "key": 11727,
+    "circuit": "Kuala Lumpur",
+    "date": "2026-10-02",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.0812
+   },
+   {
+    "key": 11728,
+    "circuit": "Kuala Lumpur",
+    "date": "2026-10-02",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.0812
+   },
+   {
+    "key": 11383,
+    "circuit": "Singapore",
+    "date": "2026-10-10",
+    "kind": "Sprint",
+    "source": "sprint",
+    "weight": 0.2415
+   },
+   {
+    "key": 11389,
+    "circuit": "Austin",
+    "date": "2026-10-23",
+    "kind": "Practice 1",
+    "source": "long_run",
+    "weight": 0.1072
+   },
+   {
+    "key": 11390,
+    "circuit": "Austin",
+    "date": "2026-10-23",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.1072
+   },
+   {
+    "key": 11398,
+    "circuit": "Mexico City",
+    "date": "2026-10-30",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.1231
+   },
+   {
+    "key": 11406,
+    "circuit": "Interlagos",
+    "date": "2026-11-06",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.1414
+   },
+   {
+    "key": 11415,
+    "circuit": "Las Vegas",
+    "date": "2026-11-21",
+    "kind": "Practice 3",
+    "source": "long_run",
+    "weight": 0.1625
+   },
+   {
+    "key": 11422,
+    "circuit": "Lusail",
+    "date": "2026-11-27",
+    "kind": "Practice 2",
+    "source": "long_run",
+    "weight": 0.1866
+   }
+  ]
  }
 }

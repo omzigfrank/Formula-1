@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from . import data, openf1 as o, track
+from . import data, openf1 as o, season, track
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "model.json")
@@ -30,6 +30,12 @@ def _wmedian(x, w):
     i = np.argsort(x)
     c = np.cumsum(w[i]) / w.sum()
     return float(x[i][np.searchsorted(c, 0.5)])
+
+
+def _mad_sd(x):
+    """Spread as 1.4826 x the median absolute deviation: per-race tire fits have wild outliers."""
+    x = np.asarray(x, float)
+    return float(1.4826 * np.median(np.abs(x - np.median(x))))
 
 
 def completed_races(year, name="Race"):
@@ -62,8 +68,12 @@ def build(log=print):
     races = completed_races(2026)
     R = len(races)
     log(f"2026 Grands Prix with lap data: {R}")
-    w_pace = [0.5 ** ((R - 1 - i) / HALF_LIFE_PACE) for i in range(R)]
-    w_rel = [0.5 ** ((R - 1 - i) / HALF_LIFE_REL) for i in range(R)]
+    K = season.weights()
+
+    def recency(when, half_life):
+        return 0.5 ** ((R - 1 - when) / half_life)
+    w_pace = [recency(i, HALF_LIFE_PACE) for i in range(R)]
+    w_rel = [recency(i, HALF_LIFE_REL) for i in range(R)]
 
     # ---- entry list: drivers of the most recent race ---------------------------------------
     last = races[-1]["session"]
@@ -73,6 +83,33 @@ def build(log=print):
     team_in_race = []
     for r in races:
         team_in_race.append({d["driver_number"]: d["team_name"] for d in o.get("drivers", f"session_key={r['session']['session_key']}")})
+
+    # ---- every other 2026 session ---------------------------------------------------------------
+    # Events 0..R-1 are the Grands Prix. Sprints (with their sprint qualifying), practice long runs and test
+    # days follow as extra events: ev_when is their place on the season timeline in Grand Prix units,
+    # ev_src where they come from. Each source's weight relative to a Grand Prix comes from validate.py.
+    idx_of = {r["session"]["meeting_key"]: i for i, r in enumerate(races)}
+    ev_when, ev_src, ev_team = list(range(R)), ["race"] * R, list(team_in_race)
+    sprints = completed_races(2026, "Sprint")
+    for sp in sprints:
+        s = sp["session"]
+        sp["ev"], sp["gp"] = len(ev_when), idx_of.get(s["meeting_key"])
+        ev_when.append((sp["gp"] if sp["gp"] is not None else R) - 0.25); ev_src.append("sprint")
+        ev_team.append({d["driver_number"]: d["team_name"] for d in o.get("drivers", f"session_key={s['session_key']}")})
+        sp["sq"] = quali_for(s["meeting_key"], s26, "Sprint Qualifying")
+        sp["grid"] = season.grid_of(sp["sq"]["session_key"]) if sp["sq"] else {}
+    long_runs = season.practice_long_runs(exclude_circuit=YAS)
+    for lr in long_runs:
+        gp = idx_of.get(lr["session"]["meeting_key"])
+        lr["ev"] = len(ev_when)
+        ev_when.append(-1.5 if lr["testing"] else (gp if gp is not None else R) - 0.5)
+        ev_src.append("testing" if lr["testing"] else "long_run"); ev_team.append(lr["teams"])
+    k_race = {"race": 1.0, "sprint": K["sprint"], "long_run": K["long_run"], "testing": K["testing"]}
+    k_quali = {"race": 1.0, "sprint": K["sprint_quali"], "long_run": 0.0, "testing": 0.0}
+    w_ev = [recency(t, HALF_LIFE_PACE) * k_race[s] for t, s in zip(ev_when, ev_src)]
+    w_q_ev = [recency(t, HALF_LIFE_PACE) * k_quali[s] for t, s in zip(ev_when, ev_src)]
+    log(f"2026 sprints: {len(sprints)}, practice sessions with long runs: {sum(not x['testing'] for x in long_runs)}, "
+        f"test days with long runs: {sum(x['testing'] for x in long_runs)}; weights {K}")
 
     # ---- race pace ---------------------------------------------------------------------------
     pace_obs = defaultdict(list)       # driver -> [(race idx, delta%)]
@@ -101,6 +138,34 @@ def build(log=print):
             if c != f["base"] and f["base"] == "MEDIUM":
                 off_pct[c].append((i, v / ref * 100))
 
+    extra_obs = dict(sprint=0, long_run=0, testing=0)
+    def level_so_far(teams):
+        """Pace of the given drivers from the Grands Prix and sprints alone (used to level the long runs)."""
+        ob = {d: [(v, w_ev[e]) for e, v in o_] for d, o_ in pace_obs.items()}
+        tb = {t: [(v, w_ev[e]) for e, v in o_] for t, o_ in team_obs.items()}
+        return season.estimate(ob, tb, teams, 0.8)
+
+    for ev_list, get in ((sprints, lambda x: season.sprint_delta(x["laps"]) if x["wet"] < 0.10 else {}),
+                         (long_runs, lambda x: x["aligned"])):
+        if ev_list is long_runs:
+            for x in long_runs:   # levelled against races and sprints only, before any long run is added
+                x["aligned"] = season.align(x["fit"]["delta"], level_so_far(x["teams"]))
+        for x in ev_list:
+            e = x["ev"]
+            if w_ev[e] <= 0:
+                continue
+            per_team = defaultdict(list)
+            for d, delta in get(x).items():
+                pace_obs[d].append((e, float(delta)))
+                per_team[ev_team[e].get(d)].append(float(delta))
+                extra_obs[ev_src[e]] += 1
+            if ev_src[e] == "sprint" and x["fit"] and x["ref_raw"]:   # lap-to-lap consistency over the sprint
+                for d, sg in x["fit"]["driver_sigma"].items():
+                    if sg == sg:
+                        lap_sigma[d].append((e, sg / x["ref_raw"] * 100))
+            for t, v in per_team.items():
+                team_obs[t].append((e, float(np.mean(v))))
+
     tails = {}   # bad-day outliers that the clipping below removes from the pace estimates; re-used by the simulator
 
     def robust_mean(obs, weights, clip=0.8, tail=None):
@@ -109,19 +174,20 @@ def build(log=print):
         med = _wmedian(x, w)
         if tail:
             t = tails.setdefault(tail, dict(n=0, excess=[]))
-            t["n"] += len(x)
-            t["excess"] += [float(v - med - clip) for v in x if v > med + clip]
+            core = [v for i, v in zip(idx, x) if i < R]   # bad days are counted on Grands Prix and their qualifying only
+            t["n"] += len(core)
+            t["excess"] += [float(v - med - clip) for v in core if v > med + clip]
         x = np.clip(x, med - clip, med + clip)
         return _wmean(x, w), float(w.sum()), x, idx
 
-    team_pace = {t: robust_mean(v, w_pace)[0] for t, v in team_obs.items() if t}
+    team_pace = {t: robust_mean(v, w_ev)[0] for t, v in team_obs.items() if t}
     drivers = {}
     resid = defaultdict(dict)  # race idx -> driver -> residual
     for n, d in entry.items():
         obs = pace_obs.get(n, [])
         tp = team_pace.get(team_of[n], 0.0)
         if obs:
-            mu, wsum, x, idx = robust_mean(obs, w_pace, tail="race")
+            mu, wsum, x, idx = robust_mean(obs, w_ev, tail="race")
             # teammate-relative shrinkage for drivers with little data
             k = 1.5
             mu_s = (mu * wsum + tp * k) / (wsum + k)
@@ -131,11 +197,14 @@ def build(log=print):
             mu_s, wsum = tp, 0.0
         ls = lap_sigma.get(n, [])
         drivers[n] = dict(number=n, name=d["full_name"], code=d["name_acronym"], team=d["team_name"],
-                          colour="#" + (d["team_colour"] or "888888"), pace=mu_s, pace_races=len(obs),
-                          lap_sigma=_wmedian([v for _, v in ls], [w_pace[i] for i, _ in ls]) if ls else None)
+                          colour="#" + (d["team_colour"] or "888888"), pace=mu_s, pace_races=sum(1 for i, _ in obs if i < R),
+                          pace_sessions=len(obs),
+                          lap_sigma=_wmedian([v for _, v in ls], [w_ev[i] if i >= R else w_pace[i] for i, _ in ls]) if ls else None)
     # weekend-to-weekend variation split into team (car) and driver components
     s_list, d_list = [], []
     for i, rr in resid.items():
+        if i >= R:
+            continue   # weekend-to-weekend variation is measured on Grands Prix
         by_team = defaultdict(list)
         for n, v in rr.items():
             by_team[team_in_race[i].get(n)].append(v)
@@ -149,7 +218,7 @@ def build(log=print):
     for i, rr in resid.items():
         by_team = defaultdict(list)
         for n, v in rr.items():
-            by_team[team_in_race[i].get(n)].append(v)
+            by_team[ev_team[i].get(n)].append(v)
         for t, v in by_team.items():
             race_team_resid[(i, t)] = float(np.mean(v))
     med_sigma = float(np.median([d["lap_sigma"] for d in drivers.values() if d["lap_sigma"]]))
@@ -179,24 +248,31 @@ def build(log=print):
             t, g = seg[-1]
             if t - g > 0:
                 q_obs[x["driver_number"]].append((i, g / (t - g) * 100))
+    sq_obs = 0
+    for sp in sprints:
+        if sp["sq"] and w_q_ev[sp["ev"]] > 0:
+            for n, g in season.quali_gaps(sp["sq"]["session_key"]).items():
+                q_obs[n].append((sp["ev"], float(g))); sq_obs += 1
     q_team = defaultdict(list)
     for n, obs in q_obs.items():
         for i, v in obs:
-            q_team[team_in_race[i].get(n)].append((i, v))
-    q_team_mu = {t: robust_mean(v, w_pace, clip=1.0)[0] for t, v in q_team.items() if t}
+            q_team[ev_team[i].get(n)].append((i, v))
+    q_team_mu = {t: robust_mean(v, w_q_ev, clip=1.0)[0] for t, v in q_team.items() if t}
     q_res_s, q_res_d = [], []
     q_resid = defaultdict(dict)
     for n, d in drivers.items():
         obs = q_obs.get(n, [])
         tq = q_team_mu.get(d["team"], 1.5)
         if obs:
-            mu, wsum, x, idx = robust_mean(obs, w_pace, clip=1.0, tail="quali")
+            mu, wsum, x, idx = robust_mean(obs, w_q_ev, clip=1.0, tail="quali")
             d["quali"] = (mu * wsum + tq * 1.5) / (wsum + 1.5)
             for i, xv in zip(idx, x):
                 q_resid[i][n] = xv - mu
         else:
             d["quali"] = tq
     for i, rr in q_resid.items():
+        if i >= R:
+            continue
         by_team = defaultdict(list)
         for n, v in rr.items():
             by_team[team_in_race[i].get(n)].append(v)
@@ -204,10 +280,10 @@ def build(log=print):
             if len(v) == 2:
                 q_res_s.append((v[0] + v[1]) / 2); q_res_d.append((v[0] - v[1]) / 2)
     pairs = []
-    for i, rr in q_resid.items():
+    for i, rr in q_resid.items():   # Grands Prix with their qualifying, and sprints with their sprint qualifying
         by_team = defaultdict(list)
         for n, v in rr.items():
-            by_team[team_in_race[i].get(n)].append(v)
+            by_team[ev_team[i].get(n)].append(v)
         for t, v in by_team.items():
             if (i, t) in race_team_resid:
                 pairs.append((race_team_resid[(i, t)], float(np.mean(v))))
@@ -236,6 +312,20 @@ def build(log=print):
                 start_delta[n].append(pos - g)
                 all_delta.append(pos - g)
             if r["wet"] < 0.10:
+                lap1_gaps[pos].append(t - lead_t)
+    sprint_starts = 0
+    for sp in sprints:
+        l2 = sp["laps"][sp["laps"]["lap_number"] == 2].dropna(subset=["t0"]).sort_values("t0")
+        if len(l2) < 10 or not sp["grid"] or any(e["kind"] in ("SC", "RED") and (e.get("lap0") or 99) <= 1 for e in sp["neut"]):
+            continue
+        sprint_starts += 1
+        lead_t = l2["t0"].iloc[0]
+        for pos, (n, t) in enumerate(zip(l2["driver_number"], l2["t0"]), 1):
+            g = sp["grid"].get(n)
+            if g:
+                start_delta[n].append(pos - g)
+                all_delta.append(pos - g)
+            if sp["wet"] < 0.10:
                 lap1_gaps[pos].append(t - lead_t)
     for n, d in drivers.items():
         v = start_delta.get(n, [])
@@ -276,6 +366,15 @@ def build(log=print):
         cp["lap1_leader_won"] += lead1 == win
         cp["pole_won"] += pole == win
         cp["front_row_won"] += grids[i].get(win, 99) <= 2
+    # how often the pole-sitter kept the lead on lap 1: Grand Prix starts plus sprint starts
+    cp["starts"], cp["pole_led_lap1_starts"] = cp["races"], cp["pole_led_lap1"]
+    for sp in sprints:
+        pole = next((n for n, g in sp["grid"].items() if g == 1), None)
+        l2 = sp["laps"][sp["laps"]["lap_number"] == 2].dropna(subset=["t0"]).sort_values("t0")
+        if pole is None or l2.empty:
+            continue
+        cp["starts"] += 1
+        cp["pole_led_lap1_starts"] += int(l2["driver_number"].iloc[0]) == pole
     cp = {k: int(v) for k, v in cp.items()}
     # grid-to-finish movement of classified cars by grid position (mean absolute places, with standard error)
     buckets = [(1, 1), (2, 2), (3, 4), (5, 8), (9, 14), (15, 22)]
@@ -310,6 +409,25 @@ def build(log=print):
                     done = x.get("number_of_laps") or 0
                     dnf_frac.append(done / total)
                     dnf_events.append((i, n, done + 1))
+    sprint_dnf, sprint_exposure, sprint_dnfs = {}, 0.0, 0
+    for sp in sprints:
+        e = sp["ev"]
+        wr = recency(ev_when[e], HALF_LIFE_REL) * K["sprint_dnf"]   # weight of a sprint in the retirement odds (validate.py)
+        total = max((x.get("number_of_laps") or 0) for x in sp["result"]) or 1
+        gp_total = (max((x.get("number_of_laps") or 0) for x in races[sp["gp"]]["result"]) if sp["gp"] is not None else 0) or total * 3
+        frac = sp["frac"] = total / gp_total     # a sprint is about a third of a Grand Prix distance
+        sprint_exposure += frac
+        sprint_dnf[e] = []
+        for x in sp["result"]:
+            n = x["driver_number"]
+            if x.get("dns"):
+                continue
+            tm = ev_team[e].get(n)
+            n_w[n] += wr * frac; tn[tm] += wr * frac; tot_n += wr * frac
+            if x.get("dnf") or x.get("dsq"):
+                dnf_w[n] += wr; tdnf[tm] += wr; tot_dnf += wr
+                if x.get("dnf"):
+                    sprint_dnf[e].append((x.get("number_of_laps") or 0) + 1); sprint_dnfs += 1
     p_field = tot_dnf / tot_n
     for n, d in drivers.items():
         t = d["team"]
@@ -350,7 +468,31 @@ def build(log=print):
                 d = laps[(laps["status"] == kind) & laps["lap_duration"].notna() & ~laps["pit_in"] & ~laps["pit_out"] & (laps["lap_number"] > 1)]
                 rr = (d["lap_duration"] / d["driver_number"].map(green)).dropna()
                 store.extend(rr.tolist())
-    total_dnf = len(dnf_events)
+    gp_counts = dict(SC=n_sc, VSC=n_vsc, RED=n_red)
+    sp_counts = dict(SC=0, VSC=0, RED=0)
+    for sp in sprints:
+        dn_laps, used = sprint_dnf.get(sp["ev"], []), set()
+        if sp["wet"] < 0.10:   # how slow a lap behind the safety car is, sprint laps included
+            laps = sp["laps"]
+            green = data.clean_laps(laps).groupby("driver_number")["lap_duration"].median()
+            for kind, store in (("SC", sc_ratio), ("VSC", vsc_ratio)):
+                d = laps[(laps["status"] == kind) & laps["lap_duration"].notna() & ~laps["pit_in"] & ~laps["pit_out"] & (laps["lap_number"] > 1)]
+                store.extend((d["lap_duration"] / d["driver_number"].map(green)).dropna().tolist())
+        for e in sp["neut"]:
+            l0 = e.get("lap0") or 1
+            l1 = e.get("lap1") or l0
+            sp_counts[e["kind"]] += 1
+            if e["kind"] == "SC":
+                sc_len.append(max(1, l1 - l0 + 1))
+            elif e["kind"] == "VSC":
+                vsc_len.append(max(1, l1 - l0 + 1))
+            hit = [k for k, lap in enumerate(dn_laps) if k not in used and -2 <= l0 - lap <= 1]
+            if hit:
+                used.add(hit[0]); linked[e["kind"]] += 1
+            else:
+                unlinked[e["kind"]] += 1
+    R_eff = R + sprint_exposure          # Grand Prix distances raced, sprints counted by their length
+    total_dnf = len(dnf_events) + sprint_dnfs
     # Yas Marina history from OpenF1 (2023 onwards)
     yas_hist = []
     for year in (2023, 2024, 2025):
@@ -364,16 +506,18 @@ def build(log=print):
         k = sum(h[kind] for h in yas_hist)
         post = (season_rate * n0 + k) / (n0 + len(yas_hist))
         return post / season_rate if season_rate > 0 else 1.0, post
-    rate = dict(SC=n_sc / R, VSC=n_vsc / R, RED=n_red / R)
+    rate = {k: (gp_counts[k] + sp_counts[k]) / R_eff for k in gp_counts}
     scale = {k: yas_scale(k, rate[k]) for k in rate}
     neut = dict(
         season=dict(races=R, sc_periods=n_sc, vsc_periods=n_vsc, red_flags=n_red, races_with_sc=int(races_sc),
-                    races_with_vsc=int(races_vsc), races_with_red=int(races_red), dnfs=total_dnf,
-                    linked_to_dnf=linked, not_linked=unlinked),
+                    races_with_vsc=int(races_vsc), races_with_red=int(races_red), dnfs=len(dnf_events),
+                    linked_to_dnf=linked, not_linked=unlinked,
+                    sprints=dict(n=len(sprints), sc_periods=sp_counts["SC"], vsc_periods=sp_counts["VSC"], red_flags=sp_counts["RED"],
+                                 dnfs=sprint_dnfs, distance_in_races=sprint_exposure), races_equivalent=R_eff),
         yas_history=yas_hist,
         yas_rate={k: scale[k][1] for k in rate}, yas_scale={k: scale[k][0] for k in rate},
         p_given_dnf={k: (linked[k] / total_dnf if total_dnf else 0.0) * scale[k][0] for k in rate},
-        independent_rate={k: unlinked[k] / R * scale[k][0] for k in rate},
+        independent_rate={k: unlinked[k] / R_eff * scale[k][0] for k in rate},
         sc_laps=sorted(sc_len), vsc_laps=sorted(vsc_len),
         sc_lap_ratio=float(np.percentile(sc_ratio, 75)) if sc_ratio else 1.5,
         vsc_lap_ratio=float(np.percentile(vsc_ratio, 75)) if vsc_ratio else 1.35,
@@ -387,6 +531,11 @@ def build(log=print):
             sd = p.get("stop_duration")
             if sd and 1.5 < sd <= 15 and (p.get("lap_number") or 0) > 2:
                 stop_by_team[team_in_race[i].get(p["driver_number"])].append(sd)
+    for sp in sprints:
+        for p in o.get("pit", f"session_key={sp['session']['session_key']}"):
+            sd = p.get("stop_duration")
+            if sd and 1.5 < sd <= 15 and (p.get("lap_number") or 0) > 2:
+                stop_by_team[ev_team[sp["ev"]].get(p["driver_number"])].append(sd)
     all_stops = np.array([s for v in stop_by_team.values() for s in v])
     field_slow = float(np.mean(all_stops > 5.0))
     pit_teams = {}
@@ -466,8 +615,11 @@ def build(log=print):
     for c in ("MEDIUM", "HARD"):
         m26, m25 = season_shift(deg_pairs[c])
         factor = float(np.clip(m26 / m25 if m25 > 0 else 1.0, 0.5, 2.0))
+        dp = np.array(deg_pairs[c])
         tyre[c] = dict(deg_pct=y_pct(y_fit["deg"][c]) * factor, yas25_deg_pct=y_pct(y_fit["deg"][c]),
-                       season26_deg_pct=m26, season25_deg_pct=m25, factor=factor)
+                       season26_deg_pct=m26, season25_deg_pct=m25, factor=factor,
+                       # how far "last year's wear at the circuit x the season-wide change" missed at circuits raced in both years
+                       prior_resid_sd=_mad_sd(dp[:, 0] - dp[:, 1] * factor), prior_circuits=int(len(dp)))
     o26, o25 = season_shift(off_pairs)
     tyre["MEDIUM"]["offset_pct"] = 0.0
     tyre["HARD"]["offset_pct"] = y_pct(y_fit["offset"]["HARD"]) + (o26 - o25)
@@ -515,6 +667,20 @@ def build(log=print):
         overtake=overtake, coupling_targets=cp,
         tails={k: dict(p=len(v["excess"]) / v["n"], excess=sorted(round(e, 3) for e in v["excess"]), n=v["n"]) for k, v in tails.items()}, reliability=reliability, neutralisation=neut, pit=pit_model, circuit=circuit, standings=standings,
         team_pace=team_pace,
+        sources=dict(
+            weights=K, grands_prix=R, sprints=len(sprints), sprint_qualifying=sum(1 for sp in sprints if sp["sq"]),
+            practice_long_run_sessions=sum(not x["testing"] for x in long_runs), test_days=sum(x["testing"] for x in long_runs),
+            pace_observations=dict(race=sum(1 for v in pace_obs.values() for i, _ in v if i < R), **extra_obs),
+            quali_observations=dict(qualifying=sum(1 for v in q_obs.values() for i, _ in v if i < R), sprint_qualifying=sq_obs),
+            sessions_run={k: sum(1 for x in s26 if x["session_name"] in names and x["date_end"] < NOW and not x.get("is_cancelled"))
+                          for k, names in (("practice", ("Practice 1", "Practice 2", "Practice 3")), ("test_days", ("Day 1", "Day 2", "Day 3")),
+                                           ("qualifying", ("Qualifying",)), ("sprint_qualifying", ("Sprint Qualifying",)),
+                                           ("sprints", ("Sprint",)), ("grands_prix", ("Race",)))},
+            sprint_starts=sprint_starts, sprint_distance_in_races=sprint_exposure,
+            long_run_laps=int(sum(x["fit"]["laps"] for x in long_runs)),
+            sessions=[dict(key=x["session"]["session_key"], circuit=x["session"]["circuit_short_name"], date=x["session"]["date_start"][:10],
+                           kind=x["session"]["session_name"], source=ev_src[x["ev"]], weight=round(w_ev[x["ev"]], 4))
+                      for x in sorted(sprints + long_runs, key=lambda x: x["session"]["date_start"])]),
     )
     with open(OUT, "w") as f:
         json.dump(model, f, indent=1)

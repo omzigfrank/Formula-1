@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 import numpy as np
 
-from . import openf1 as o
+from . import openf1 as o, season
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "weekend.json")
@@ -62,9 +62,11 @@ def _best_times(session):
     return times, gaps, best, top
 
 
-def _fit(obs, teams, n_sessions, entry, clip=1.2):
-    """obs: driver -> [(session idx, gap%)]. Returns per-driver mean gap and the team / driver noise."""
-    w = [0.5 ** ((n_sessions - 1 - i) / HALF_LIFE) for i in range(n_sessions)]
+def _fit(obs, teams, n_sessions, entry, clip=1.2, w=None):
+    """obs: driver -> [(session idx, gap%)]. Returns per-driver mean gap and the team / driver noise.
+    w: weight of each session index; by default recency over n_sessions."""
+    if w is None:
+        w = [0.5 ** ((n_sessions - 1 - i) / HALF_LIFE) for i in range(n_sessions)]
 
     def rmean(v):
         x = np.array([b for _, b in v]); ww = np.array([w[a] for a, _ in v])
@@ -226,6 +228,17 @@ def build(log=print):
             done.append(dict(s=s, times=times, gaps=gaps, best=best, teams=teams, top=top))
         n = len(done)
         teams = [x["teams"] for x in done]
+        # sprint qualifying: extra evidence for qualifying, at the weight the walk-forward test chose
+        extra = []
+        k_sq = season.weights()["sprint_quali"] if kind == "Qualifying" else 0.0
+        if k_sq > 0:
+            for s in s26:
+                if s["session_name"] == "Sprint Qualifying" and s["date_start"] < NOW:
+                    t_, g_, _, _ = _best_times(s)
+                    if len(t_) >= 15:
+                        extra.append(dict(gaps=g_, gp=sum(1 for x in done if x["s"]["date_start"] < s["date_start"]),
+                                          teams={d["driver_number"]: d["team_name"] for d in o.get("drivers", f"session_key={s['session_key']}")}))
+        teams = teams + [x["teams"] for x in extra]
 
         def observations(upto):
             obs = defaultdict(list)
@@ -233,10 +246,19 @@ def build(log=print):
                 for num, g in x["gaps"].items():
                     if g is not None and num in x["teams"]:
                         obs[num].append((i, g))
+            for e, x in enumerate(extra):
+                if x["gp"] < upto:   # earlier weekends only (the weekend being predicted is index upto)
+                    for num, g in x["gaps"].items():
+                        if g is not None and num in x["teams"]:
+                            obs[num].append((n + e, g))
             return obs
 
+        def weights(upto):
+            return ([0.5 ** ((upto - 1 - i) / HALF_LIFE) if i < upto else 0.0 for i in range(n)]
+                    + [k_sq * 0.5 ** ((upto - 1 - (x["gp"] - 0.5)) / HALF_LIFE) if x["gp"] < upto else 0.0 for x in extra])
+
         clip = 1.0 if kind == "Qualifying" else 1.2   # qualifying uses the same setting as the grid model
-        mu, tsd, dsd = _fit(observations(n), teams, n, entry, clip)
+        mu, tsd, dsd = _fit(observations(n), teams, n, entry, clip, weights(n))
         exclude = [num for num, c in code.items() if kind == "Practice 1" and c in FP1_SIT_OUT]
         odds = _odds(mu, tsd, dsd, entry, exclude)
         odds_all = _odds(mu, tsd, dsd, entry)
@@ -245,7 +267,7 @@ def build(log=print):
         fav_p_c, p_actual_c, fav_hit_c = 0.0, 0.0, 0
         for i in range(6, n):
             ent = {num: t for num, t in done[i]["teams"].items() if num in done[i]["gaps"] and done[i]["gaps"][num] is not None}
-            m2, t2, d2 = _fit(observations(i), teams[:i], i, ent, clip)
+            m2, t2, d2 = _fit(observations(i), teams, i, ent, clip, weights(i))
             od = _odds(m2, t2, d2, ent, draws=20000, seed=i)
             actual = done[i]["top"]
             fav = max(od, key=od.get)
@@ -311,6 +333,7 @@ def build(log=print):
         ranked = sorted(odds.items(), key=lambda kv: -kv[1])
         out["sessions"].append(dict(before=before, actual=actual, updated=bool(pu and kind != "Practice 1"),
             kind=kind, start_utc=target["date_start"] if target else None, start_local=local, sessions_2026=n,
+            sprint_qualifying=dict(sessions=len(extra), weight=k_sq) if kind == "Qualifying" else None,
             odds=[dict(code=code[num], team=entry[num], p=round(p, 4), gap=round(mu[num], 3)) for num, p in ranked],
             odds_full_entry=[dict(code=code[num], p=round(p, 4)) for num, p in sorted(odds_all.items(), key=lambda kv: -kv[1])][:8],
             excluded=[code[num] for num in exclude], team_sd=tsd, driver_sd=dsd,

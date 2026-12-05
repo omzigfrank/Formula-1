@@ -69,3 +69,30 @@ def fetch_practice(log=print):
     for s in season_sessions(2025):   # 2025 qualifying results, for the pole-time scaling
         if s["session_name"] == "Qualifying":
             o.get("session_result", f"session_key={s['session_key']}")
+
+
+# Every 2026 session at lap level: testing, practice, sprint qualifying, sprint, qualifying and race.
+ALL_2026 = {
+    "Practice": ("session_result", "drivers", "laps", "stints", "pit", "race_control", "weather"),
+    "Qualifying": ("session_result", "starting_grid", "drivers", "laps", "stints", "pit", "race_control", "weather"),
+    "Race": ("session_result", "starting_grid", "drivers", "laps", "stints", "pit", "race_control", "weather",
+             "position", "overtakes"),
+}
+
+
+def fetch_all_2026(log=print):
+    """Laps, stints, pit, race control, weather and results for every session run in 2026 (cached)."""
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc)
+    n = 0
+    for s in season_sessions(2026):
+        if s.get("is_cancelled") or datetime.fromisoformat(s["date_end"]) > now:
+            continue
+        for ep in ALL_2026[s["session_type"]]:
+            d = o.get(ep, f"session_key={s['session_key']}")
+            n += 1
+            log(f"{s['date_start'][:10]} {s['location']:<16} {s['session_name']:<17} {ep:<15} {len(d)}")
+            if o.LOCKED[0]:
+                log("OpenF1 is locked for a live session; stopping")
+                return n
+    return n

@@ -66,7 +66,8 @@ class Params:
         self.fixed_grid = grid  # list of driver indices in grid order, when the real grid is known
         self.strategies = self._strategy_table()
         ct = model.get("coupling_targets") or {}
-        keep = ct["pole_led_lap1"] / ct["races"] if ct.get("races") else 0.6
+        # share of starts the pole-sitter led after lap 1 (Grand Prix and sprint starts when the model has both)
+        keep = (ct.get("pole_led_lap1_starts", ct["pole_led_lap1"]) / ct.get("starts", ct["races"])) if ct.get("races") else 0.6
         self.start_front, self.start_back = self._calibrate_start_sd(model["start"]["delta_sd"], keep)
 
     # -- tyre / strategy ------------------------------------------------------------------------

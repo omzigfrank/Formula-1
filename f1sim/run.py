@@ -275,6 +275,19 @@ def real_grid(model):
     return order + [i for i in range(len(nums)) if i not in order], z
 
 
+def _validation():
+    """The walk-forward results behind the source weights, trimmed for the page."""
+    from . import season
+    if not os.path.exists(season.VALIDATION):
+        return None
+    with open(season.VALIDATION) as f:
+        v = json.load(f)
+    r, q = v["race"], v["quali"]
+    return dict(weights=v["weights"], method=v["method"], retirements=v.get("retirements"),
+                race=dict(grands_prix_only=r["grands_prix_only"], best=r["best"], p_better=r["p_better"], by_source=r["by_source"]),
+                quali=dict(qualifying_only=q["qualifying_only"], best=q["best"], p_better=q["p_better"], by_weight=q["by_weight"]))
+
+
 def main(n_sims=20000):
     with open(MODEL) as f:
         model = json.load(f)
@@ -382,7 +395,9 @@ def main(n_sims=20000):
         practice=dict(sessions=practice_update["sessions"], ref_lap_before=model["circuit"]["ref_lap_before_fp1"], ref_lap=model["circuit"]["ref_lap"],
                       ratio_before=model["circuit"]["car_ratio_before_fp1"], circuit=practice_update["circuit"],
                       offsets={k: v["offsets"] for k, v in practice_update["today"].items()}, links=practice_update["links"],
-                      shifts=practice_update["shifts"], short_run={k: v["short_run"] for k, v in practice_update["today"].items()}) if practice_update else None,
+                      shifts=practice_update["shifts"], short_run={k: v["short_run"] for k, v in practice_update["today"].items()},
+                      long_run=practice_update.get("long_run")) if practice_update else None,
+        sources=model.get("sources"), validation=_validation(),
         drivers=[dict(code=d["code"], name=d["name"], team=d["team"], colour=d["colour"], number=d["number"],
                       pace=round(d["pace"], 3), quali=round(d["quali"], 3), dnf=round(d["dnf"], 3)) for d in P.drivers],
         circuit=dict(name="Yas Marina Circuit", laps=P.laps, length_km=5.281, ref_lap=round(P.ref, 3),
