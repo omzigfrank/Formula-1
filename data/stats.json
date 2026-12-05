@@ -251,6 +251,138 @@
      }
     ]
    }
+  },
+  {
+   "kind": "Practice 3",
+   "lap": {
+    "err": -0.1903293940155919,
+    "sigma": 0.39431721297331035,
+    "z": -0.4826809171743524,
+    "coverage": 0.8,
+    "inside": true,
+    "lo": 84.58699155240846,
+    "hi": 85.59766723562272,
+    "proj": 85.0923293940156,
+    "actual": 84.902
+   },
+   "fastest": {
+    "winner": "NOR",
+    "p": 0.1563,
+    "log": 1.8559780415547062,
+    "uniform": 3.091042453358316,
+    "skill": 0.3995624228524435,
+    "rank": 3,
+    "n": 22
+   },
+   "order": {
+    "rho": 0.917560700169396,
+    "n": 22,
+    "ci": [
+     0.7993247253640698,
+     0.9673954882280879
+    ]
+   },
+   "gaps": {
+    "n": 22,
+    "slope": 0.9619649674767907,
+    "slope_ci": [
+     0.7713411348773888,
+     1.1525888000761928
+    ],
+    "rmse": 0.33676839897094646,
+    "mae_median": 0.218,
+    "excluded": [],
+    "errs": [
+     {
+      "code": "NOR",
+      "err": -0.246
+     },
+     {
+      "code": "RUS",
+      "err": 0.029
+     },
+     {
+      "code": "PIA",
+      "err": -0.349
+     },
+     {
+      "code": "VER",
+      "err": 0.267
+     },
+     {
+      "code": "ANT",
+      "err": 0.157
+     },
+     {
+      "code": "HAD",
+      "err": -0.024
+     },
+     {
+      "code": "HAM",
+      "err": -0.228
+     },
+     {
+      "code": "LEC",
+      "err": 0.076
+     },
+     {
+      "code": "LIN",
+      "err": -0.208
+     },
+     {
+      "code": "BOR",
+      "err": -0.395
+     },
+     {
+      "code": "LAW",
+      "err": -0.079
+     },
+     {
+      "code": "HUL",
+      "err": 0.018
+     },
+     {
+      "code": "COL",
+      "err": 0.409
+     },
+     {
+      "code": "BEA",
+      "err": 0.072
+     },
+     {
+      "code": "ALB",
+      "err": -0.066
+     },
+     {
+      "code": "SAI",
+      "err": 0.442
+     },
+     {
+      "code": "CAM",
+      "err": 0.482
+     },
+     {
+      "code": "GAS",
+      "err": 1.06
+     },
+     {
+      "code": "ALO",
+      "err": 0.191
+     },
+     {
+      "code": "STR",
+      "err": -0.303
+     },
+     {
+      "code": "BOT",
+      "err": -0.282
+     },
+     {
+      "code": "PER",
+      "err": 0.126
+     }
+    ]
+   }
   }
  ],
  "ref": {
@@ -492,27 +624,27 @@
   "note": "Head-to-head replay uses model-free rates measured on the whole 2026 season, so it is slightly optimistic."
  },
  "lap_pooled": {
-  "n": 2,
-  "mean_z": -0.6515175253724459,
-  "rms_z": 0.9931466008640518,
-  "inside": 1,
-  "expected_inside": 1.0,
+  "n": 3,
+  "mean_z": -0.5952386559730815,
+  "rms_z": 0.857449942060743,
+  "inside": 2,
+  "expected_inside": 1.8,
   "wilson": [
-   0.09452865480086614,
-   0.9054713451991339
+   0.2076549551264879,
+   0.9385096847238394
   ]
  },
  "h2h": {
-  "n": 7,
-  "hits": 3,
-  "expected": 4.119999999999999,
-  "sd": 1.2950374511959104,
-  "z": -0.8648398538325885,
-  "brier": 0.23926828571428568,
-  "bss": 0.042926857142857267,
+  "n": 18,
+  "hits": 9,
+  "expected": 11.652999999999999,
+  "sd": 1.99777701458396,
+  "z": -1.3279760356800832,
+  "brier": 0.2504381666666667,
+  "bss": -0.0017526666666667357,
   "wilson": [
-   0.15821692226262685,
-   0.7495457695909742
+   0.2903070395897999,
+   0.7096929604102
   ],
   "picks": [
    {
@@ -562,6 +694,83 @@
     "pick": "ANT",
     "other": "RUS",
     "p": 0.52,
+    "o": 0.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "ALO",
+    "other": "STR",
+    "p": 0.823,
+    "o": 1.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "VER",
+    "other": "HAD",
+    "p": 0.786,
+    "o": 1.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "SAI",
+    "other": "ALB",
+    "p": 0.747,
+    "o": 0.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "NOR",
+    "other": "PIA",
+    "p": 0.733,
+    "o": 1.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "LEC",
+    "other": "HAM",
+    "p": 0.679,
+    "o": 0.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "HUL",
+    "other": "BOR",
+    "p": 0.674,
+    "o": 0.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "GAS",
+    "other": "COL",
+    "p": 0.648,
+    "o": 0.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "RUS",
+    "other": "ANT",
+    "p": 0.633,
+    "o": 1.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "LIN",
+    "other": "LAW",
+    "p": 0.624,
+    "o": 1.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "BEA",
+    "other": "CAM",
+    "p": 0.594,
+    "o": 1.0
+   },
+   {
+    "kind": "Practice 3",
+    "pick": "PER",
+    "other": "BOT",
+    "p": 0.592,
     "o": 0.0
    }
   ]
