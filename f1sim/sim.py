@@ -18,7 +18,7 @@ class Params:
     """Static, pre-computed inputs shared by all simulated races."""
 
     def __init__(self, model, overtake_tau=1.0, grid=None, rho=None, race_noise=1.0, quali_z=None, incidents=(0.0, 10.0),
-                 pass_threshold=0.0):
+                 pass_threshold=0.0, quali_seg=None):
         c = model["circuit"]
         self.model = model
         self.laps = c["laps"]
@@ -47,6 +47,11 @@ class Params:
         self.rho = model.get("form_quali_corr", 0.5) if rho is None else rho
         self.race_noise = race_noise
         self.tails = model.get("tails", {})
+        # knockout qualifying (Q1/Q2/Q3) with fresh lap-to-lap noise in each segment; the weekend-form part of the
+        # driver spread is reduced so the total spread of a single segment stays as measured
+        self.qseg = quali_seg
+        if quali_seg:
+            self.q_seg_sd = quali_seg["segment_sd"]
         self.inc_p, self.inc_mean = incidents   # one-off time losses (spin, off, damage, penalty): chance per car, mean seconds
         self.quali_z = quali_z   # with a real grid: each driver's standardised qualifying over/under-performance
         self.start_gaps = model["start"]["lap1_gap_by_pos"]
@@ -177,6 +182,27 @@ class Params:
         return best[1], best[2]
 
 
+def simulate_qualifying(P, rng, seg):
+    """One qualifying session: weekend form as in the race's grid draw, then Q1 (all), Q2 (n - 6), Q3 (10), each with
+    its own lap-to-lap noise. Returns the grid (driver indices, pole first) and the cut-off gaps in % of a lap."""
+    n, nt = P.n, len(P.teams)
+    a, c = math.sqrt(P.rho), math.sqrt(1 - P.rho)
+    ts, ds = rng.normal(0, 1, nt), rng.normal(0, 1, n)
+    sd = seg["segment_sd"]
+    dsd = math.sqrt(max(P.qform["driver_sd"] ** 2 - sd ** 2, 0.0))
+    q = (P.quali + P.qform["team_sd"] * (a * ts + c * rng.normal(0, 1, nt))[P.team_idx] + dsd * (a * ds + c * rng.normal(0, 1, n)))
+    tq = P.tails.get("quali")
+    if tq and tq["excess"]:
+        bad = rng.random(n) < tq["p"]
+        q = q + bad * rng.choice(tq["excess"], n)
+    n2, n3 = n - 6, 10
+    g1 = q + rng.normal(0, sd, n); o1 = np.argsort(g1)
+    g2 = q[o1[:n2]] + rng.normal(0, sd, n2); o2 = o1[:n2][np.argsort(g2)]
+    g3 = q[o2[:n3]] + rng.normal(0, sd, n3); o3 = o2[:n3][np.argsort(g3)]
+    s1, s2, s3 = np.sort(g1), np.sort(g2), np.sort(g3)
+    return list(o3) + list(o2[n3:]) + list(o1[n2:]), (float(s1[n2 - 1] - s1[0]), float(s2[n3 - 1] - s2[0]), float(s3[1] - s3[0]))
+
+
 class Race:
     def __init__(self, P, rng, record=False):
         self.P, self.rng, self.record = P, rng, record
@@ -198,11 +224,27 @@ class Race:
             ts, ds = rng.normal(0, 1, nt), rng.normal(0, 1, n)   # weekend form shared by qualifying and race
             q = (P.quali + P.qform["team_sd"] * (a * ts + c * rng.normal(0, 1, nt))[P.team_idx]
                  + P.qform["driver_sd"] * (a * ds + c * rng.normal(0, 1, n)))
+            if P.qseg:
+                dsd = math.sqrt(max(P.qform["driver_sd"] ** 2 - P.q_seg_sd ** 2, 0.0))
+                q = (P.quali + P.qform["team_sd"] * (a * ts + c * rng.normal(0, 1, nt))[P.team_idx]
+                     + dsd * (a * ds + c * rng.normal(0, 1, n)))
             tq = P.tails.get("quali")
             if tq and tq["excess"]:   # bad qualifying (crash, traffic, no lap): starts out of position, race pace unaffected
                 bad = rng.random(n) < tq["p"]
                 q = q + bad * rng.choice(tq["excess"], n)
-            grid = list(np.argsort(q))
+            if P.qseg:
+                n2, n3 = n - 6, 10
+                g1 = q + rng.normal(0, P.q_seg_sd, n)
+                o1 = np.argsort(g1)
+                g2 = q[o1[:n2]] + rng.normal(0, P.q_seg_sd, n2)
+                o2 = o1[:n2][np.argsort(g2)]
+                g3 = q[o2[:n3]] + rng.normal(0, P.q_seg_sd, n3)
+                o3 = o2[:n3][np.argsort(g3)]
+                grid = list(o3) + list(o2[n3:]) + list(o1[n2:])
+                s1, s2, s3 = np.sort(g1), np.sort(g2), np.sort(g3)
+                self.q_cut = (float(s1[n2 - 1] - s1[0]), float(s2[n3 - 1] - s2[0]), float(s3[1] - s3[0]))   # % gaps: Q1 cut, Q2 cut, P2 to pole
+            else:
+                grid = list(np.argsort(q))
             pace = (P.pace + P.form["team_sd"] * (a * ts + c * P.race_noise * rng.normal(0, 1, nt))[P.team_idx]
                     + P.form["driver_sd"] * (a * ds + c * P.race_noise * rng.normal(0, 1, n)))
         tr = P.tails.get("race")
@@ -513,7 +555,7 @@ class Race:
         running = [i for i in range(n) if dnf_lap[i] is None]
         retired = [i for i in range(n) if dnf_lap[i] is not None]
         order = sorted(running, key=lambda i: (-laps_done[i], t_fin[i])) + sorted(retired, key=lambda i: (-laps_done[i], t_fin[i]))
-        res = dict(order=order, grid=grid, t_win=t_win, laps_done=laps_done, lap1_leader=getattr(self, "lap1_leader", None), dnf=[i for i in range(n) if dnf_lap[i] is not None],
+        res = dict(order=order, grid=grid, t_win=t_win, laps_done=laps_done, lap1_leader=getattr(self, "lap1_leader", None), q_cut=getattr(self, "q_cut", None), dnf=[i for i in range(n) if dnf_lap[i] is not None],
                    n_sc=sum(p["kind"] == "SC" for p in periods), n_vsc=sum(p["kind"] == "VSC" for p in periods),
                    n_red=sum(p["kind"] == "RED" for p in periods), stops=[len(p) for p in pits])
         if self.record:

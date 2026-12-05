@@ -228,7 +228,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-05T12:10:15+00:00"
+    "scored_at": "2026-12-05T12:32:43+00:00"
    }
   },
   "Practice 3": {
@@ -459,32 +459,32 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-05T12:10:16+00:00"
+    "scored_at": "2026-12-05T12:32:43+00:00"
    }
   },
   "Qualifying": {
    "kind": "Qualifying",
    "start_utc": "2026-12-05T14:00:00+00:00",
    "session_key": 11432,
-   "published_at": "2026-12-05T12:10:15+00:00",
+   "published_at": "2026-12-05T12:32:43+00:00",
    "frozen": false,
    "projection": {
     "fastest": {
-     "ANT": 0.0622,
-     "VER": 0.2208,
-     "LEC": 0.0288,
-     "RUS": 0.2242,
-     "HAM": 0.0403,
-     "NOR": 0.2421,
-     "PIA": 0.0381,
-     "HAD": 0.1268,
-     "GAS": 0.0037,
-     "LAW": 0.0038,
-     "COL": 0.0001,
-     "LIN": 0.006,
-     "BOR": 0.0004,
-     "HUL": 0.0024,
-     "BEA": 0.0001,
+     "ANT": 0.0588,
+     "VER": 0.2274,
+     "LEC": 0.0294,
+     "RUS": 0.2236,
+     "HAM": 0.0436,
+     "NOR": 0.241,
+     "PIA": 0.0392,
+     "HAD": 0.1211,
+     "GAS": 0.0034,
+     "LAW": 0.0036,
+     "COL": 0.0002,
+     "LIN": 0.005,
+     "BOR": 0.0008,
+     "HUL": 0.0028,
+     "BEA": 0.0002,
      "SAI": 0.0,
      "ALB": 0.0,
      "CAM": 0.0,
@@ -521,14 +521,110 @@
     "time": 83.92342142670994,
     "time_lo": 83.12800048390143,
     "time_hi": 84.71884236951844,
-    "range_kind": "80% interval"
+    "range_kind": "80% interval",
+    "q3": {
+     "ANT": 0.907,
+     "VER": 0.9596,
+     "LEC": 0.8208,
+     "RUS": 0.9602,
+     "HAM": 0.8583,
+     "NOR": 0.9612,
+     "PIA": 0.8711,
+     "HAD": 0.9444,
+     "GAS": 0.4854,
+     "LAW": 0.474,
+     "COL": 0.1587,
+     "LIN": 0.5544,
+     "BOR": 0.274,
+     "HUL": 0.4386,
+     "BEA": 0.1284,
+     "SAI": 0.0734,
+     "ALB": 0.0732,
+     "CAM": 0.046,
+     "ALO": 0.0078,
+     "STR": 0.0031,
+     "PER": 0.0002,
+     "BOT": 0.0004
+    },
+    "q1_out": {
+     "ANT": 0.0212,
+     "VER": 0.0172,
+     "LEC": 0.0254,
+     "RUS": 0.0182,
+     "HAM": 0.0246,
+     "NOR": 0.0182,
+     "PIA": 0.0199,
+     "HAD": 0.0181,
+     "GAS": 0.0698,
+     "LAW": 0.0739,
+     "COL": 0.2424,
+     "LIN": 0.0616,
+     "BOR": 0.1485,
+     "HUL": 0.0835,
+     "BEA": 0.2912,
+     "SAI": 0.407,
+     "ALB": 0.412,
+     "CAM": 0.4838,
+     "ALO": 0.7786,
+     "STR": 0.8636,
+     "PER": 0.9664,
+     "BOT": 0.9548
+    },
+    "mean_grid": {
+     "ANT": 5.92,
+     "VER": 3.92,
+     "LEC": 7.45,
+     "RUS": 4.01,
+     "HAM": 6.84,
+     "NOR": 3.91,
+     "PIA": 6.58,
+     "HAD": 4.79,
+     "GAS": 10.77,
+     "LAW": 10.91,
+     "COL": 14.04,
+     "LIN": 10.27,
+     "BOR": 12.73,
+     "HUL": 11.19,
+     "BEA": 14.53,
+     "SAI": 15.57,
+     "ALB": 15.6,
+     "CAM": 16.17,
+     "ALO": 18.24,
+     "STR": 19.01,
+     "PER": 20.37,
+     "BOT": 20.18
+    },
+    "front": {
+     "ANT": 0.1576,
+     "VER": 0.4138,
+     "LEC": 0.0756,
+     "RUS": 0.3954,
+     "HAM": 0.1039,
+     "NOR": 0.413,
+     "PIA": 0.1126,
+     "HAD": 0.2808,
+     "GAS": 0.0109,
+     "LAW": 0.0106,
+     "COL": 0.0006,
+     "LIN": 0.0148,
+     "BOR": 0.002,
+     "HUL": 0.0074,
+     "BEA": 0.0006,
+     "SAI": 0.0001,
+     "ALB": 0.0001,
+     "CAM": 0.0002,
+     "ALO": 0.0,
+     "STR": 0.0,
+     "PER": 0.0,
+     "BOT": 0.0
+    }
    }
   },
   "Race": {
    "kind": "Race",
    "start_utc": "2026-12-06T13:00:00+00:00",
    "session_key": 11436,
-   "published_at": "2026-12-05T12:10:15+00:00",
+   "published_at": "2026-12-05T12:32:43+00:00",
    "frozen": false,
    "projection": {
     "win": {
@@ -834,7 +930,7 @@
       "time": 89.242
      }
     ],
-    "scored_at": "2026-12-05T12:10:16+00:00"
+    "scored_at": "2026-12-05T12:32:43+00:00"
    }
   }
  },
@@ -883,6 +979,11 @@
    "after": "After FP3",
    "text": "Head-to-heads so far: 9 of 18 right against 11.7 expected (z = -1.33, Brier 0.250, a coin flip). Tested: a strict walk-forward replay of 2026 (no season-wide rates) says the method's chances run about 7 points too cautious (stated 59%, right 66%, n = 451). Stretching them helped qualifying out of sample slightly (log loss 0.613 to 0.605), hurt FP3 (0.609 to 0.675), and would have hurt this weekend's 18 picks (0.692 to 0.761). Not applied: the gain is not consistent. Norris topped FP2 and FP3 with chances of 6% and 16%: the model has underrated him at Yas Marina.",
    "at": "2026-12-05T12:11:34+00:00"
+  },
+  {
+   "after": "Before qualifying",
+   "text": "Added a qualifying simulation run as the real session is: Q1 with all 22 cars, 6 out; Q2 with 16, 6 out; Q3 with 10. Each car gets a fresh lap in every segment, with lap-to-lap noise of 0.29% measured over 22 qualifying sessions in 2026, on top of its weekend pace. It gives pole, front-row, Q3 and knockout chances; its pole odds agree with the race simulation's grid within 1 point. Using the knockout inside the race simulation was tested and not adopted: it made pole-sitters win only 37 to 40% of simulated races against 68% in 2026. Its own cut-off gaps ran about 0.3s wider than 2026's, so cut-off times use the gaps actually seen this season.",
+   "at": "2026-12-05T12:33:29+00:00"
   }
  ],
  "h2h": {
@@ -1168,7 +1269,7 @@
    }
   },
   "Qualifying": {
-   "published_at": "2026-12-05T12:10:16+00:00",
+   "published_at": "2026-12-05T12:32:43+00:00",
    "frozen": false,
    "base": "Practice 3",
    "pairs": [

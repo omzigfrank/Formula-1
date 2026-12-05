@@ -62,10 +62,16 @@ def snapshot(published_at=None, log=print):
         else:
             w = wk[kind]
             odds = {x["code"]: x["p"] for x in w["odds"]}
+            extra = {}
             if kind == "Qualifying" and sim.get("grid_source") != "qualifying":
                 odds = {c: mc["pole"][i] for i, c in enumerate(codes)}   # what the page shows
+                if mc.get("quali"):
+                    qq = mc["quali"]
+                    odds = {c: qq["pole"][i] for i, c in enumerate(codes)}   # the qualifying simulation's own pole odds
+                    extra = dict(q3={c: qq["q3"][i] for i, c in enumerate(codes)}, q1_out={c: qq["q1_out"][i] for i, c in enumerate(codes)},
+                                 mean_grid={c: qq["mean"][i] for i, c in enumerate(codes)}, front={c: qq["front"][i] for i, c in enumerate(codes)})
             proj = dict(fastest=odds, gap=w.get("gap_all") or {x["code"]: x["gap"] for x in w["odds"]}, excluded=w.get("excluded", []),
-                        time=w["time"], time_lo=w["time_lo"], time_hi=w["time_hi"], range_kind=w.get("range_kind", "middle half"))
+                        time=w["time"], time_lo=w["time_lo"], time_hi=w["time_hi"], range_kind=w.get("range_kind", "middle half"), **extra)
         led["sessions"][kind] = dict(kind=kind, start_utc=s["date_start"], session_key=s["session_key"], published_at=stamp,
                                      frozen=False, projection=proj)
         log(f"ledger: {kind} projection recorded ({stamp})")
@@ -131,6 +137,17 @@ def score(log=print):
             drivers=[dict(code=c, proj_pos=prank[c], pos=arank[c], err=round(err[c], 3), time=a_time.get(c)) for c in sorted(ran, key=lambda c: arank[c])],
             reserves=[dict(code=drv[n], time=t) for n, t in sorted(times.items(), key=lambda kv: kv[1]) if n in drv and drv[n] not in racers],
             scored_at=_now().isoformat(timespec="seconds"))
+        if kind == "Qualifying" and p.get("q3"):
+            pos = {drv[x["driver_number"]]: x["position"] for x in res if x.get("position") and x["driver_number"] in drv}
+            cs = [c for c in p["q3"] if c in pos]
+            o3 = np.array([1.0 if pos[c] <= 10 else 0.0 for c in cs]); p3 = np.array([p["q3"][c] for c in cs])
+            o1 = np.array([1.0 if pos[c] > len(pos) - 6 else 0.0 for c in cs]); p1 = np.array([p["q1_out"][c] for c in cs])
+            e["actual"]["knockout"] = dict(
+                q3_brier=float(np.mean((p3 - o3) ** 2)), q3_brier_base=float(np.mean((10 / len(cs) - o3) ** 2)),
+                q1_brier=float(np.mean((p1 - o1) ** 2)), q1_brier_base=float(np.mean((6 / len(cs) - o1) ** 2)),
+                q3_hits=int(sum(1 for c in cs if pos[c] <= 10 and p["q3"][c] >= 0.5)), q3_called=int(sum(1 for c in cs if p["q3"][c] >= 0.5)),
+                grid_rank_corr=_spearman(p["mean_grid"], {c: pos[c] for c in cs}),
+                front_row_p=[p["front"].get(c, 0.0) for c in cs if pos[c] <= 2])
         log(f"ledger: {kind} scored: best {best:.3f} vs {p['time']:.3f} ({best - p['time']:+.3f}s), fastest {top_c} "
             f"(given {e['actual']['p_actual_fastest']:.0%}), rank corr {e['actual']['rank_corr']:.2f}")
     with open(OUT, "w") as f:

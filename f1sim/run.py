@@ -15,6 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = os.path.join(ROOT, "data", "model.json")
 OUT = os.path.join(ROOT, "data", "simulation.json")
 SEED = 20261206
+QSEG = [None]   # qualifying segment parameters (quali.measure), set in main()
+LAST_QCUT = [None]
 POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
 
 
@@ -23,6 +25,7 @@ def monte_carlo(P, n_sims, seed=SEED, log=print):
     pos = np.zeros((n_sims, n), np.int16)
     grid = np.zeros((n_sims, n), np.int16)
     meta = np.zeros((n_sims, 7))  # n_sc, n_vsc, n_red, n_dnf, t_win, mean stops, classified (90% of race distance)
+    qcut = np.full((n_sims, 3), np.nan)   # % gaps in a simulated qualifying: Q1 cut-off, Q2 cut-off, P2 to pole
     need = int(0.9 * P.laps)
     t0 = time.time()
     for k in range(n_sims):
@@ -31,10 +34,13 @@ def monte_carlo(P, n_sims, seed=SEED, log=print):
             pos[k, i] = p + 1
         for p, i in enumerate(r["grid"]):
             grid[k, i] = p + 1
+        if r.get("q_cut"):
+            qcut[k] = r["q_cut"]
         meta[k] = (r["n_sc"], r["n_vsc"], r["n_red"], len(r["dnf"]), r["t_win"], np.mean(r["stops"]),
                    sum(1 for x in r["laps_done"] if x >= need))
         pos[k, r["dnf"]] *= -1   # negative = not classified (retired)
     log(f"{n_sims} races simulated in {time.time() - t0:.1f}s")
+    LAST_QCUT[0] = qcut
     return pos, grid, meta
 
 
@@ -297,6 +303,8 @@ def main(n_sims=20000):
     grid, quali_z = rg if rg else (None, None)
     print("grid:", "real qualifying result" if grid else "simulated from season qualifying pace (qualifying not run yet)")
     print("quali-race coupling and incidents:")
+    from . import quali
+    QSEG[0] = quali.measure()
     cpl = calibrate_coupling(model, 1.5)
     kw = dict(rho=cpl["rho"], incidents=(cpl["inc_p"], cpl["inc_mean"]))
     tau, target = calibrate_tau(model, **kw)
@@ -304,6 +312,14 @@ def main(n_sims=20000):
     P = Params(model, overtake_tau=tau, grid=grid, quali_z=quali_z, **kw)
     grid_source = "qualifying" if grid else "simulated"
     pos, grid, meta = monte_carlo(P, n_sims)
+    # qualifying as a session: Q1/Q2/Q3 knockout with per-segment noise (quali.py), same driver inputs as the grid draw
+    from .sim import simulate_qualifying
+    qrng = np.random.default_rng(SEED + 7)
+    qg = np.zeros((n_sims, P.n), np.int16); qc = np.zeros((n_sims, 3))
+    for k in range(n_sims):
+        gq, qc[k] = simulate_qualifying(P, qrng, QSEG[0])
+        qg[k, gq] = np.arange(1, P.n + 1)
+    LAST_QCUT[0] = qc
     n = P.n
     a = np.abs(pos)
     classified = pos > 0
@@ -332,6 +348,16 @@ def main(n_sims=20000):
         win=win.round(4).tolist(), podium=podium.round(4).tolist(), points=points.round(4).tolist(),
         mean_pos=mean_pos.round(2).tolist(), dnf=(~classified).mean(0).round(4).tolist(), pole=pole.round(4).tolist(),
         mean_grid=grid.mean(0).round(2).tolist(), exp_pts=exp_pts.round(2).tolist(), dist=dist.round(4).tolist(),
+        quali=None if grid_source == "qualifying" else dict(
+            format=QSEG[0]["format"], segment_sd=QSEG[0]["segment_sd"], evolution=[QSEG[0]["evolution_q2_q1"], QSEG[0]["evolution_q3_q2"]],
+            sessions=QSEG[0]["sessions"],
+            pole=(qg == 1).mean(0).round(4).tolist(), mean=qg.mean(0).round(2).tolist(),
+            front=(qg <= 2).mean(0).round(4).tolist(), top3=(qg <= 3).mean(0).round(4).tolist(), q3=(qg <= 10).mean(0).round(4).tolist(),
+            q2_out=((qg >= 11) & (qg <= n - 6)).mean(0).round(4).tolist(), q1_out=(qg > n - 6).mean(0).round(4).tolist(),
+            median=np.median(qg, axis=0).tolist(), dist=np.stack([(qg == p).mean(0) for p in range(1, n + 1)], 1).round(4).tolist(),
+            race_grid_pole=(grid == 1).mean(0).round(4).tolist(), cut_actual=QSEG[0]["cut_actual"],
+            cut=[dict(p10=float(np.nanpercentile(LAST_QCUT[0][:, j], 10)), p50=float(np.nanpercentile(LAST_QCUT[0][:, j], 50)),
+                      p90=float(np.nanpercentile(LAST_QCUT[0][:, j], 90))) for j in range(3)]),
         p_sc=float((sc > 0).mean()), p_vsc=float((vsc > 0).mean()), p_red=float((red > 0).mean()),
         p_any=float(((sc > 0) | (vsc > 0) | (red > 0)).mean()), p_green=float(((sc == 0) & (vsc == 0) & (red == 0)).mean()),
         mean_dnf=float(ndnf.mean()), dnf_hist={int(k): float(v) / n_sims for k, v in sorted(Counter(ndnf.astype(int)).items())},
