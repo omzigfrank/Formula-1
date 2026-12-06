@@ -228,7 +228,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-06T04:55:00+00:00"
+    "scored_at": "2026-12-06T05:27:23+00:00"
    }
   },
   "Practice 3": {
@@ -459,7 +459,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-06T04:55:00+00:00"
+    "scored_at": "2026-12-06T05:27:23+00:00"
    }
   },
   "Qualifying": {
@@ -786,7 +786,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-06T04:55:00+00:00",
+    "scored_at": "2026-12-06T05:27:23+00:00",
     "knockout": {
      "q3_brier": 0.050825814545454547,
      "q3_brier_base": 0.2479338842975206,
@@ -806,18 +806,18 @@
    "kind": "Race",
    "start_utc": "2026-12-06T13:00:00+00:00",
    "session_key": 11436,
-   "published_at": "2026-12-06T04:55:00+00:00",
+   "published_at": "2026-12-06T05:27:23+00:00",
    "frozen": false,
    "projection": {
     "win": {
-     "ANT": 0.3606,
-     "VER": 0.1051,
-     "LEC": 0.0168,
-     "RUS": 0.0175,
-     "HAM": 0.071,
+     "ANT": 0.3719,
+     "VER": 0.1065,
+     "LEC": 0.0181,
+     "RUS": 0.0181,
+     "HAM": 0.0733,
      "NOR": 0.0062,
-     "PIA": 0.0321,
-     "HAD": 0.3905,
+     "PIA": 0.0338,
+     "HAD": 0.3718,
      "GAS": 0.0,
      "LAW": 0.0,
      "COL": 0.0,
@@ -834,62 +834,62 @@
      "BOT": 0.0
     },
     "mean_pos": {
-     "ANT": 3.41,
-     "VER": 5.42,
-     "LEC": 6.65,
-     "RUS": 6.83,
-     "HAM": 5.11,
-     "NOR": 7.42,
-     "PIA": 5.89,
+     "ANT": 3.39,
+     "VER": 5.45,
+     "LEC": 6.66,
+     "RUS": 6.84,
+     "HAM": 5.13,
+     "NOR": 7.43,
+     "PIA": 5.84,
      "HAD": 4.47,
-     "GAS": 10.63,
+     "GAS": 10.64,
      "LAW": 12.54,
-     "COL": 12.15,
-     "LIN": 12.64,
-     "BOR": 10.88,
-     "HUL": 12.24,
-     "BEA": 14.73,
+     "COL": 12.17,
+     "LIN": 12.66,
+     "BOR": 10.86,
+     "HUL": 12.21,
+     "BEA": 14.72,
      "SAI": 15.09,
      "ALB": 15.92,
      "CAM": 16.42,
-     "ALO": 17.92,
-     "STR": 19.16,
-     "PER": 18.39,
+     "ALO": 17.94,
+     "STR": 19.15,
+     "PER": 18.38,
      "BOT": 19.09
     },
-    "time": 5332.788790675218,
-    "time_lo": 5261.73047878391,
-    "time_hi": 5528.980645920737,
+    "time": 5333.645487713976,
+    "time_lo": 5261.684426329514,
+    "time_hi": 5529.28327358453,
     "range_kind": "10th to 90th percentile",
-    "p_sc": 0.2931,
+    "p_sc": 0.30012,
     "sc_dist": {
-     "0": 0.7069,
-     "1": 0.24735,
-     "2": 0.04155,
-     "3": 0.0039,
-     "4": 0.0003
+     "0": 0.69988,
+     "1": 0.25563,
+     "2": 0.04081,
+     "3": 0.00343,
+     "4": 0.00025
     },
-    "p_vsc": 0.4902,
-    "p_red": 0.09725,
+    "p_vsc": 0.49386,
+    "p_red": 0.097,
     "classified": {
-     "mean": 18.45855,
+     "mean": 18.45385,
      "median": 19.0,
      "p10": 16.0,
      "p90": 20.0,
      "need_laps": 52,
      "dist": {
-      "11": 0.00015,
-      "12": 0.00045,
-      "13": 0.00155,
-      "14": 0.00805,
-      "15": 0.0301,
-      "16": 0.07505,
-      "17": 0.1467,
-      "18": 0.22415,
-      "19": 0.24525,
-      "20": 0.1758,
-      "21": 0.0785,
-      "22": 0.01425
+      "11": 9e-05,
+      "12": 0.00047,
+      "13": 0.002,
+      "14": 0.00848,
+      "15": 0.02953,
+      "16": 0.07487,
+      "17": 0.14822,
+      "18": 0.22431,
+      "19": 0.2435,
+      "20": 0.17642,
+      "21": 0.07701,
+      "22": 0.0151
      }
     }
    }
@@ -1112,7 +1112,7 @@
       "time": 89.242
      }
     ],
-    "scored_at": "2026-12-06T04:55:00+00:00"
+    "scored_at": "2026-12-06T05:27:23+00:00"
    }
   }
  },
@@ -1186,6 +1186,11 @@
    "after": "Before the race",
    "text": "Checked whether the race projection shares the weekend's overconfidence. Replayed the race model on 18 dry 2026 Grands Prix, each predicted only from earlier weekends and started from its real grid: the favorite won 11 against 9.3 expected (about right; log score 1.17 against 3.00 for a blind guess), but the pole-sitter won 11 against 8.2 expected. The pole-sitter's win odds are now multiplied by 2.23, the factor that fitted that replay (log score 1.17 to 1.10; also better when each race was left out, in 11 of 18). This moves Hadjar (pole) from 22% to 39% and Antonelli from 46% to 36%. Podium and position odds are not calibrated.",
    "at": "2026-12-06T04:55:13+00:00"
+  },
+  {
+   "after": "Before the race",
+   "text": "Rerun with 100,000 simulated races (was 20,000) and the 2026 replay with 2,000 races per Grand Prix (was 400). Monte Carlo error on the win odds is now under 0.2 points; no figure moved by more than 0.5 points except through the calibration. The pole calibration was re-fitted on the larger replay: odds multiplier 2.01 (was 2.23); a bootstrap over the 18 races puts it between 0.95 and 6.05 (90%), above 1 in 94% of resamples. Race win: Antonelli 37.2%, Hadjar 37.2% (a dead heat), Verstappen 10.7%.",
+   "at": "2026-12-06T05:28:10+00:00"
   }
  ],
  "h2h": {
