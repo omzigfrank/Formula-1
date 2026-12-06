@@ -1,0 +1,20 @@
+{
+ "Practice 2": {
+  "shrink": 0.4,
+  "log_loss": 0.6853422368791109,
+  "coin_flip": 0.6931471805599453,
+  "pairs": 128
+ },
+ "Practice 3": {
+  "shrink": 1.0,
+  "log_loss": 0.6172576255662552,
+  "coin_flip": 0.6931471805599453,
+  "pairs": 128
+ },
+ "Qualifying": {
+  "shrink": 0.8,
+  "log_loss": 0.6502454206538911,
+  "coin_flip": 0.6931471805599453,
+  "pairs": 195
+ }
+}

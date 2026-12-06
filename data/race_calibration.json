@@ -1,0 +1,222 @@
+{
+ "races": 18,
+ "sims_per_race": 2000,
+ "favorite": {
+  "stated": 0.5159444444444444,
+  "won": 12
+ },
+ "pole": {
+  "stated": 0.46275,
+  "won": 11
+ },
+ "log_score": 1.1523112814224894,
+ "uniform": 2.995732273553991,
+ "pole_boost": {
+  "beta": 0.7,
+  "odds_multiplier": 2.0137527074704766,
+  "log_score": 1.0945522037793118,
+  "loo_log_score": 1.1489551232181177,
+  "loo_without": 1.1523112814224894,
+  "loo_improved": 11
+ },
+ "rows": [
+  {
+   "gp": "Miami",
+   "p_winner": 0.609,
+   "fav": "ANT",
+   "p_fav": 0.609,
+   "fav_won": true,
+   "pole": "ANT",
+   "p_pole": 0.609,
+   "pole_won": true,
+   "winner": "ANT"
+  },
+  {
+   "gp": "Montreal",
+   "p_winner": 0.266,
+   "fav": "RUS",
+   "p_fav": 0.342,
+   "fav_won": false,
+   "pole": "RUS",
+   "p_pole": 0.342,
+   "pole_won": false,
+   "winner": "ANT"
+  },
+  {
+   "gp": "Monte Carlo",
+   "p_winner": 0.6075,
+   "fav": "ANT",
+   "p_fav": 0.6075,
+   "fav_won": true,
+   "pole": "ANT",
+   "p_pole": 0.6075,
+   "pole_won": true,
+   "winner": "ANT"
+  },
+  {
+   "gp": "Catalunya",
+   "p_winner": 0.396,
+   "fav": "RUS",
+   "p_fav": 0.4065,
+   "fav_won": false,
+   "pole": "RUS",
+   "p_pole": 0.4065,
+   "pole_won": false,
+   "winner": "HAM"
+  },
+  {
+   "gp": "Spielberg",
+   "p_winner": 0.5525,
+   "fav": "RUS",
+   "p_fav": 0.5525,
+   "fav_won": true,
+   "pole": "RUS",
+   "p_pole": 0.5525,
+   "pole_won": true,
+   "winner": "RUS"
+  },
+  {
+   "gp": "Silverstone",
+   "p_winner": 0.157,
+   "fav": "ANT",
+   "p_fav": 0.6895,
+   "fav_won": false,
+   "pole": "ANT",
+   "p_pole": 0.6895,
+   "pole_won": false,
+   "winner": "LEC"
+  },
+  {
+   "gp": "Spa-Francorchamps",
+   "p_winner": 0.693,
+   "fav": "ANT",
+   "p_fav": 0.693,
+   "fav_won": true,
+   "pole": "ANT",
+   "p_pole": 0.693,
+   "pole_won": true,
+   "winner": "ANT"
+  },
+  {
+   "gp": "Hungaroring",
+   "p_winner": 0.3835,
+   "fav": "NOR",
+   "p_fav": 0.3835,
+   "fav_won": true,
+   "pole": "NOR",
+   "p_pole": 0.3835,
+   "pole_won": true,
+   "winner": "NOR"
+  },
+  {
+   "gp": "Zandvoort",
+   "p_winner": 0.3265,
+   "fav": "NOR",
+   "p_fav": 0.3265,
+   "fav_won": true,
+   "pole": "NOR",
+   "p_pole": 0.3265,
+   "pole_won": true,
+   "winner": "NOR"
+  },
+  {
+   "gp": "Monza",
+   "p_winner": 0.0085,
+   "fav": "RUS",
+   "p_fav": 0.394,
+   "fav_won": false,
+   "pole": "GAS",
+   "p_pole": 0.0025,
+   "pole_won": false,
+   "winner": "ANT"
+  },
+  {
+   "gp": "Madring",
+   "p_winner": 0.485,
+   "fav": "ANT",
+   "p_fav": 0.485,
+   "fav_won": true,
+   "pole": "NOR",
+   "p_pole": 0.2395,
+   "pole_won": false,
+   "winner": "ANT"
+  },
+  {
+   "gp": "Baku",
+   "p_winner": 0.738,
+   "fav": "RUS",
+   "p_fav": 0.738,
+   "fav_won": true,
+   "pole": "RUS",
+   "p_pole": 0.738,
+   "pole_won": true,
+   "winner": "RUS"
+  },
+  {
+   "gp": "Kuala Lumpur",
+   "p_winner": 0.6085,
+   "fav": "VER",
+   "p_fav": 0.6085,
+   "fav_won": true,
+   "pole": "VER",
+   "p_pole": 0.6085,
+   "pole_won": true,
+   "winner": "VER"
+  },
+  {
+   "gp": "Singapore",
+   "p_winner": 0.417,
+   "fav": "VER",
+   "p_fav": 0.417,
+   "fav_won": true,
+   "pole": "VER",
+   "p_pole": 0.417,
+   "pole_won": true,
+   "winner": "VER"
+  },
+  {
+   "gp": "Austin",
+   "p_winner": 0.617,
+   "fav": "ANT",
+   "p_fav": 0.617,
+   "fav_won": true,
+   "pole": "ANT",
+   "p_pole": 0.617,
+   "pole_won": true,
+   "winner": "ANT"
+  },
+  {
+   "gp": "Mexico City",
+   "p_winner": 0.051,
+   "fav": "HAM",
+   "p_fav": 0.418,
+   "fav_won": false,
+   "pole": "HAM",
+   "p_pole": 0.418,
+   "pole_won": false,
+   "winner": "VER"
+  },
+  {
+   "gp": "Las Vegas",
+   "p_winner": 0.3265,
+   "fav": "ANT",
+   "p_fav": 0.4735,
+   "fav_won": false,
+   "pole": "VER",
+   "p_pole": 0.3265,
+   "pole_won": true,
+   "winner": "VER"
+  },
+  {
+   "gp": "Lusail",
+   "p_winner": 0.526,
+   "fav": "ANT",
+   "p_fav": 0.526,
+   "fav_won": true,
+   "pole": "RUS",
+   "p_pole": 0.3525,
+   "pole_won": false,
+   "winner": "ANT"
+  }
+ ]
+}
