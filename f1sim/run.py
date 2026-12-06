@@ -331,6 +331,15 @@ def main(n_sims=20000):
     classified = pos > 0
     mean_pos = a.mean(0)
     win = (pos == 1).mean(0); podium = ((pos > 0) & (pos <= 3)).mean(0); points = ((pos > 0) & (pos <= 10)).mean(0)
+    win_raw, win_cal = win.copy(), None
+    cal_path = os.path.join(ROOT, "data", "race_calibration.json")
+    if grid_source == "qualifying" and os.path.exists(cal_path):
+        # the simulator under-converts pole positions (2026 replay: pole-sitter given 45%, won 61% of races);
+        # scale the pole-sitter's odds by the factor fitted on that replay (race_check.py), then renormalise
+        with open(cal_path) as f:
+            win_cal = json.load(f)
+        boost = np.ones(P.n); boost[P.fixed_grid[0]] = win_cal["pole_boost"]["odds_multiplier"]
+        win = win_raw * boost / (win_raw * boost).sum()
     dist = np.stack([(a == p).mean(0) for p in range(1, n + 1)], 1)   # driver x position
     pole = (grid == 1).mean(0)
     exp_pts = np.zeros(n)
@@ -351,7 +360,8 @@ def main(n_sims=20000):
         n_sims=n_sims, tau=tau, pass_target=target, coupling=cpl, coupling_targets=model["coupling_targets"],
         pole_wins=float(np.mean([(pos[k, g_] == 1) for k, g_ in enumerate(np.argmin(grid, axis=1))])), grid_move_sim=float(np.abs(a - grid)[classified].mean()),
         grid_move_2026=model["start"].get("grid_to_finish_abs_change"),
-        win=win.round(4).tolist(), podium=podium.round(4).tolist(), points=points.round(4).tolist(),
+        win=win.round(4).tolist(), win_raw=win_raw.round(4).tolist(),
+        win_calibration=None if win_cal is None else {k: v for k, v in win_cal.items() if k != "rows"}, podium=podium.round(4).tolist(), points=points.round(4).tolist(),
         mean_pos=mean_pos.round(2).tolist(), dnf=(~classified).mean(0).round(4).tolist(), pole=pole.round(4).tolist(),
         mean_grid=grid.mean(0).round(2).tolist(), exp_pts=exp_pts.round(2).tolist(), dist=dist.round(4).tolist(),
         quali=None if grid_source == "qualifying" else dict(
@@ -409,7 +419,10 @@ def main(n_sims=20000):
     for cls in order_cls:
         in_cls = classes[cls]
         winners = np.argmax(pos[in_cls] == 1, axis=1)
-        modal = int(np.bincount(winners, minlength=n).argmax())
+        counts = np.bincount(winners, minlength=n).astype(float)
+        if win_cal is not None:
+            counts *= boost                      # same pole calibration as the headline win odds
+        modal = int(counts.argmax())
         mask = in_cls & (pos[:, modal] == 1) & typical_dnf
         mask &= {"green": True, "vsc": vsc == 1, "sc": (sc == 1) & (vsc == 0), "red": (red == 1) & (sc == 0) & (vsc <= 1)}[cls]
         k = pick(pos, grid, mask, mean_pos, grid.mean(0))
@@ -417,7 +430,7 @@ def main(n_sims=20000):
             continue
         race = export_race(P, k)
         race.update(id=cls, label=labels[cls], share=share[cls], most_likely=(cls == order_cls[0]),
-                    win_share=float((pos[in_cls][:, modal] == 1).mean()))
+                    win_share=float(counts[modal] / counts.sum()))
         scenarios.append(race)
         print(f"scenario {cls:<6} share {share[cls]:.1%} sim #{k}: winner {P.codes[race['order'][0]]} ({race['win_share']:.0%} of this kind), counts {race['counts']}, time {race['t_win']:.1f}s")
 

@@ -228,7 +228,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-05T20:24:13+00:00"
+    "scored_at": "2026-12-06T04:55:00+00:00"
    }
   },
   "Practice 3": {
@@ -459,7 +459,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-05T20:24:13+00:00"
+    "scored_at": "2026-12-06T04:55:00+00:00"
    }
   },
   "Qualifying": {
@@ -786,7 +786,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-05T20:24:13+00:00",
+    "scored_at": "2026-12-06T04:55:00+00:00",
     "knockout": {
      "q3_brier": 0.050825814545454547,
      "q3_brier_base": 0.2479338842975206,
@@ -806,18 +806,18 @@
    "kind": "Race",
    "start_utc": "2026-12-06T13:00:00+00:00",
    "session_key": 11436,
-   "published_at": "2026-12-05T20:24:13+00:00",
+   "published_at": "2026-12-06T04:55:00+00:00",
    "frozen": false,
    "projection": {
     "win": {
-     "ANT": 0.4594,
-     "VER": 0.134,
-     "LEC": 0.0214,
-     "RUS": 0.0223,
-     "HAM": 0.0904,
-     "NOR": 0.0078,
-     "PIA": 0.0409,
-     "HAD": 0.2236,
+     "ANT": 0.3606,
+     "VER": 0.1051,
+     "LEC": 0.0168,
+     "RUS": 0.0175,
+     "HAM": 0.071,
+     "NOR": 0.0062,
+     "PIA": 0.0321,
+     "HAD": 0.3905,
      "GAS": 0.0,
      "LAW": 0.0,
      "COL": 0.0,
@@ -1112,7 +1112,7 @@
       "time": 89.242
      }
     ],
-    "scored_at": "2026-12-05T20:24:13+00:00"
+    "scored_at": "2026-12-06T04:55:00+00:00"
    }
   }
  },
@@ -1181,6 +1181,11 @@
    "after": "After qualifying",
    "text": "Race rerun from the qualifying classification (the official starting grid is not published yet; a later check picks up any penalties). Known limit, not changed before the race freezes: in simulated grids the pole-sitter wins 54% of races against 68% in 2026 and a front-row starter 78% against 91%, so the simulator likely understates the pole-sitter's chances here too.",
    "at": "2026-12-05T15:38:56+00:00"
+  },
+  {
+   "after": "Before the race",
+   "text": "Checked whether the race projection shares the weekend's overconfidence. Replayed the race model on 18 dry 2026 Grands Prix, each predicted only from earlier weekends and started from its real grid: the favorite won 11 against 9.3 expected (about right; log score 1.17 against 3.00 for a blind guess), but the pole-sitter won 11 against 8.2 expected. The pole-sitter's win odds are now multiplied by 2.23, the factor that fitted that replay (log score 1.17 to 1.10; also better when each race was left out, in 11 of 18). This moves Hadjar (pole) from 22% to 39% and Antonelli from 46% to 36%. Podium and position odds are not calibrated.",
+   "at": "2026-12-06T04:55:13+00:00"
   }
  ],
  "h2h": {

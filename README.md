@@ -42,6 +42,7 @@ simulating it.
 | Practice | `f1sim/practice.py` | Folds each finished practice session into the model: circuit lap-time ratio, tire-corrected form carried into later sessions, qualifying and race at rates fitted on 2026 weekends, and tire wear from this weekend's long runs |
 | Ledger | `f1sim/ledger.py`, `f1sim/update.py` | Freezes each session's projection at its start, scores it against the result, and runs the whole update in one command |
 | Qualifying | `f1sim/quali.py`, `sim.simulate_qualifying` | Q1/Q2/Q3 knockout with per-segment lap noise and track evolution measured on 2026 qualifying; pole, front-row, Q3 and knockout odds, cut-off times |
+| Race check | `f1sim/race_check.py` | Replays the race model walk-forward on 2026 Grands Prix from their real grids; fits the pole-sitter calibration applied to the race-win odds |
 | Accuracy | `f1sim/stats.py` | Standard error measures for every scored session (z-scores, interval coverage, log score and skill, Spearman ρ with CI, dispersion slope, Brier score), next to a walk-forward replay of the same method over 2026 |
 | Weekend | `f1sim/weekend.py` | Projected fastest driver and lap time for FP1, FP2, FP3 and qualifying |
 | Monte Carlo | `f1sim/run.py` | 20,000 races, odds, and one representative race per pattern (green, VSC, safety car, red flag) |
