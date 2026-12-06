@@ -228,7 +228,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-06T05:27:23+00:00"
+    "scored_at": "2026-12-06T15:44:12+00:00"
    }
   },
   "Practice 3": {
@@ -459,7 +459,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-06T05:27:23+00:00"
+    "scored_at": "2026-12-06T15:44:12+00:00"
    }
   },
   "Qualifying": {
@@ -786,7 +786,7 @@
      }
     ],
     "reserves": [],
-    "scored_at": "2026-12-06T05:27:23+00:00",
+    "scored_at": "2026-12-06T15:44:12+00:00",
     "knockout": {
      "q3_brier": 0.050825814545454547,
      "q3_brier_base": 0.2479338842975206,
@@ -807,7 +807,7 @@
    "start_utc": "2026-12-06T13:00:00+00:00",
    "session_key": 11436,
    "published_at": "2026-12-06T05:27:23+00:00",
-   "frozen": false,
+   "frozen": true,
    "projection": {
     "win": {
      "ANT": 0.3719,
@@ -892,6 +892,133 @@
       "22": 0.0151
      }
     }
+   },
+   "actual": {
+    "winner": "VER",
+    "p_actual_winner": 0.1065,
+    "favourite": "ANT",
+    "time": 5256.635,
+    "time_error": -77.01048771397564,
+    "within_range": false,
+    "sc": 0,
+    "vsc": 2,
+    "red": 0,
+    "p_sc_given": 0.30012,
+    "classified": 19,
+    "rank_corr": 0.821569734613213,
+    "drivers": [
+     {
+      "code": "VER",
+      "proj": 5.5,
+      "pos": 1
+     },
+     {
+      "code": "PIA",
+      "proj": 5.8,
+      "pos": 2
+     },
+     {
+      "code": "ANT",
+      "proj": 3.4,
+      "pos": 3
+     },
+     {
+      "code": "NOR",
+      "proj": 7.4,
+      "pos": 4
+     },
+     {
+      "code": "RUS",
+      "proj": 6.8,
+      "pos": 5
+     },
+     {
+      "code": "HAM",
+      "proj": 5.1,
+      "pos": 6
+     },
+     {
+      "code": "LEC",
+      "proj": 6.7,
+      "pos": 7
+     },
+     {
+      "code": "HAD",
+      "proj": 4.5,
+      "pos": 8
+     },
+     {
+      "code": "GAS",
+      "proj": 10.6,
+      "pos": 9
+     },
+     {
+      "code": "BEA",
+      "proj": 14.7,
+      "pos": 10
+     },
+     {
+      "code": "COL",
+      "proj": 12.2,
+      "pos": 11
+     },
+     {
+      "code": "HUL",
+      "proj": 12.2,
+      "pos": 12
+     },
+     {
+      "code": "LAW",
+      "proj": 12.5,
+      "pos": 13
+     },
+     {
+      "code": "SAI",
+      "proj": 15.1,
+      "pos": 14
+     },
+     {
+      "code": "CAM",
+      "proj": 16.4,
+      "pos": 15
+     },
+     {
+      "code": "ALO",
+      "proj": 17.9,
+      "pos": 16
+     },
+     {
+      "code": "ALB",
+      "proj": 15.9,
+      "pos": 17
+     },
+     {
+      "code": "STR",
+      "proj": 19.1,
+      "pos": 18
+     },
+     {
+      "code": "PER",
+      "proj": 18.4,
+      "pos": 19
+     },
+     {
+      "code": "BOR",
+      "proj": 10.9,
+      "pos": 20
+     },
+     {
+      "code": "BOT",
+      "proj": 19.1,
+      "pos": 21
+     },
+     {
+      "code": "LIN",
+      "proj": 12.7,
+      "pos": 22
+     }
+    ],
+    "scored_at": "2026-12-06T15:44:13+00:00"
    }
   },
   "Practice 1": {
@@ -1112,7 +1239,7 @@
       "time": 89.242
      }
     ],
-    "scored_at": "2026-12-06T05:27:23+00:00"
+    "scored_at": "2026-12-06T15:44:13+00:00"
    }
   }
  },
@@ -1191,6 +1318,21 @@
    "after": "Before the race",
    "text": "Rerun with 100,000 simulated races (was 20,000) and the 2026 replay with 2,000 races per Grand Prix (was 400). Monte Carlo error on the win odds is now under 0.2 points; no figure moved by more than 0.5 points except through the calibration. The pole calibration was re-fitted on the larger replay: odds multiplier 2.01 (was 2.23); a bootstrap over the 18 races puts it between 0.95 and 6.05 (90%), above 1 in 94% of resamples. Race win: Antonelli 37.2%, Hadjar 37.2% (a dead heat), Verstappen 10.7%.",
    "at": "2026-12-06T05:28:10+00:00"
+  },
+  {
+   "after": "After the race",
+   "text": "Scored. Winner VER (I gave 11%); 0 safety car(s), 2 VSC, 0 red flag(s); 19 classified.",
+   "at": "2026-12-06T15:44:13+00:00"
+  },
+  {
+   "after": "After the race",
+   "text": "Race scored against the projection frozen at the start (05:27 UTC, 100,000 simulations): Verstappen won from P4, given 10.7% (my third pick; 13.4% before the pole calibration). Hadjar, raised to 37% by the pole calibration, finished 8th, so the calibration made this race's forecast worse (log score 2.24 against 2.01 without it). Winning time 1:27:36.6 against 1:28:53.6 projected (-77s, 5s outside the 80% range): the race ran 1.15% slower than 2025, against the 1.96% estimated from FP1 (before practice: 2.50%). No safety car (projected 70% for none), two VSCs (49% for at least one), 19 classified (projected most likely, 24%). Finishing order correlation 0.82, average miss 2.5 places.",
+   "at": "2026-12-06T15:45:03+00:00"
+  },
+  {
+   "after": "After the race",
+   "text": "Weekend summary, five sessions. Held up: running order (correlation 0.84, 0.90, 0.92, 0.96, 0.82); qualifying knockout (Q3 Brier 0.051, Q1 exits 0.047); safety-car and classified-finisher counts; practice and qualifying lap times (3 of 4 inside their ranges, qualifying within 0.033s). Did not: the favorite never won a session (0 of 5 against 1.6 expected); the actual winners had 20%, 6%, 16%, 12% and 11%; team-mate head-to-heads 14 of 29 against 18.6 expected; the race lap time was 0.7s a lap too slow; the pre-race pole calibration backfired on its first use.",
+   "at": "2026-12-06T15:45:03+00:00"
   }
  ],
  "h2h": {
